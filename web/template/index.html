@@ -6,6 +6,14 @@
     <title>Document</title>
 </head>
 <body>
-    
+    {{range .Cars}}
+        <div>{{.Name}}</div>
+    {{end}}
+    {{range .Manufacturers}}
+        <div>{{.Name}}</div>
+    {{end}}
+    {{range .CarCategories}}
+        <div>{{.Name}}</div>
+    {{end}}
 </body>
 </html>

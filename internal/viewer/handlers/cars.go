@@ -1,29 +1,37 @@
 package handlers
 
 import (
-	"fmt"
-	car "gitea.kood.tech/jerejuhanimeskanen/viewer/internal/viewer/models"
-	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/viewer/api"
+	"encoding/json"
 	"io"
+
+	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/viewer/api"
+	car "gitea.kood.tech/jerejuhanimeskanen/viewer/internal/viewer/models"
 )
 
 type Cars struct {
-	CarList []car.Car
-	Id int
+	CarList  []car.Car
+	ManuList []car.Manufacturer
+	CateList []car.Categories
+	Id       int
 }
 
+type Decoded interface {
+}
 
-func (db *Cars) FetchAllCars() ([]car.Car, error) {
-	var response, err = api.FetchApi("models") 
+func (db *Cars) FetchAllCars(path string, destination any) error {
+	var response, err = api.FetchApi(path)
+
 	if err != nil {
-		return nil, err
+		return err
 	}
 	body, err := io.ReadAll(response.Body)
 	if err != nil {
-		return nil, err
+		return err
 	}
 	defer response.Body.Close()
+	if err := json.Unmarshal(body, destination); err != nil {
+		return err
+	}
 
-	fmt.Println(string(body))
-	return nil, nil
+	return nil
 }
