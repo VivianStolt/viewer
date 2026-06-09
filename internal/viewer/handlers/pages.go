@@ -1,28 +1,17 @@
 package handlers
 
 import (
-	"html/template"
 	"net/http"
+
+	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/utils"
 )
 
-var index =  template.Must(template.ParseFiles("./web/template/index.html"))
-const PORT = ":8080"
-
-func Run() error {
-	// var fileServer = http.FileServer(http.Dir("../static"))
-	router := http.NewServeMux()
-	router.HandleFunc("/", handleIndex)
-	return nil
-}
-
-func handleIndex(writer http.ResponseWriter, request *http.Request) {
-	if request.URL.Path != "/" {
-		http.Error(writer, "Not found", http.StatusNotFound)
+func Handler(w http.ResponseWriter, r *http.Request) {
+	if r.URL.Path != "/" {
+		w.WriteHeader(http.StatusNotFound)
+		utils.GetTemplate("404.html").Execute(w, nil)
 		return
 	}
-	if err := index.Execute(writer, nil);err != nil {
-		http.Error(writer, err.Error(), http.StatusInternalServerError)
-		return
-	}
-}
 
+	utils.GetTemplate("index.html").Execute(w, nil)
+}
