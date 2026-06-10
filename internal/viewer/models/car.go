@@ -7,7 +7,9 @@ type Car struct {
 	CategoryId     int            `json:"categoryId"`
 	Year           int            `json:"year"`
 	Specifications Specifications `json:"specifications"`
-	Image          string         `json:"image"`
+	Manufacturer   Manufacturer
+	Categories     Categories
+	Image          string `json:"image"`
 }
 
 type Specifications struct {

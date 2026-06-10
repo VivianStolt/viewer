@@ -8,7 +8,7 @@ import (
 )
 
 func Handler(w http.ResponseWriter, r *http.Request) {
-	cars := &Cars{}
+	cars := &Database{}
 	page := &models.PageData{}
 	if r.URL.Path != "/" {
 		w.WriteHeader(http.StatusNotFound)
@@ -16,26 +16,22 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err := cars.FetchAllCars("models", &cars.CarList); err != nil {
-		page.Error = err.Error()
-		w.WriteHeader(http.StatusInternalServerError)
-		utils.GetTemplate("index.html").Execute(w, page)
+		utils.ErrorWhileFetching(page, w)
 		return
 	}
 	if err := cars.FetchAllCars("manufacturers", &cars.ManuList); err != nil {
-		page.Error = err.Error()
-		w.WriteHeader(http.StatusInternalServerError)
-		utils.GetTemplate("index.html").Execute(w, page)
+		utils.ErrorWhileFetching(page, w)
 		return
 	}
 	if err := cars.FetchAllCars("categories", &cars.CateList); err != nil {
-		page.Error = err.Error()
-		w.WriteHeader(http.StatusInternalServerError)
-		utils.GetTemplate("index.html").Execute(w, page)
+		utils.ErrorWhileFetching(page, w)
 		return
 	}
 
+	cars.AttachCarRelations()
+
 	page.Manufacturers = cars.ManuList
-	page.CarCategories = cars.CateList
+	page.Categories = cars.CateList
 	page.Cars = cars.CarList
 
 	utils.GetTemplate("index.html").Execute(w, page)
