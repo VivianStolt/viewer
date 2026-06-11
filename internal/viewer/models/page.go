@@ -7,4 +7,3 @@ type PageData struct {
 	ErrorMessage  string
 }
 
-// data:= map[string]any{"Cars": []Car, "Manufacturers": []Manufacturer}

@@ -12,24 +12,39 @@ type Database struct {
 	CarList  []models.Car
 	ManuList []models.Manufacturer
 	CateList []models.Categories
-	Id       int
 }
 
-func (db *Database) FetchAllCars(path string, destination any) error {
+func (db *Database) UnmarshalData(path string, destination any) error {
 	var response, err = api.FetchApi(path)
 	if err != nil {
 		return err
 	}
+	
 	body, err := io.ReadAll(response.Body)
 	if err != nil {
 		return err
 	}
 	defer response.Body.Close()
+	
 	if err := json.Unmarshal(body, destination); err != nil {
 		return err
 	}
 
 	return nil
+}
+
+func FetchAllCars() error {
+	if err := cars.UnmarshalData("models", &cars.CarList); err != nil {
+		return err
+	}
+
+	if err := cars.UnmarshalData("manufacturers", &cars.ManuList); err != nil {
+		return err 
+	}
+	
+	if err := cars.UnmarshalData("categories", &cars.CateList); err != nil {
+		return err
+	}
 }
 
 func (db *Database) AttachCarRelations() {

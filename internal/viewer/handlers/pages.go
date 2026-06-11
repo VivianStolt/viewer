@@ -9,23 +9,15 @@ import (
 
 func Handler(w http.ResponseWriter, r *http.Request) {
 	cars := &Database{}
-	page := &models.PageData{}
+	page := models.PageData{}
 	if r.URL.Path != "/" {
 		w.WriteHeader(http.StatusNotFound)
 		utils.GetTemplate("404.html").Execute(w, nil)
 		return
 	}
-	if err := cars.FetchAllCars("models", &cars.CarList); err != nil {
+
+	if err := cars.FetchAllCars(); err != nil {
 		utils.ErrorWhileFetching(page, w)
-		return
-	}
-	if err := cars.FetchAllCars("manufacturers", &cars.ManuList); err != nil {
-		utils.ErrorWhileFetching(page, w)
-		return
-	}
-	if err := cars.FetchAllCars("categories", &cars.CateList); err != nil {
-		utils.ErrorWhileFetching(page, w)
-		return
 	}
 
 	cars.AttachCarRelations()
