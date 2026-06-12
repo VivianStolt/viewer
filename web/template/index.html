@@ -6,6 +6,16 @@
     <title>Document</title>
 </head>
 <body>
-    
+    <div style="display:flex; flex-direction: column; gap: 32px;">
+        {{range .Cars}}
+            <div>
+                <div>{{.Name}}</div>
+                <div>{{.Manufacturer.Name}}</div>
+                <div>{{.Manufacturer.Country}}</div>
+                <div>{{.Specifications.Engine}}</div>
+            </div>
+        {{end}}
+    </div>
+    <p>{{.Error}}</p>
 </body>
 </html>

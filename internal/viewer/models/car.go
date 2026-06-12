@@ -1,1 +1,32 @@
 package models
+
+type Car struct {
+	Id             int            `json:"id"`
+	Name           string         `json:"name"`
+	ManufacturerId int            `json:"manufacturerId"`
+	CategoryId     int            `json:"categoryId"`
+	Year           int            `json:"year"`
+	Specifications Specifications `json:"specifications"`
+	Manufacturer   Manufacturer
+	Categories     Categories
+	Image          string `json:"image"`
+}
+
+type Specifications struct {
+	Engine       string `json:"engine"`
+	Horsepower   int    `json:"horsepower"`
+	Transmission string `json:"transmission"`
+	Drivetrain   string `json:"drivetrain"`
+}
+
+type Manufacturer struct {
+	Id           int    `json:"id"`
+	Name         string `json:"name"`
+	Country      string `json:"country"`
+	FoundingYear int    `json:"foundingYear"`
+}
+
+type Categories struct {
+	Id   int    `json:"id"`
+	Name string `json:"name"`
+}
