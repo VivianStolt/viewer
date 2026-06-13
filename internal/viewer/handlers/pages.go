@@ -11,8 +11,7 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	cars := &Database{}
 	page := models.PageData{}
 	if r.URL.Path != "/" {
-		w.WriteHeader(http.StatusNotFound)
-		utils.GetTemplate("404.html").Execute(w, nil)
+		http.Redirect(w, r, "/", http.StatusPermanentRedirect)
 		return
 	}
 

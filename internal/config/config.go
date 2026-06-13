@@ -4,7 +4,7 @@ var Port = "8080"
 
 const (
 	API             = "http://localhost:3000/api/" // API endpoint for fetching cars.
-	MissingTemplate = "404.html" // Gets used if GetTemplate() doesn't find requested file.
+	MissingTemplate = "index.html" // Gets used if GetTemplate() doesn't find requested file.
 )
 
 // Messages, errors
