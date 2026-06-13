@@ -46,7 +46,7 @@ func GetTemplate(page string) *template.Template {
 	return tmpl
 }
 
-func ErrorWhileFetching(page *models.PageData, w http.ResponseWriter) {
+func ErrorWhileFetching(page models.PageData, w http.ResponseWriter) {
 	page.ErrorMessage = "Failed to fetch from API"
 	w.WriteHeader(http.StatusInternalServerError)
 	GetTemplate("index.html").Execute(w, page)
