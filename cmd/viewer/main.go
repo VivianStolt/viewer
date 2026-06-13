@@ -14,7 +14,13 @@ func main() {
 	utils.ParsePort(&config.Port)
 	utils.DisplayWelcomeMessage()
 
-	mux.HandleFunc("/", handlers.Handler)
+	db := handlers.Database{}
+	if err := db.UpdateDB(); err != nil {
+		log.Println(config.UnableToFetchError)
+	}
+
+	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("../../web/static"))))
+	mux.HandleFunc("/", db.Handler)
 
 	log.Fatal(http.ListenAndServe(":"+config.Port, mux))
 }

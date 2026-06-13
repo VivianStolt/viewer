@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"io"
 
+	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/config"
 	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/viewer/api"
 	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/viewer/models"
 )
@@ -38,6 +39,11 @@ func (db *Database) FetchAllCars() error {
 		return err
 	}
 
+	// Adding API URL in front for easier fetching (e.g. http://localhost:3000/api/images/corolla.jpg)
+	for i := range db.CarList {
+		db.CarList[i].Image = config.API + "images/" + db.CarList[i].Image
+	}
+
 	if err := db.UnmarshalData("manufacturers", &db.ManuList); err != nil {
 		return err
 	}
@@ -67,4 +73,13 @@ func (db *Database) AttachCarRelations() {
 			db.CarList[i].Categories = category
 		}
 	}
+}
+
+func (db *Database) UpdateDB() error {
+	if err := db.FetchAllCars(); err != nil {
+		return err
+	}
+
+	db.AttachCarRelations()
+	return nil
 }
