@@ -4,5 +4,10 @@ type PageData struct {
 	Cars          []Car
 	Manufacturers []Manufacturer
 	Categories    []Categories
+	Filters       FilterForm
 	ErrorMessage  string
+}
+
+type FilterForm struct {
+	Query string
 }

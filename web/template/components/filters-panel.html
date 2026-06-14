@@ -1,0 +1,19 @@
+{{define "filters-panel"}}
+<form
+    class="filters-panel"
+    hx-get="/"
+    hx-trigger="input changed delay:300ms from:input"
+    hx-target="#catalog-results"
+    hx-swap="innerHTML"
+    hx-push-url="true"
+<!-- hx-indicator="" -->
+
+<div class="filter-field">
+    <label for="filter-search">Search</label>
+    <input
+        id="filter-search"
+        type="search"
+        name="search"
+        placeholder="Audi, Mercedes, BMW..."
+        autocomplete="off">
+</div>
