@@ -6,39 +6,11 @@
     <title>Document</title>
 </head>
 <body>
-    <div style="display:flex; flex-direction: column; gap: 32px;">
+    <div style="background-color: black; display:flex; flex-direction: column; gap: 32px;">
         {{range .Cars}}
-            <div class="card">
-              <img src="{{.Image}}"></img>
-              <div>
-                <div>{{.Name}}</div>
-                <div>{{.Year}}</div>
-              </div>
-              <div>
-                <img src="/static/image/type.svg">
-                <div>Type</div>
-                <div>{{.Categories.Name}}</div>
-              </div>
-              <div>
-                <img src="/static/image/engine.svg">
-                <div>Engine size</div>
-                <div>{{.Specifications.Engine}}</div>
-              </div>
-              <div>
-                <img src="/static/image/transmission.svg">
-                <div>Transmission</div>
-                <div>{{.Specifications.Transmission}}</div>
-              </div>
-              <div>
-                <img src="/static/image/brand.svg">
-                <div>Brand</div>
-                <div>{{.Manufacturer.Name}}</div>
-              </div>
-              <button>View Details</button>
-              <button>Compare</button>
-            </div>
+            {{template "card" .}}
         {{end}}
     </div>
-    <p>{{.Error}}</p>
+    <p>{{.ErrorMessage}}</p>
 </body>
 </html>

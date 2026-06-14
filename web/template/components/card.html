@@ -1,0 +1,31 @@
+{{define "card"}}
+<div class="card">
+  <img src="{{.Image}}"></img>
+  <div>
+    <div>{{.Name}}</div>
+    <div>{{.Year}}</div>
+  </div>
+  <div>
+    {{template "type" .}}
+    <div>Type</div>
+    <div>{{.Categories.Name}}</div>
+  </div>
+  <div>
+    {{template "engine" .}}
+    <div>Engine size</div>
+    <div>{{.Specifications.Engine}}</div>
+  </div>
+  <div>
+    {{template "transmission" .}}
+    <div>Transmission</div>
+    <div>{{.Specifications.Transmission}}</div>
+  </div>
+  <div>
+    {{template "brand" .}}
+    <div>Brand</div>
+    <div>{{.Manufacturer.Name}}</div>
+  </div>
+  <button>View Details</button>
+  <button>Compare</button>
+</div>
+{{end}}

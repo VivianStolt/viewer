@@ -42,6 +42,8 @@ func GetTemplate(page string) *template.Template {
 		log.Println(config.InvalidTemplateError + page)
 		return GetTemplate(config.MissingTemplate)
 	}
+	template.Must(tmpl.ParseGlob("../../web/template/components/*.html"))
+	template.Must(tmpl.ParseGlob("../../web/static/image/*.svg"))
 
 	return tmpl
 }
