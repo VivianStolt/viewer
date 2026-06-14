@@ -6,4 +6,3 @@ type PageData struct {
 	Categories    []Categories
 	ErrorMessage  string
 }
-

@@ -7,23 +7,17 @@ import (
 	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/viewer/models"
 )
 
-func Handler(w http.ResponseWriter, r *http.Request) {
-	cars := &Database{}
-	page := models.PageData{}
+func (db *Database) Handler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
 		http.Redirect(w, r, "/", http.StatusPermanentRedirect)
 		return
 	}
 
-	if err := cars.FetchAllCars(); err != nil {
-		utils.ErrorWhileFetching(page, w)
+	page := models.PageData{
+		Manufacturers: db.ManuList,
+		Categories:    db.CateList,
+		Cars:          db.CarList,
 	}
-
-	cars.AttachCarRelations()
-
-	page.Manufacturers = cars.ManuList
-	page.Categories = cars.CateList
-	page.Cars = cars.CarList
 
 	utils.GetTemplate("index.html").Execute(w, page)
 }
