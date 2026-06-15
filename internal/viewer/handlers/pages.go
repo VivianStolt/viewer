@@ -13,16 +13,20 @@ func (db *Database) Handler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Apply(db.CarList, filtersFromQuery(r.URL.Query())...)
-
 	page := models.PageData{
 		Manufacturers: db.ManuList,
 		Categories:    db.CateList,
-		Cars:          db.CarList,
+		Cars:          utils.Apply(db.CarList, filtersFromQuery(r.URL.Query())...),
 		Filters:       filterFormFromRequest(r),
 	}
 
-	utils.GetTemplate("index.html").Execute(w, page)
+	tmpl := utils.GetTemplate("index.html")
+	if r.Header.Get("HX-Request") == "true" {
+		tmpl.ExecuteTemplate(w, "filter-results", page)
+		return
+	}
+
+	tmpl.Execute(w, page)
 }
 
 func filterFormFromRequest(r *http.Request) models.FilterForm {

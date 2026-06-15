@@ -15,7 +15,7 @@ type Database struct {
 	CateList []models.Categories
 }
 
-func (db *Database) UnmarshalData(path string, destination any) error {
+func (db *Database) unmarshalData(path string, destination any) error {
 	var response, err = api.FetchApi(path)
 	if err != nil {
 		return err
@@ -34,8 +34,8 @@ func (db *Database) UnmarshalData(path string, destination any) error {
 	return nil
 }
 
-func (db *Database) FetchAllCars() error {
-	if err := db.UnmarshalData("models", &db.CarList); err != nil {
+func (db *Database) fetchAllCars() error {
+	if err := db.unmarshalData("models", &db.CarList); err != nil {
 		return err
 	}
 
@@ -44,17 +44,17 @@ func (db *Database) FetchAllCars() error {
 		db.CarList[i].Image = config.API + "images/" + db.CarList[i].Image
 	}
 
-	if err := db.UnmarshalData("manufacturers", &db.ManuList); err != nil {
+	if err := db.unmarshalData("manufacturers", &db.ManuList); err != nil {
 		return err
 	}
 
-	if err := db.UnmarshalData("categories", &db.CateList); err != nil {
+	if err := db.unmarshalData("categories", &db.CateList); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (db *Database) AttachCarRelations() {
+func (db *Database) attachCarRelations() {
 	manufacturerByID := make(map[int]models.Manufacturer, len(db.ManuList))
 	for _, manufacturer := range db.ManuList {
 		manufacturerByID[manufacturer.Id] = manufacturer
@@ -76,10 +76,10 @@ func (db *Database) AttachCarRelations() {
 }
 
 func (db *Database) UpdateDB() error {
-	if err := db.FetchAllCars(); err != nil {
+	if err := db.fetchAllCars(); err != nil {
 		return err
 	}
 
-	db.AttachCarRelations()
+	db.attachCarRelations()
 	return nil
 }

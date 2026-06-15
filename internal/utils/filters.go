@@ -1,0 +1,47 @@
+package utils
+
+import (
+	"strings"
+
+	"github.com/lithammer/fuzzysearch/fuzzy"
+
+	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/viewer/models"
+)
+
+type Filter func(models.Car) bool
+
+func Apply(cars []models.Car, filters ...Filter) []models.Car {
+	if len(filters) == 0 {
+		return cars
+	}
+
+	var out []models.Car
+	for _, car := range cars {
+		matched := true
+		for _, filter := range filters {
+			if !filter(car) {
+				matched = false
+				break
+			}
+		}
+
+		if matched {
+			out = append(out, car)
+		}
+	}
+	return out
+}
+
+func Search(q string) Filter {
+	q = strings.ToLower(strings.TrimSpace(q))
+	return func(car models.Car) bool {
+		carNameLower := strings.ToLower(car.Name)
+		searchWords := strings.Split(strings.ToLower(q), " ")
+		for _, searchWord := range searchWords {
+			if !fuzzy.Match(searchWord, carNameLower) {
+				return false
+			}
+		}
+		return true
+	}
+}

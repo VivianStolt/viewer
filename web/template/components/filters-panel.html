@@ -2,10 +2,11 @@
 <form
     class="filters-panel"
     hx-get="/"
-    hx-trigger="input changed delay:300ms from:input"
-    hx-target="#catalog-results"
+    hx-trigger="input changed delay:300ms from:input, change from:select, submit"
     hx-swap="innerHTML"
     hx-push-url="true"
+    hx-target="#filter-results" 
+    >
 <!-- hx-indicator="" -->
 
 <div class="filter-field">
@@ -14,6 +15,15 @@
         id="filter-search"
         type="search"
         name="search"
+        value="{{.Filters.Query}}"
         placeholder="Audi, Mercedes, BMW..."
         autocomplete="off">
 </div>
+</form>
+{{end}}
+
+{{define "filter-results"}}
+    {{range .Cars}}
+        {{template "card" .}}
+    {{end}}
+{{end}}
