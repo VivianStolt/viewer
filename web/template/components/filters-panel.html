@@ -9,6 +9,14 @@
     >
 <!-- hx-indicator="" -->
 
+{{template "search-bar" .}}
+
+<!-- {{template "manufacturers-multi-select-check-box" .}}  <-- voi tehä lyhyemmän nimen mut tein vaan inspikseks esimerkin minkä filterin esim vois kokata mut u do u -->
+
+</form>
+{{end}}
+
+{{define "search-bar"}}
 <div class="filter-field">
     <label for="filter-search">Search</label>
     <input
@@ -19,7 +27,6 @@
         placeholder="Audi, Mercedes, BMW..."
         autocomplete="off">
 </div>
-</form>
 {{end}}
 
 {{define "filter-results"}}
