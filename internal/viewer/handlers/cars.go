@@ -26,10 +26,10 @@ func (db *Database) UnmarshalData(path string, destination any) error {
 	}
 
 	body, err := io.ReadAll(response.Body)
+	defer response.Body.Close()
 	if err != nil {
 		return err
 	}
-	defer response.Body.Close()
 
 	if err := json.Unmarshal(body, destination); err != nil {
 		return err
@@ -38,9 +38,30 @@ func (db *Database) UnmarshalData(path string, destination any) error {
 	return nil
 }
 
-func (db *Database) FetchAllCars() error {
-	if err := db.UnmarshalData("models", &db.CarList); err != nil {
-		return err
+func (db *Database) FetchAllCars() []error {
+	var (
+		wg     sync.WaitGroup
+		mu     sync.Mutex
+		errors []error
+	)
+
+	fetch := func(path string, destination any) {
+		defer wg.Done()
+		if err := db.UnmarshalData(path, destination); err != nil {
+			mu.Lock()
+			errors = append(errors, err)
+			mu.Unlock()
+		}
+	}
+
+	wg.Add(3)
+	go fetch("models", &db.CarList)
+	go fetch("manufacturers", &db.ManuList)
+	go fetch("categories", &db.CateList)
+	wg.Wait()
+
+	if len(errors) > 0 {
+		return errors
 	}
 
 	// Adding API URL in front for easier fetching (e.g. http://localhost:3000/api/images/corolla.jpg)
@@ -48,13 +69,6 @@ func (db *Database) FetchAllCars() error {
 		db.CarList[i].Image = config.API + "images/" + db.CarList[i].Image
 	}
 
-	if err := db.UnmarshalData("manufacturers", &db.ManuList); err != nil {
-		return err
-	}
-
-	if err := db.UnmarshalData("categories", &db.CateList); err != nil {
-		return err
-	}
 	return nil
 }
 
@@ -79,12 +93,12 @@ func (db *Database) AttachCarRelations() {
 	}
 }
 
-func (db *Database) UpdateDB() error {
+func (db *Database) UpdateDB() []error {
 	db.mu.Lock() // Blocks all others access to database until it's updated.
 	defer db.mu.Unlock()
 
-	if err := db.FetchAllCars(); err != nil {
-		return err
+	if errors := db.FetchAllCars(); len(errors) > 0 {
+		return errors
 	}
 
 	db.AttachCarRelations()
