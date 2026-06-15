@@ -14,10 +14,8 @@ func main() {
 	utils.ParsePort(&config.Port)
 	utils.DisplayWelcomeMessage()
 
-	db := handlers.Database{}
-	if err := db.UpdateDB(); err != nil {
-		log.Println(config.UnableToFetchError)
-	}
+	db := &handlers.Database{}
+	go handlers.SyncDB(db) // Start loop to keep API updated. Fetches and updates data every 60s
 
 	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("../../web/static"))))
 	mux.HandleFunc("/", db.Handler)
