@@ -49,9 +49,5 @@ func GetTemplates(pages []string) []string {
 		templates[page] = tmpl
 	}
 
-	if len(invalidTemplates) != 0 {
-		return invalidTemplates
-	}
-
-	return nil
+	return invalidTemplates
 }
