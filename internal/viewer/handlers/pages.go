@@ -55,11 +55,3 @@ func GetTemplates(pages []string) []string {
 
 	return nil
 }
-
-/* Onks täl mitää käyttötarkotust? Ei ainakaa vie.
-func errorWhileFetching(page models.PageData, w http.ResponseWriter) {
-	page.ErrorMessage = "Failed to fetch from API"
-	w.WriteHeader(http.StatusInternalServerError)
-	templates["index.html"].Execute(w, page)
-	}
-*/

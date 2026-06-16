@@ -1,5 +1,6 @@
 package config
 
+// Defaults, can be overwritten on startup with flags.
 var (
 	Port = "8080"
 	API  = "http://localhost:3000/api/" // API endpoint for fetching cars.
