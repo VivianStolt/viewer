@@ -3,6 +3,9 @@ package handlers
 import (
 	"encoding/json"
 	"io"
+	"log"
+	"sync"
+	"time"
 
 	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/config"
 	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/viewer/api"
@@ -10,6 +13,7 @@ import (
 )
 
 type Database struct {
+	mu       sync.RWMutex // Used to control the state of database.
 	CarList  []models.Car
 	ManuList []models.Manufacturer
 	CateList []models.Categories
@@ -76,10 +80,23 @@ func (db *Database) AttachCarRelations() {
 }
 
 func (db *Database) UpdateDB() error {
+	db.mu.Lock() // Blocks all others access to database until it's updated.
+	defer db.mu.Unlock()
+
 	if err := db.FetchAllCars(); err != nil {
 		return err
 	}
 
 	db.AttachCarRelations()
 	return nil
+}
+
+func SyncDB(db *Database) {
+	for {
+		if err := db.UpdateDB(); err != nil {
+			log.Println(config.UnableToFetchError)
+		}
+
+		time.Sleep(60 * time.Second)
+	}
 }

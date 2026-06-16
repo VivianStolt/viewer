@@ -9,8 +9,9 @@ const (
 
 // Messages, errors
 const (
-	WelcomeMessage       = "Starting server at "                                                // Runs on startup; [WelcomeMessage] http://localhost:8080
-	InvalidPortError     = "[!] Invalid port, must be between 2 and 65535. Defaulting to 8080." // Incase user specified a port outside of range, contains characters etc.
-	InvalidTemplateError = "[!] Couldn't find requested template: "                             // Gets used in GetTemplate() [InvalidTemplateError]index.html
-	UnableToFetchError   = "[!] Couldn't fetch API! Are you sure it's running?"
+	WelcomeMessage        = "Starting server at "                                                // Runs on startup; [WelcomeMessage] http://localhost:8080
+	SuccesfulFetchMessage = "Database updated succesfully"
+	InvalidPortError      = "[!] Invalid port, must be between 2 and 65535. Defaulting to 8080." // Incase user specified a port outside of range, contains characters etc.
+	InvalidTemplateError  = "[!] Couldn't find requested template: "                             // Gets used in GetTemplate() [InvalidTemplateError]index.html
+	UnableToFetchError    = "[!] Couldn't fetch API! Are you sure it's running?"
 )
