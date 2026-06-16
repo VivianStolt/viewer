@@ -10,8 +10,8 @@ import (
 )
 
 func ParseFlags() {
-	port := flag.String("port", "8080", "Server port")
-	api := flag.String("api", "http://localhost:3000/api/", "API URL")
+	port := flag.String("port", config.Port, "Server port")
+	api := flag.String("api", config.API, "API URL")
 	flag.Parse()
 
 	portInt, err := strconv.Atoi(*port)
