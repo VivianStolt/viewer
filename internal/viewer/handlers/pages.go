@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"log"
 	"net/http"
 
 	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/utils"
@@ -22,11 +23,17 @@ func (db *Database) Handler(w http.ResponseWriter, r *http.Request) {
 
 	tmpl := utils.GetTemplate("index.html")
 	if r.Header.Get("HX-Request") == "true" {
-		tmpl.ExecuteTemplate(w, "filter-results", page)
+		if err := tmpl.ExecuteTemplate(w, "filter-results", page); err != nil {
+			log.Println(err)
+			http.Error(w, "template render failed", http.StatusInternalServerError)
+		}
 		return
 	}
 
-	tmpl.Execute(w, page)
+	if err := tmpl.Execute(w, page); err != nil {
+		log.Println(err)
+		http.Error(w, "template render failed", http.StatusInternalServerError)
+	}
 }
 
 func filterFormFromRequest(r *http.Request) models.FilterForm {

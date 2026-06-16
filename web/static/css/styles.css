@@ -1,0 +1,109 @@
+:root {
+    --primary: #FDEDFF;
+    --primary-70:  rgba(253, 237, 255, 0.7);
+    --primary-15:  rgba(253, 237, 255, 0.15);
+    --accent: #F6B408;
+    --secondary: #000400;
+    --gl-border-l: hsl(251, 13%, 68%);
+    --gl-border-d: hsl(259, 13%, 28%);
+    --xxl: 4rem;
+    --xl: 2rem;
+    --md: 1.5rem;
+    --s: 1rem;
+    --xs: 0.5rem;
+}
+
+body {
+    color: var(--primary);
+    position: relative;
+    background-image: url(../image/banner-car.png);
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    margin: 0;
+}
+
+header {
+    position: sticky;
+    top: var(--xxl);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+}
+
+.filters-panel {
+    width: fit-content;
+}
+
+.car-container {
+    background: radial-gradient(213.38% 192.9% at 40.32% -8.67%,  #000400 24.69%, #441A56 75.43%);
+}
+
+.car-selections {
+    display: flex;
+    flex-direction: column;
+    gap: var(--md);
+    padding: var(--xl);
+    width: 100vw;
+    margin: 0;
+}
+
+#filter-results {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--s);
+    justify-content: start;
+    padding: var(--xxl);
+}
+
+.hero-space {
+  height: calc(50vh - 40px);
+  width: 100%;
+}
+
+.card {
+    flex: 0 0 calc(25% - (var(--s) * 3) / 4);
+    height: fit-content;
+    border-radius: var(--md);
+    overflow: hidden;
+}
+
+.glass {
+    border-radius: var(--md);
+    --border-width: 1px;
+    position: relative;
+    background: conic-gradient(from 0deg at 100% 100%, #0004002a 0deg, #441a5644 271.56deg, #00040031 360deg);
+    backdrop-filter: blur(12px);
+}
+
+.glass::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    border: var(--border-width) solid transparent;
+    background: linear-gradient(var(--primary-70), var(--primary-15)) border-box;
+    mask: linear-gradient(black, black) border-box,
+    linear-gradient(black, black) padding-box;
+    mask-composite: subtract;
+}
+
+.car-details-wrapper {
+    position: relative;
+    height: fit-content;
+    width: 100%;
+}
+
+.car-details {
+    position: relative;
+    top: -30px;
+    left: 0;
+    right: 0;
+    padding: var(--s);
+    > div {
+        display: flex;
+        flex-direction: row;
+
+    }
+}

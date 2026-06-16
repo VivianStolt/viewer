@@ -3,12 +3,10 @@ package utils
 import (
 	"html/template"
 	"log"
-	"net/http"
 	"os"
 	"strconv"
 
 	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/config"
-	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/viewer/models"
 )
 
 func ParsePort(port *string) {
@@ -46,10 +44,4 @@ func GetTemplate(page string) *template.Template {
 	template.Must(tmpl.ParseGlob("../../web/static/image/*.svg"))
 
 	return tmpl
-}
-
-func ErrorWhileFetching(page models.PageData, w http.ResponseWriter) {
-	page.ErrorMessage = "Failed to fetch from API"
-	w.WriteHeader(http.StatusInternalServerError)
-	GetTemplate("index.html").Execute(w, page)
 }

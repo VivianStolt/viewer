@@ -4,15 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/htmx.org@1.9.12"></script>
 </head>
 <body>
-    {{template "filters-panel" .}}
-    <div style="background-color: black; display:flex; flex-direction: column; gap: 32px;">
+    <div class="hero-space"></div>
+    <header>
+        {{template "filters-panel" .}}
+    </header>
+    <div class="hero-space"></div>
+    <div class="car-container">
         <section id="filter-results" class="catalog-results" aria-live="polite">
             {{template "filter-results" .}}
         </section>
     </div>
     <p>{{.ErrorMessage}}</p>
+
+    <script type="module" src="/static/js/liquid-glass.js"></script>
 </body>
 </html>
