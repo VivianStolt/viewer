@@ -3,6 +3,9 @@ package handlers
 import (
 	"encoding/json"
 	"io"
+	"log"
+	"sync"
+	"time"
 
 	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/config"
 	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/viewer/api"
@@ -10,6 +13,7 @@ import (
 )
 
 type Database struct {
+	mu       sync.RWMutex // Used to control the state of database.
 	CarList  []models.Car
 	ManuList []models.Manufacturer
 	CateList []models.Categories
@@ -22,10 +26,10 @@ func (db *Database) unmarshalData(path string, destination any) error {
 	}
 
 	body, err := io.ReadAll(response.Body)
+	defer response.Body.Close()
 	if err != nil {
 		return err
 	}
-	defer response.Body.Close()
 
 	if err := json.Unmarshal(body, destination); err != nil {
 		return err
@@ -34,9 +38,30 @@ func (db *Database) unmarshalData(path string, destination any) error {
 	return nil
 }
 
-func (db *Database) fetchAllCars() error {
-	if err := db.unmarshalData("models", &db.CarList); err != nil {
-		return err
+func (db *Database) FetchAllCars() []error {
+	var (
+		wg     sync.WaitGroup
+		mu     sync.Mutex
+		errors []error
+	)
+
+	fetch := func(path string, destination any) {
+		defer wg.Done()
+		if err := db.unmarshalData(path, destination); err != nil {
+			mu.Lock()
+			errors = append(errors, err)
+			mu.Unlock()
+		}
+	}
+
+	wg.Add(3)
+	go fetch("models", &db.CarList)
+	go fetch("manufacturers", &db.ManuList)
+	go fetch("categories", &db.CateList)
+	wg.Wait()
+
+	if len(errors) > 0 {
+		return errors
 	}
 
 	// Adding API URL in front for easier fetching (e.g. http://localhost:3000/api/images/corolla.jpg)
@@ -44,13 +69,6 @@ func (db *Database) fetchAllCars() error {
 		db.CarList[i].Image = config.API + "images/" + db.CarList[i].Image
 	}
 
-	if err := db.unmarshalData("manufacturers", &db.ManuList); err != nil {
-		return err
-	}
-
-	if err := db.unmarshalData("categories", &db.CateList); err != nil {
-		return err
-	}
 	return nil
 }
 
@@ -75,11 +93,24 @@ func (db *Database) attachCarRelations() {
 	}
 }
 
-func (db *Database) UpdateDB() error {
-	if err := db.fetchAllCars(); err != nil {
-		return err
+func (db *Database) UpdateDB() []error {
+	db.mu.Lock() // Blocks all others access to database until it's updated.
+	defer db.mu.Unlock()
+
+	if errors := db.FetchAllCars(); len(errors) > 0 {
+		return errors
 	}
 
 	db.attachCarRelations()
 	return nil
+}
+
+func SyncDB(db *Database) {
+	for {
+		if err := db.UpdateDB(); err != nil {
+			log.Println(config.UnableToFetchError)
+		}
+
+		time.Sleep(60 * time.Second)
+	}
 }

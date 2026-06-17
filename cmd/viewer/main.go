@@ -10,14 +10,17 @@ import (
 )
 
 func main() {
-	mux := http.NewServeMux()
-	utils.ParsePort(&config.Port)
+	// Fetching all templates to memory, so don't have to repeat that on each load.
+	if invalid := handlers.GetTemplates([]string{"index.html"}); len(invalid) != 0 {
+		log.Fatalf("%v%v", config.InvalidTemplateError, invalid)
+	}
+
+	utils.ParseFlags()
 	utils.DisplayWelcomeMessage()
 
-	db := handlers.Database{}
-	if err := db.UpdateDB(); err != nil {
-		log.Println(config.UnableToFetchError)
-	}
+	mux := http.NewServeMux()
+	db := &handlers.Database{}
+	go handlers.SyncDB(db) // Start loop to keep API updated. Fetches and updates data every 60s
 
 	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("../../web/static"))))
 	mux.HandleFunc("/", db.Handler)

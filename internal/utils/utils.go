@@ -1,7 +1,7 @@
 package utils
 
 import (
-	"html/template"
+	"flag"
 	"log"
 	"os"
 	"strconv"
@@ -9,18 +9,18 @@ import (
 	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/config"
 )
 
-func ParsePort(port *string) {
-	if len(os.Args) < 2 {
-		return
-	}
+func ParseFlags() {
+	port := flag.String("port", config.Port, "Server port")
+	api := flag.String("api", config.API, "API URL")
+	flag.Parse()
 
-	portInt, err := strconv.Atoi(os.Args[1])
+	portInt, err := strconv.Atoi(*port)
 	if err != nil || portInt < 2 || portInt > 65535 {
 		log.Println(config.InvalidPortError)
-		return
+	} else {
+		config.Port = *port
 	}
-
-	*port = os.Args[1]
+	config.API = *api
 }
 
 func DisplayWelcomeMessage() {
@@ -28,20 +28,8 @@ func DisplayWelcomeMessage() {
 	if err != nil {
 		log.Println("[!] " + err.Error())
 		log.Println(config.WelcomeMessage + ":" + config.Port)
-		return
+	} else {
+		log.Println(config.WelcomeMessage + "http://" + host + ":" + config.Port)
 	}
-
-	log.Println(config.WelcomeMessage + "http://" + host + ":" + config.Port)
-}
-
-func GetTemplate(page string) *template.Template {
-	tmpl, err := template.ParseFiles("../../web/template/" + page)
-	if err != nil {
-		log.Println(config.InvalidTemplateError + page)
-		return GetTemplate(config.MissingTemplate)
-	}
-	template.Must(tmpl.ParseGlob("../../web/template/components/*.html"))
-	template.Must(tmpl.ParseGlob("../../web/static/image/*.svg"))
-
-	return tmpl
+	log.Println(config.APIMessage + config.API)
 }

@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"html/template"
 	"log"
 	"net/http"
 
@@ -8,32 +9,49 @@ import (
 	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/viewer/models"
 )
 
+var templates = make(map[string]*template.Template)
+
 func (db *Database) Handler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
 		http.Redirect(w, r, "/", http.StatusPermanentRedirect)
 		return
 	}
 
+	db.mu.RLock() // Making database read-only until PageData is structured.
 	page := models.PageData{
 		Manufacturers: db.ManuList,
 		Categories:    db.CateList,
 		Cars:          utils.Apply(db.CarList, filtersFromQuery(r.URL.Query())...),
 		Filters:       filterFormFromRequest(r),
 	}
+	db.mu.RUnlock()
 
-	tmpl := utils.GetTemplate("index.html")
-	if r.Header.Get("HX-Request") == "true" {
-		if err := tmpl.ExecuteTemplate(w, "filter-results", page); err != nil {
-			log.Println(err)
-			http.Error(w, "template render failed", http.StatusInternalServerError)
-		}
-		return
-	}
-
-	if err := tmpl.Execute(w, page); err != nil {
+	if err := templates["index.html"].Execute(w, page); err != nil {
 		log.Println(err)
-		http.Error(w, "template render failed", http.StatusInternalServerError)
 	}
+}
+
+func GetTemplates(pages []string) []string {
+	invalidTemplates := []string{}
+
+	for _, page := range pages {
+		if _, ok := templates[page]; ok {
+			invalidTemplates = append(invalidTemplates, page)
+			continue
+		}
+
+		tmpl, err := template.ParseFiles("../../web/template/" + page)
+		if err != nil {
+			invalidTemplates = append(invalidTemplates, page)
+			continue
+		}
+
+		template.Must(tmpl.ParseGlob("../../web/template/components/*.html"))
+		template.Must(tmpl.ParseGlob("../../web/static/image/*.svg"))
+		templates[page] = tmpl
+	}
+
+	return invalidTemplates
 }
 
 func filterFormFromRequest(r *http.Request) models.FilterForm {

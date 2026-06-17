@@ -1,7 +1,18 @@
 {{define "card"}}
 <div class="card">
-  <div class="w-full aspect-[3/2]">
-    <img class="w-full h-full object-cover" src="{{.Image}}"></img>
+  <div class="w-full aspect-[3/2] {{if not .Image}}is-placeholder{{end}}">
+    <img    class="w-full h-full object-cover"
+            src="{{if .Image}}{{.Image}}{{else}}http://localhost:3000/api/images/toyota_corolla.jpg{{end}}"
+            alt="{{.Name}}"
+            loading="lazy"
+            onerror="
+                this.onerror = null;
+                this.closest('.car-photo').classList.add('is-placeholder');
+                this.src =
+                    'http://localhost:3000/api/images/toyota_corolla.jpg';
+            "
+    />
+    <span class="placeholder-label">Placeholder image</span>
   </div>
   <div class="car-details-wrapper">
     <div class="car-details glass">
@@ -36,10 +47,3 @@
 </div>
 {{end}}
 
-<!-- {{define "type"}}{{end}}
-
-{{define "engine"}}{{end}}
-
-{{define "transmission"}}{{end}}
-
-{{define "brand"}}{{end}} -->
