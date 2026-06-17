@@ -1,31 +1,45 @@
 {{define "card"}}
 <div class="card">
-  <img src="{{.Image}}"></img>
-  <div>
-    <div>{{.Name}}</div>
-    <div>{{.Year}}</div>
+  <div class="w-full aspect-[3/2]">
+    <img class="w-full h-full object-cover" src="{{.Image}}"></img>
   </div>
-  <div>
-    {{template "type" .}}
-    <div>Type</div>
-    <div>{{.Categories.Name}}</div>
+  <div class="car-details-wrapper">
+    <div class="car-details glass">
+      <div>
+        <h3 style="color: var(--accent)">{{.Name}}</h3>
+        <h3 style="color: var(--primary-70)">{{.Year}}</h3>
+      </div>
+      <div>
+        <div class="label-group">
+          {{template "type-icon" .}}
+          <p>Type</p>
+        </div>
+        <p>{{.Categories.Name}}</p>
+      </div>
+      <div>
+        <div class="label-group">
+          {{template "engine-icon" .}}
+          <p>Engine size</p>
+        </div>
+        <p>{{.Specifications.Engine}}</p>
+      </div>
+      <div>
+        <div class="label-group">
+          {{template "transmission-icon" .}}
+          <p>Transmission</p>
+        </div>
+        <p>{{.Specifications.Transmission}}</p>
+      </div>
+      <div>
+        <div class="label-group">
+          {{template "brand-icon" .}}
+          <p>Brand</p>
+        </div>
+        <p>{{.Manufacturer.Name}}</p>
+      </div>
+      <button>View Details</button>
+      <button>Compare</button>
+    </div>
   </div>
-  <div>
-    {{template "engine" .}}
-    <div>Engine size</div>
-    <div>{{.Specifications.Engine}}</div>
-  </div>
-  <div>
-    {{template "transmission" .}}
-    <div>Transmission</div>
-    <div>{{.Specifications.Transmission}}</div>
-  </div>
-  <div>
-    {{template "brand" .}}
-    <div>Brand</div>
-    <div>{{.Manufacturer.Name}}</div>
-  </div>
-  <button>View Details</button>
-  <button>Compare</button>
 </div>
 {{end}}
