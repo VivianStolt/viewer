@@ -1,31 +1,44 @@
 {{define "card"}}
 <div class="card">
-  <img src="{{.Image}}"></img>
-  <div>
-    <div>{{.Name}}</div>
-    <div>{{.Year}}</div>
-  </div>
-  <div>
-    {{template "type" .}}
-    <div>Type</div>
-    <div>{{.Categories.Name}}</div>
-  </div>
-  <div>
-    {{template "engine" .}}
-    <div>Engine size</div>
-    <div>{{.Specifications.Engine}}</div>
-  </div>
-  <div>
-    {{template "transmission" .}}
-    <div>Transmission</div>
-    <div>{{.Specifications.Transmission}}</div>
-  </div>
-  <div>
-    {{template "brand" .}}
-    <div>Brand</div>
-    <div>{{.Manufacturer.Name}}</div>
-  </div>
-  <button>View Details</button>
-  <button>Compare</button>
+    <div class="car-photo {{if not .Image}}is-placeholder{{end}}">
+        <img
+            src="{{if .Image}}{{.Image}}{{else}}http://localhost:3000/api/images/toyota_corolla.jpg{{end}}"
+            alt="{{.Name}}"
+            loading="lazy"
+            onerror="
+                this.onerror = null;
+                this.closest('.car-photo').classList.add('is-placeholder');
+                this.src =
+                    'http://localhost:3000/api/images/toyota_corolla.jpg';
+            "
+        />
+        <span class="placeholder-label">Placeholder image</span>
+    </div>
+    <div>
+        <div>{{.Name}}</div>
+        <div>{{.Year}}</div>
+    </div>
+    <div>
+        {{template "type" .}}
+        <div>Type</div>
+        <div>{{.Categories.Name}}</div>
+    </div>
+    <div>
+        {{template "engine" .}}
+        <div>Engine size</div>
+        <div>{{.Specifications.Engine}}</div>
+    </div>
+    <div>
+        {{template "transmission" .}}
+        <div>Transmission</div>
+        <div>{{.Specifications.Transmission}}</div>
+    </div>
+    <div>
+        {{template "brand" .}}
+        <div>Brand</div>
+        <div>{{.Manufacturer.Name}}</div>
+    </div>
+    <button>View Details</button>
+    <button>Compare</button>
 </div>
 {{end}}
