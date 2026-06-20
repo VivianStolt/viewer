@@ -15,7 +15,11 @@
     <script src="https://unpkg.com/htmx.org@1.9.12"></script>
   </head>
   <body>
-    <div class="car-container">
+    <div class="hero-space"></div>
+    <header>
+      Sample Text
+    </header>
+    <div class="hero-space"></div>   <div class="car-container">
       <section id="filter-results" class="catalog-results" aria-live="polite">
         {{range .Cars}} {{template "card" .}} {{end}}
       </section>
