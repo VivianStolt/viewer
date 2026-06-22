@@ -60,7 +60,9 @@ header {
   top: var(--s);
   z-index: 1000;
   display: flex;
+  flex-direction: column;
   justify-content: center;
+  align-items: center;
 }
 
 .filters-panel {
@@ -161,11 +163,8 @@ header {
   gap: var(--xs);
 }
 
-.button-group {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
+.pill::placeholder {
+  color: var(--primary-70);
 }
 
 .pill {
@@ -175,10 +174,13 @@ header {
   padding: var(--xs) var(--s);
   backdrop-filter: blur(12px);
   border-radius: 100px;
+  height: 2.5rem;
 
   position: relative;
+  justify-content: center;
+  align-items: center;
   background: conic-gradient(
-    from 0deg at 100% 100%,
+    from 45deg at 100% 100%,
     rgba(253, 237, 255, 0.55) 0deg,
     rgba(68, 26, 86, 0.35) 271.56deg,
     rgba(253, 237, 255, 0.55) 360deg
@@ -216,4 +218,36 @@ header {
 .header-group {
   display: flex;
   flex-direction: row;
+}
+
+.separate {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.search-bar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: left;
+  width: 50%;
+  gap: var(--s);
+  color: var(--primary);
+
+  > input {
+    z-index: 1;
+    width: 100%;
+    background-color: transparent;
+    color: var(--primary);
+  }
+
+  > input::placeholder {
+    color: var(--primary-70)
+  }
+
+  > input:focus {
+    outline: none;
+  }
 }
