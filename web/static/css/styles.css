@@ -167,6 +167,10 @@ header {
   color: var(--primary-70);
 }
 
+.pill:focus {
+  outline: none;
+}
+
 .pill {
   font-family: Liter;
   font-size: var(--s);
@@ -175,6 +179,11 @@ header {
   backdrop-filter: blur(12px);
   border-radius: 100px;
   height: 2.5rem;
+
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
 
   position: relative;
   justify-content: center;
