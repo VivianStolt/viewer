@@ -21,6 +21,17 @@ body {
   background-attachment: fixed;
   margin: 0;
 
+  h1 {
+    font-family: Khand;
+    font-weight: 600;
+    font-style: SemiBold;
+    font-size: var(--xxl);
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+
   h3 {
     font-family: Khand;
     font-weight: 600;
@@ -44,20 +55,9 @@ body {
   }
 }
 
-h1 {
-  font-family: Khand;
-  font-weight: 600;
-  font-style: SemiBold;
-  font-size: 48px;
-  line-height: 100%;
-  letter-spacing: 0%;
-  vertical-align: middle;
-  text-transform: uppercase;
-}
-
 header {
   position: sticky;
-  top: var(--xxl);
+  top: var(--s);
   z-index: 1000;
   display: flex;
   justify-content: center;
@@ -93,7 +93,7 @@ header {
 }
 
 .hero-space {
-  height: calc(50vh - 40px);
+  height: calc(50vh - 88px);
   width: 100%;
 }
 
@@ -159,4 +159,61 @@ header {
   flex-direction: row;
   align-items: center;
   gap: var(--xs);
+}
+
+.button-group {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+.pill {
+  font-family: Liter;
+  font-size: var(--s);
+  color: var(--primary-70);
+  padding: var(--xs) var(--s);
+  backdrop-filter: blur(12px);
+  border-radius: 100px;
+
+  position: relative;
+  background: conic-gradient(
+    from 0deg at 100% 100%,
+    rgba(253, 237, 255, 0.55) 0deg,
+    rgba(68, 26, 86, 0.35) 271.56deg,
+    rgba(253, 237, 255, 0.55) 360deg
+  );
+
+  box-shadow:
+    inset 0 1px 0 rgba(253, 237, 255, 0.45),
+    /* top shine */ 0 0 0 1px rgba(253, 237, 255, 0.1); /* subtle outer border */
+}
+
+.pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid transparent;
+  background: linear-gradient(
+      120deg,
+      rgba(253, 237, 255, 0) 0%,
+      rgba(253, 237, 255, 0.75) 30%,
+      /* peak of the shine */ rgba(253, 237, 255, 0.55) 50%,
+      rgba(253, 237, 255, 0) 80%
+    )
+    border-box;
+  mask:
+    linear-gradient(black, black) border-box,
+    linear-gradient(black, black) padding-box;
+  mask-composite: subtract;
+  -webkit-mask:
+    linear-gradient(black, black) border-box,
+    linear-gradient(black, black) padding-box;
+  -webkit-mask-composite: destination-out;
+}
+
+.header-group {
+  display: flex;
+  flex-direction: row;
 }
