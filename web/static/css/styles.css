@@ -264,3 +264,15 @@ header {
     outline: none;
   }
 }
+
+.compare-bar {
+  position: sticky;
+  bottom: var(--s);
+  z-index: 1000;
+  margin-left: var(--xxl);
+  margin-right: var(--xxl);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}

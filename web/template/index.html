@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="/static/css/styles.css" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+    <script src="../static/js/compare.js"></script>
   </head>
   <body>
     <div class="hero-space"></div>
@@ -35,7 +36,7 @@
       <section id="filter-results" class="catalog-results" aria-live="polite">
         {{range .Cars}} {{template "card" .}} {{end}}
       </section>
+      {{template "compare-bar" .}}
     </div>
-    <p>{{.ErrorMessage}}</p>
   </body>
 </html>

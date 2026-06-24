@@ -1,0 +1,16 @@
+{{define "compare-bar"}}
+<div class="pill compare-bar">
+  <div class="separate" style="gap: var(--xs)">
+    <p id="cart-count">0/3</p>
+    <p>Currently comparing:</p>
+  </div>
+  <p id="cart-contents"></p>
+  <button
+    class="pill"
+    hx-post="/compare"
+    hx-vals='js:{"ids": JSON.stringify(cart)}'
+  >
+    Compare
+  </button>
+</div>
+{{end}}
