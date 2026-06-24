@@ -7,8 +7,8 @@
   <p id="cart-contents"></p>
   <button
     class="pill"
-    hx-post="/compare"
-    hx-vals='js:{"ids": JSON.stringify(cart)}'
+    hx-post='/compare'
+    hx-vals='js:{"ids": cart.join(",")}'
   >
     Compare
   </button>

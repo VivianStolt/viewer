@@ -23,7 +23,3 @@ function updateCart(amount) {
 
   document.getElementById("cart-count").innerHTML = amount + "/3";
 }
-
-function getCartItems() {
-  return cart
-}
