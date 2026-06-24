@@ -61,4 +61,39 @@
 {{define "load-more-results"}}
     {{template "car-cards" .}}
     {{template "load-more-button" .}}
+{{end}}{{define "filters-panel"}}
+<form
+    class="filters-panel"
+    hx-get="/"
+    hx-trigger="input changed delay:300ms from:input, change from:select, submit"
+    hx-swap="innerHTML"
+    hx-push-url="true"
+    hx-target="#filter-results" 
+    >
+<!-- hx-indicator="" -->
+
+{{template "search-bar" .}}
+
+
+
+</form>
+{{end}}
+
+{{define "search-bar"}}
+<div class="filter-field">
+    <label for="filter-search">Search</label>
+    <input
+        id="filter-search"
+        type="search"
+        name="search"
+        value="{{.Filters.Query}}"
+        placeholder="Audi, Mercedes, BMW..."
+        autocomplete="off">
+</div>
+{{end}}
+
+{{define "filter-results"}}
+    {{range .Cars}}
+        {{template "card" .}}
+    {{end}}
 {{end}}

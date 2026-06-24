@@ -1,5 +1,0 @@
-{{define "brand"}}
-<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M9.12069 0.500018L0.5 9.12071L3.68966 12.3104L6.87931 15.5L15.5 6.87931L15.5 0.500018H9.12069Z" stroke="#FDEDFF" stroke-opacity="0.7" stroke-linejoin="round"/>
-</svg>
-{{end}}
