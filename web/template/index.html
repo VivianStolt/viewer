@@ -19,10 +19,6 @@
     <h1 style="text-align: center; padding-bottom: var(--s)">Where <span style="color: var(--accent)">quality</span> meets <span style="color: var(--accent)">the road</span></h1>
     <header>
       {{template "filters-panel" .}}
-      <form class="search-bar pill">
-        {{template "search-icon" .}}
-        <input type="text" placeholder="Describe your dream car"></input>
-      </form>
     <div class="separate" style="padding-top: var(--s); padding-left: 25%; padding-right: 25%; width: 100%; justify-content: space-between;">
       <button class="separate pill" style="width: 17.5%;">All {{template "dropdown-icon" .}}</button>
       <button class="separate pill" style="width: 17.5%;">Brand{{template "dropdown-icon" .}}</button>
@@ -32,10 +28,15 @@
     </div>
     </header>
     <div class="hero-space"></div>
-    <div class="car-container">
-      <section id="filter-results" class="catalog-results" aria-live="polite">
-        {{range .Cars}} {{template "card" .}} {{end}}
-      </section>
+    <div class="car-container flex w-full justify-center">
+      <div class="w-full max-w-7xl">
+        <section id="filter-results" class="catalog-results car-list" aria-live="polite">
+          {{template "filter-results" .}}
+        </section>
+        <div id="load-more-container">
+          {{template "load-more-button" .}}
+        </div>
+      </div>
     </div>
     <p>{{.ErrorMessage}}</p>
   </body>

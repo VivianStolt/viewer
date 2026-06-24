@@ -20,6 +20,7 @@ body {
   background-size: cover;
   background-attachment: fixed;
   margin: 0;
+  justify-items: center;
 
   h1 {
     font-family: Khand;
@@ -63,11 +64,11 @@ header {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  max-width: 860px;
+  padding: 0 var(--xxl);
+  width: 100%;
 }
 
-.filters-panel {
-  width: fit-content;
-}
 
 .car-container {
   background: radial-gradient(
@@ -86,7 +87,7 @@ header {
   margin: 0;
 }
 
-#filter-results {
+.car-list {
   display: flex;
   flex-wrap: wrap;
   gap: 0 var(--s);
@@ -245,7 +246,7 @@ header {
   flex-direction: row;
   align-items: center;
   justify-content: left;
-  width: 50%;
+  width: 100%;
   gap: var(--s);
   color: var(--primary);
 

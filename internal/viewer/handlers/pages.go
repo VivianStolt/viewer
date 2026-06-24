@@ -4,7 +4,6 @@ import (
 	"html/template"
 	"log"
 	"net/http"
-	"strconv"
 
 	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/utils"
 	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/viewer/models"
@@ -19,43 +18,23 @@ func (db *Database) Handler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	db.mu.RLock() // Making database read-only until PageData is structured.
-	filtered := utils.Apply(db.CarList, filtersFromQuery(r.URL.Query())...)
+	filteredCars := utils.Apply(db.CarList, filtersFromQuery(r.URL.Query())...)
+	cars, pagination, err := buildCatalogPageData(r, filteredCars)
+	if err != "" {
+		log.Println(err)
+	}
 	page := models.PageData{
+		Cars:          cars,
 		Manufacturers: db.ManuList,
 		Categories:    db.CateList,
 		Filters:       filterFormFromRequest(r),
+		PageInfo:      pagination,
 	}
 	db.mu.RUnlock()
 
-	perPage := r.URL.Query().Get("per_page")
-	if perPage == "" {
-		perPage = "10"
-	}
-
-	perPageInt := 10
-	if parsed, err := strconv.Atoi(perPage); err == nil && parsed > 0 {
-		perPageInt = parsed
-	}
-
-	sortOrder := r.URL.Query().Get("sort_order")
-	cursor := r.URL.Query().Get("cursor")
-
-	cars, pageInfo, err := PaginateCars(filtered, cursor, sortOrder, perPageInt)
-	if err != nil {
-		log.Println("pagination error:", err)
-		page.ErrorMessage = "Unable to paginate cars"
-		page.Cars = filtered
-	} else {
-		page.Cars = cars
-		page.PageInfo = pageInfo
-	}
 	templateName := "index.html"
 	if r.Header.Get("HX-Request") == "true" {
-		if cursor != "" {
-			templateName = "load-more-results"
-		} else {
-			templateName = "filter-results"
-		}
+		templateName = "load-more-results"
 	}
 
 	if err := templates["index.html"].ExecuteTemplate(w, templateName, page); err != nil {

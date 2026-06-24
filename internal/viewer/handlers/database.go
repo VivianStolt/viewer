@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"io"
 	"log"
+	"sort"
 	"sync"
 	"time"
 
@@ -63,6 +64,9 @@ func (db *Database) FetchAllCars() []error {
 	if len(errors) > 0 {
 		return errors
 	}
+	sort.Slice(db.CarList, func(i, j int) bool {
+		return db.CarList[i].Id < db.CarList[j].Id
+	})
 
 	// Adding API URL in front for easier fetching (e.g. http://localhost:3000/api/images/corolla.jpg)
 	for i := range db.CarList {

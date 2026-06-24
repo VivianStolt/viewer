@@ -9,38 +9,35 @@ type PaginationInfo struct {
 	NextCursor string `json:"next_cursor,omitempty"`
 }
 
-type Cursor map[string]any
+type Cursor struct {
+	ID         int  `json:"id"`
+	PointsNext bool `json:"points_next"`
+}
 
-func CreateCursor(id string, pointsNext bool) Cursor {
+func CreateCursor(id int, pointsNext bool) Cursor {
 	return Cursor{
-		"id":          id,
-		"points_next": pointsNext,
+		ID:         id,
+		PointsNext: pointsNext,
 	}
 }
 
 func EncodeCursor(c Cursor) string {
-	if len(c) == 0 {
-		return ""
-	}
-
 	serializedCursor, err := json.Marshal(c)
 	if err != nil {
 		return ""
 	}
-	encodedCursor := base64.StdEncoding.EncodeToString(serializedCursor)
-	return encodedCursor
+	return base64.StdEncoding.EncodeToString(serializedCursor)
 }
 
-func DecodeCursor(cursor string) (Cursor, error) {
-	decodedCursor, err := base64.StdEncoding.DecodeString(cursor)
+func DecodeCursor(cursorStr string) (Cursor, error) {
+	var cur Cursor
+	decodedCursor, err := base64.StdEncoding.DecodeString(cursorStr)
 	if err != nil {
-		return nil, err
+		return cur, err
 	}
 
-	var cur Cursor
-
 	if err := json.Unmarshal(decodedCursor, &cur); err != nil {
-		return nil, err
+		return cur, err
 	}
 	return cur, nil
 }

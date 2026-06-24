@@ -1,23 +1,37 @@
 package handlers
 
 import (
-	"sort"
+	"log"
+	"net/http"
+	"strconv"
 
 	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/utils"
 	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/viewer/models"
 )
 
-func GetPaginatedQuery(query []models.Car, pointsNext bool, cursor string, sortOrder string) ([]models.Car, bool, error) {
-	if sortOrder == "" {
-		sortOrder = "desc"
+func buildCatalogPageData(r *http.Request, cars []models.Car) ([]models.Car, models.PaginationInfo, string) {
+	perPageInt := parsePositiveInt(r.URL.Query().Get("per_page"), 12)
+
+	cursor := r.URL.Query().Get("cursor")
+
+	cars, pageInfo, err := PaginateCars(cars, cursor, perPageInt)
+	if err != nil {
+		log.Println("pagination error:", err)
+		return cars, pageInfo, "Unable to paginate cars"
+	} else {
+		return cars, pageInfo, ""
+	}
+}
+func parsePositiveInt(value string, fallback int) int {
+	n, err := strconv.Atoi(value)
+	if err != nil || n < 1 {
+		return fallback
 	}
 
-	sort.Slice(query, func(i, j int) bool {
-		if sortOrder == "asc" {
-			return query[i].Id < query[j].Id
-		}
-		return query[i].Id > query[j].Id
-	})
+	return n
+}
+
+func GetPaginatedQuery(cars []models.Car, pointsNext bool, cursor string) ([]models.Car, bool, error) {
 
 	if cursor != "" {
 		decodedCursor, err := models.DecodeCursor(cursor)
@@ -25,19 +39,16 @@ func GetPaginatedQuery(query []models.Car, pointsNext bool, cursor string, sortO
 			return nil, pointsNext, err
 		}
 
-		pointsNext = decodedCursor["points_next"] == true
+		pointsNext = decodedCursor.PointsNext == true
 
-		query = utils.WhereByCursorID(query, decodedCursor, pointsNext, sortOrder)
+		cars = utils.WhereByCursorID(cars, decodedCursor, pointsNext)
 	}
-	return query, pointsNext, nil
+	return cars, pointsNext, nil
 }
 
-func PaginateCars(query []models.Car, cursor string, sortOrder string, perPageInt int) ([]models.Car, models.PaginationInfo, error) {
-	if perPageInt < 1 {
-		perPageInt = 10
-	}
+func PaginateCars(cars []models.Car, cursor string, perPageInt int) ([]models.Car, models.PaginationInfo, error) {
 
-	paginatedQuery, _, err := GetPaginatedQuery(query, true, cursor, sortOrder)
+	paginatedQuery, _, err := GetPaginatedQuery(cars, true, cursor)
 	if err != nil {
 		return nil, models.PaginationInfo{}, err
 	}
@@ -54,7 +65,7 @@ func PaginateCars(query []models.Car, cursor string, sortOrder string, perPageIn
 
 	pagination := models.PaginationInfo{}
 	if hasMore && len(items) > 0 {
-		pagination.NextCursor = models.EncodeCursor(models.CreateCursor(items[len(items)-1].GetID(), true))
+		pagination.NextCursor = models.EncodeCursor(models.CreateCursor(items[len(items)-1].Id, true))
 	}
 
 	return items, pagination, nil
