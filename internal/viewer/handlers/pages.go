@@ -45,7 +45,7 @@ func GetTemplates(pages []string) []string {
 		}
 
 		template.Must(tmpl.ParseGlob("../../web/template/components/*.html"))
-		template.Must(tmpl.ParseGlob("../../web/static/image/*.svg"))
+		template.Must(tmpl.ParseGlob("../../web/static/img/*.svg"))
 		templates[page] = tmpl
 	}
 

@@ -15,7 +15,7 @@ body {
   color: var(--primary);
   position: relative;
   background-color: var(--secondary);
-  background-image: url(../image/banner-car.png);
+  background-image: url(../img/banner-car.png);
   background-position: center;
   background-size: cover;
   background-attachment: fixed;
@@ -274,5 +274,20 @@ header {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
+  align-items: center;
+}
+
+.window {
+  margin: var(--xxl);
+  padding-top: var(--xl);
+  padding-right: var(--xxl);
+  padding-bottom: var(--xl);
+  padding-left: var(--xxl);
+  gap: var(--md);
+  border-radius: 25px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
 }

@@ -84,16 +84,16 @@ func (db *Database) AttachCarRelations() {
 		categoryByID[category.ID] = category
 	}
 
-	db.IDMap = make(map[int]*models.Car)
-	for _, car := range db.CarList {
-		if manufacturer, ok := manufacturerByID[car.ManufacturerId]; ok {
-			car.Manufacturer = manufacturer
+	db.IDMap = make(map[int]*models.Car, len(db.CarList))
+	for i := range db.CarList {
+		if manufacturer, ok := manufacturerByID[db.CarList[i].ManufacturerId]; ok {
+			db.CarList[i].Manufacturer = manufacturer
 		}
-		if category, ok := categoryByID[car.CategoryId]; ok {
-			car.Categories = category
+		if category, ok := categoryByID[db.CarList[i].CategoryId]; ok {
+			db.CarList[i].Categories = category
 		}
 
-		db.IDMap[car.ID] = &car
+		db.IDMap[db.CarList[i].ID] = &db.CarList[i]
 	}
 }
 

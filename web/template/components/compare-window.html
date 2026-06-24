@@ -1,0 +1,40 @@
+{{define "compare-window"}}
+<div class="car-container window">
+  <button
+    class="pill"
+    style="position: absolute; right: var(--md); top: var(--md)"
+  >
+    {{template "close-icon" .}}
+  </button>
+  <h1>Comparison</h1>
+  <div
+    class="separate"
+    style="gap: var(--s); display: flex; align-items: stretch"
+  >
+    {{template "specsheet" .}} {{range $i, $c := .Cars}}{{if lt $i 3}}{{template
+    "compare-card" $c}}{{end}}{{end}}
+  </div>
+</div>
+{{end}} {{define "specsheet"}}
+  <div class="card" style="display:flex; flex-direction:column; height:100%;    flex: 0 0 calc(25% - (var(--s) * 3) / 4); /* (100/n - (padding * n-1) / n), n being number of elements */">
+  <div class="w-full aspect-[3/2]">
+  </div>
+    <div class="car-details-wrapper" style="flex:1 1 auto; display:flex;">
+      <div class="car-details" style="width:100%; height:100%;">
+      <p>Model</p>
+      <div style="border: 1px solid var(--primary-15)"></div>
+      <p>Year</p>
+      <div style="border: 1px solid var(--primary-15)"></div>
+      <p>Category</p>
+      <div style="border: 1px solid var(--primary-15)"></div>
+      <p>Engine</p>
+      <div style="border: 1px solid var(--primary-15)"></div>
+      <p>Horsepower</p>
+      <div style="border: 1px solid var(--primary-15)"></div>
+      <p>Transmission</p>
+      <div style="border: 1px solid var(--primary-15)"></div>
+      <p>Drivetrain</p>
+    </div>
+  </div>
+</div>
+{{end}}

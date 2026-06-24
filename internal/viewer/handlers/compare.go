@@ -18,12 +18,15 @@ func (db *Database) CompareHandler(w http.ResponseWriter, r *http.Request) {
 	cars := idToCar(db, ids)
 
 	newest := compareSpec(cars, func(c *models.Car) int { return c.Year })
-	for _, v := range newest {
-		log.Println(v.Name)
-	}
+	mostPowerful := compareSpec(cars, func(c *models.Car) int { return c.Specifications.Horsepower })
+	log.Printf("Newest: %v - %v\n", listBest(newest), newest[0].Year)
+	log.Printf("Most powerful: %v - %v\n", listBest(mostPowerful), mostPowerful[0].Specifications.Horsepower)
 }
 
 func getIDs(r *http.Request) (idList []int) {
+	if len(idList) < 1 {
+		return
+	}
 	for id := range strings.SplitSeq(r.FormValue("ids"), ",") {
 		idInt, err := strconv.Atoi(id)
 		if err != nil {
@@ -76,4 +79,13 @@ func idToCar(db *Database, ids []int) (cars []*models.Car) {
 		cars = append(cars, db.IDMap[v])
 	}
 	return
+}
+
+func listBest(cars []*models.Car) string {
+	var response strings.Builder
+	for _, car := range cars {
+		response.WriteString(car.Name)
+		response.WriteString(", ")
+	}
+	return response.String()[:len(response.String())-2]
 }
