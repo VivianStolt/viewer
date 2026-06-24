@@ -6,6 +6,7 @@ type PageData struct {
 	Categories    []Categories
 	Filters       FilterForm
 	ErrorMessage  string
+	PageInfo      PaginationInfo
 }
 
 type FilterForm struct {

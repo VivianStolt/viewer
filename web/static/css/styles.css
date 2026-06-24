@@ -46,11 +46,11 @@ header {
     margin: 0;
 }
 
-#filter-results {
+#car-list {
     display: flex;
     flex-wrap: wrap;
     gap: 0 var(--s);
-    justify-content: start;
+    justify-content: flex-start;
     padding: var(--xxl);
 }
 
@@ -60,7 +60,7 @@ header {
 }
 
 .card {
-    flex: 0 0 calc(25% - (var(--s) * 3) / 4);
+    flex: 0 0 calc(20% - (var(--s) * 4) / 5);
     height: fit-content;
     border-radius: var(--md);
     overflow: hidden;

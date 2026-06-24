@@ -1,5 +1,5 @@
 const express = require("express");
-const expressStatic = require("express-static");
+const path = require("path");
 const data = require("./data.json");
 
 
@@ -21,7 +21,7 @@ app.get("/api", (req, res) => {
 
 
 // Static files (Used to serve images)
-app.use("/api/images", expressStatic("img"));
+app.use("/api/images", express.static(path.join(__dirname, "img")));
 
 
 const carModels = data.carModels

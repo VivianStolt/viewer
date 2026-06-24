@@ -30,7 +30,35 @@
 {{end}}
 
 {{define "filter-results"}}
+    <div id="car-list">
+        {{template "car-cards" .}}
+    </div>
+    {{template "load-more-button" .}}
+{{end}}
+
+{{define "car-cards"}}
     {{range .Cars}}
         {{template "card" .}}
     {{end}}
+{{end}}
+
+{{define "load-more-button"}}
+<div id="load-more-container" hx-swap-oob="true">
+    {{if .PageInfo.NextCursor}}
+        <button
+            type="button"
+            class="btn next"
+            hx-get="/?cursor={{urlquery .PageInfo.NextCursor}}"
+            hx-target="#car-list"
+            hx-swap="beforeend"
+            hx-push-url="true"
+            hx-include=".filters-panel"
+        >Load more</button>
+    {{end}}
+</div>
+{{end}}
+
+{{define "load-more-results"}}
+    {{template "car-cards" .}}
+    {{template "load-more-button" .}}
 {{end}}

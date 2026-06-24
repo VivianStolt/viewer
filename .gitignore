@@ -30,6 +30,7 @@ tmp
 # Editor/IDE
 # .idea/
 # .vscode/
+AGENTS.md
 
 # Node modules
 /api/node_modules/

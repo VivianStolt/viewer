@@ -1,6 +1,7 @@
 package utils
 
 import (
+	"strconv"
 	"strings"
 
 	"github.com/lithammer/fuzzysearch/fuzzy"
@@ -43,5 +44,49 @@ func Search(q string) Filter {
 			}
 		}
 		return true
+	}
+}
+
+// It filters only by id and intentionally ignores created_at.
+func WhereByCursorID(cars []models.Car, cursor models.Cursor, pointsNext bool, sortOrder string) []models.Car {
+	rawID, ok := cursor["id"]
+	if !ok {
+		return cars
+	}
+
+	cursorID, ok := cursorIDAsInt(rawID)
+	if !ok {
+		return cars
+	}
+
+	shouldGoGreater := (pointsNext && sortOrder == "asc") || (!pointsNext && sortOrder == "desc")
+
+	if shouldGoGreater {
+		return Apply(cars, func(car models.Car) bool {
+			return car.Id > cursorID
+		})
+	}
+
+	return Apply(cars, func(car models.Car) bool {
+		return car.Id < cursorID
+	})
+}
+
+func cursorIDAsInt(v any) (int, bool) {
+	switch t := v.(type) {
+	case int:
+		return t, true
+	case int64:
+		return int(t), true
+	case float64:
+		return int(t), true
+	case string:
+		n, err := strconv.Atoi(t)
+		if err != nil {
+			return 0, false
+		}
+		return n, true
+	default:
+		return 0, false
 	}
 }

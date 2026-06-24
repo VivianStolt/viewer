@@ -1,5 +1,7 @@
 package models
 
+import "strconv"
+
 type Car struct {
 	Id             int            `json:"id"`
 	Name           string         `json:"name"`
@@ -29,4 +31,16 @@ type Manufacturer struct {
 type Categories struct {
 	Id   int    `json:"id"`
 	Name string `json:"name"`
+}
+
+func (c Car) GetID() string {
+	return strconv.Itoa(c.Id)
+}
+
+func (m Manufacturer) GetID() string {
+	return strconv.Itoa(m.Id)
+}
+
+func (c Categories) GetID() string {
+	return strconv.Itoa(c.Id)
 }
