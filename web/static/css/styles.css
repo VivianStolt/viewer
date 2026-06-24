@@ -1,0 +1,266 @@
+:root {
+  --primary: #fdedff;
+  --primary-70: rgba(253, 237, 255, 0.7);
+  --primary-15: rgba(253, 237, 255, 0.15);
+  --accent: #f6b408;
+  --secondary: #000400;
+  --xxl: 4rem;
+  --xl: 2rem;
+  --md: 1.5rem;
+  --s: 1rem;
+  --xs: 0.5rem;
+}
+
+body {
+  color: var(--primary);
+  position: relative;
+  background-color: var(--secondary);
+  background-image: url(../image/banner-car.png);
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  margin: 0;
+
+  h1 {
+    font-family: Khand;
+    font-weight: 600;
+    font-style: SemiBold;
+    font-size: var(--xxl);
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+
+  h3 {
+    font-family: Khand;
+    font-weight: 600;
+    font-style: SemiBold;
+    font-size: var(--md);
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+
+  p {
+    font-family: Liter;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: var(--s);
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    color: var(--primary-70);
+  }
+}
+
+header {
+  position: sticky;
+  top: var(--s);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.filters-panel {
+  width: fit-content;
+}
+
+.car-container {
+  background: radial-gradient(
+    213.38% 192.9% at 40.32% -8.67%,
+    var(--secondary) 24.69%,
+    #441a56 75.43%
+  );
+}
+
+.car-selections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md);
+  padding: var(--xl);
+  width: 100vw;
+  margin: 0;
+}
+
+#filter-results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s);
+  justify-content: start;
+  padding: var(--xxl);
+}
+
+.hero-space {
+  height: calc(50vh - 88px);
+  width: 100%;
+}
+
+.card {
+  flex: 0 0 calc(33% - (var(--s) * 2) / 3); /* (100/n - (padding * n-1) / n), n being number of elements */
+  height: fit-content;
+  border-radius: var(--md);
+  overflow: hidden;
+}
+
+.glass {
+  border-radius: var(--md);
+  --border-width: 1px;
+  position: relative;
+  background: conic-gradient(
+    from 0deg at 100% 100%,
+    #0004002a 0deg,
+    #441a5644 271.56deg,
+    #00040031 360deg
+  );
+  backdrop-filter: blur(12px);
+}
+
+.glass::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  border: var(--border-width) solid transparent;
+  background: linear-gradient(var(--primary-70), var(--primary-15)) border-box;
+  mask:
+    linear-gradient(black, black) border-box,
+    linear-gradient(black, black) padding-box;
+  mask-composite: subtract;
+}
+
+.car-details-wrapper {
+  position: relative;
+  height: fit-content;
+  width: 100%;
+}
+
+.car-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s);
+  position: relative;
+  top: -30px;
+  left: 0;
+  right: 0;
+  padding: var(--md);
+  > div {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.label-group {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--xs);
+}
+
+.pill::placeholder {
+  color: var(--primary-70);
+}
+
+.pill:focus {
+  outline: none;
+}
+
+.pill {
+  font-family: Liter;
+  font-size: var(--s);
+  color: var(--primary-70);
+  padding: var(--xs) var(--s);
+  backdrop-filter: blur(12px);
+  border-radius: 100px;
+  height: 2.5rem;
+
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  background: conic-gradient(
+    from 45deg at 100% 100%,
+    rgba(253, 237, 255, 0.55) 0deg,
+    rgba(68, 26, 86, 0.35) 271.56deg,
+    rgba(253, 237, 255, 0.55) 360deg
+  );
+
+  box-shadow:
+    inset 0 1px 0 rgba(253, 237, 255, 0.45),
+    /* top shine */ 0 0 0 1px rgba(253, 237, 255, 0.1); /* subtle outer border */
+
+    > svg {
+      justify-self: center;
+    }
+}
+
+.pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid transparent;
+  background: linear-gradient(
+      120deg,
+      rgba(253, 237, 255, 0) 0%,
+      rgba(253, 237, 255, 0.75) 30%,
+      /* peak of the shine */ rgba(253, 237, 255, 0.55) 50%,
+      rgba(253, 237, 255, 0) 80%
+    )
+    border-box;
+  mask:
+    linear-gradient(black, black) border-box,
+    linear-gradient(black, black) padding-box;
+  mask-composite: subtract;
+  -webkit-mask:
+    linear-gradient(black, black) border-box,
+    linear-gradient(black, black) padding-box;
+  -webkit-mask-composite: destination-out;
+}
+
+.header-group {
+  display: flex;
+  flex-direction: row;
+}
+
+.separate {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.search-bar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: left;
+  width: 50%;
+  gap: var(--s);
+  color: var(--primary);
+
+  > input {
+    z-index: 1;
+    width: 100%;
+    background-color: transparent;
+    color: var(--primary);
+  }
+
+  > input::placeholder {
+    color: var(--primary-70)
+  }
+
+  > input:focus {
+    outline: none;
+  }
+}

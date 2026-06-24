@@ -1,16 +1,41 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-</head>
-<body>
-    <div style="background-color: black; display:flex; flex-direction: column; gap: 32px;">
-        {{range .Cars}}
-            {{template "card" .}}
-        {{end}}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Khand:wght@300;400;500;600;700&family=Liter&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/css/styles.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+  </head>
+  <body>
+    <div class="hero-space"></div>
+    <h1 style="text-align: center; padding-bottom: var(--s)">Where <span style="color: var(--accent)">quality</span> meets <span style="color: var(--accent)">the road</span></h1>
+    <header>
+      <form class="search-bar pill">
+        {{template "search-icon" .}}
+        <input type="text" placeholder="Describe your dream car"></input>
+      </form>
+    <div class="separate" style="padding-top: var(--s); padding-left: 25%; padding-right: 25%; width: 100%; justify-content: space-between;">
+      <button class="separate pill" style="width: 17.5%;">All {{template "dropdown-icon" .}}</button>
+      <button class="separate pill" style="width: 17.5%;">Brand{{template "dropdown-icon" .}}</button>
+      <button class="separate pill" style="width: 17.5%;">Category {{template "dropdown-icon" .}}</button>
+      <button class="separate pill" style="width: 17.5%;">Country {{template "dropdown-icon" .}}</button>
+      <button class="pill" style="width: 7%;">{{template "filters-icon" .}}</button>
+    </div>
+    </header>
+    <div class="hero-space"></div>
+    <div class="car-container">
+      <section id="filter-results" class="catalog-results" aria-live="polite">
+        {{range .Cars}} {{template "card" .}} {{end}}
+      </section>
     </div>
     <p>{{.ErrorMessage}}</p>
-</body>
+  </body>
 </html>
