@@ -80,16 +80,18 @@
 {{end}}
 
 {{define "search-bar"}}
-<div class="filter-field">
-    <label for="filter-search">Search</label>
+<div class="filter-field search-bar pill">
+    {{template "search-icon" .}}
     <input
         id="filter-search"
+        placeholder="Describe your dream car"
         type="search"
         name="search"
         value="{{.Filters.Query}}"
         placeholder="Audi, Mercedes, BMW..."
         autocomplete="off">
 </div>
+
 {{end}}
 
 {{define "filter-results"}}
