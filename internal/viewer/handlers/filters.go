@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"net/url"
+	"strconv"
 
 	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/utils"
 )
@@ -9,12 +10,22 @@ import (
 func filtersFromQuery(q url.Values) []utils.Filter {
 	filters := []utils.Filter{}
 
-	//Lisää Search function listalle joka menee painaa duunii ettii niit oikeit autoi
 	if search := q.Get("search"); search != "" {
 		filters = append(filters, utils.Search(search))
 	}
 
-	//Tänne voi lisätä omii filttereit vähä ku toi searchi tos ylhääl ja lisää vaan säiliöön messii ^ :3
+	if minHP := q.Get("min_hp"); minHP != "" {
+		if value, err := strconv.Atoi(minHP); err == nil {
+			filters = append(filters, utils.MinHorsepower(value))
+		}
+	}
+
+	if maxHP := q.Get("max_hp"); maxHP != "" {
+		if value, err := strconv.Atoi(maxHP); err == nil {
+			filters = append(filters, utils.MaxHorsepower(value))
+
+		}
+	}
 
 	return filters
 }

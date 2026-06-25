@@ -11,4 +11,6 @@ type PageData struct {
 
 type FilterForm struct {
 	Query string
+	MinHP string
+	MaxHP string
 }

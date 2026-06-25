@@ -46,17 +46,10 @@ func Search(q string) Filter {
 	}
 }
 
-// It filters only by id and intentionally ignores created_at.
-func WhereByCursorID(cars []models.Car, cursor models.Cursor, pointsNext bool) []models.Car {
-	cursorID := cursor.ID
+func MinHorsepower(hp int) Filter {
+	return func(car models.Car) bool { return car.Specifications.Horsepower >= hp }
+}
 
-	if pointsNext {
-		return Apply(cars, func(car models.Car) bool {
-			return car.Id > cursorID
-		})
-	}
-
-	return Apply(cars, func(car models.Car) bool {
-		return car.Id < cursorID
-	})
+func MaxHorsepower(hp int) Filter {
+	return func(car models.Car) bool { return car.Specifications.Horsepower <= hp }
 }

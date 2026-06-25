@@ -11,6 +11,8 @@
 
 {{template "search-bar" .}}
 
+{{template "horsepower-field" .}}
+
 </form>
 {{end}}
 
@@ -26,6 +28,22 @@
         name="search"
         value="{{.Filters.Query}}"
         autocomplete="off">
+</div>
+{{end}}
+
+{{define "horsepower-field"}}
+<div class="range-field" data-dual-range data-min="0" data-max="1000" data-step="10">
+    <div class="range-header">
+        <label>Horsepower:
+            <span data-range-min-label>0</span> - <span data-range-max-label>1000</span> HP
+        </label>
+    </div>
+    <div class="dual-range">
+        <div class="dual-range-track"></div>
+        <div class="dual-range-fill" data-range-fill></div>
+        <input type="range" name="min_hp" min="0" max="1000" step="10" value="0" data-range-lower aria-label="Minimum horsepower">
+        <input type="range" name="max_hp" min="0" max="1000" step="10" value="1000" data-range-upper aria-label="Maximum horsepower">
+    </div>
 </div>
 {{end}}
 

@@ -69,5 +69,7 @@ func filterFormFromRequest(r *http.Request) models.FilterForm {
 	q := r.URL.Query()
 	return models.FilterForm{
 		Query: q.Get("search"),
+		MinHP: q.Get("min_hp"),
+		MaxHP: q.Get("max_hp"),
 	}
 }
