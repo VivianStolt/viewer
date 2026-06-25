@@ -1,7 +1,6 @@
 {{define "cart-btn"}}
 <button
   class="pill top-right"
-  style="display: none"
   id="cart-btn"
   hx-get="/cart"
   hx-vals='js:{"ids": cart.join(",")}'
@@ -17,6 +16,7 @@
 >
   <div style="display: flex; flex-direction: row; gap: var(--s);">
     <div class="pill" style="display: flex; width: 100%; align-items: center; justify-content: space-between;">
+      <p>Comparison</p>
       <p id="cart-count">({{len .Comparables}}/3)</p>
     </div>
     <button

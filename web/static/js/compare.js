@@ -12,6 +12,4 @@ function addToCart(id) {
   }
 
   cart.push(id)
-  const btn = document.getElementById("cart-btn");
-  btn.style.display = cart.length > 0 ? "flex" : "none";
 }

@@ -17,9 +17,17 @@ func (db *Database) CompareHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	cars := idToCar(db, ids)
 
-	// newest := compareSpec(cars, func(c *models.Car) int { return c.Year })
-	// mostPowerful := compareSpec(cars, func(c *models.Car) int { return c.Specifications.Horsepower })
+	newest := compareSpec(cars, func(c *models.Car) int { return c.Year })
+	mostHP := compareSpec(cars, func(c *models.Car) int { return c.Specifications.Horsepower })
 
+	for _, c := range newest {
+		c.Newest = true
+	}
+	
+	for _, c := range mostHP {
+		c.MostHP = true
+	}
+	
 	comparableList := []models.Car{}
 	for _, v := range cars {
 		comparableList = append(comparableList, *v)
