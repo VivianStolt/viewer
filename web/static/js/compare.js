@@ -2,14 +2,51 @@ let cart = [];
 
 function addToCart(id) {
   if (cart.length >= 3) {
-    alert("You can compare a maximum of 3 items at a time.")
-    return
+    alert("You can compare a maximum of 3 items at a time.");
+    return;
   }
 
   if (cart.includes(id)) {
-    alert("You've already added this car!")
-    return
+    alert("You've already added this car!");
+    return;
   }
 
-  cart.push(id)
+  cart.push(id);
+  renameButtons(id, "Remove")
+  updateCart();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter((c) => c !== id);
+
+  const countEl = document.getElementById("cart-count");
+  if (countEl) {
+    countEl.textContent = `(${cart.length}/3)`;
+  }
+
+  renameButtons(id, "Add")
+  updateCart();
+}
+
+function updateCart() {
+  if (document.getElementById("cart").textContent.trim().length > 1) {
+    htmx.ajax("GET", "/cart", {
+      target: "#cart",
+      values: { ids: cart.join(",") },
+    });
+  }
+}
+
+function toggleCart(id) {
+  if (cart.includes(id)) {
+    removeFromCart(id);
+  } else {
+    addToCart(id);
+  }
+}
+
+function renameButtons(id, text) {
+  document.querySelectorAll(`[carID="${id}"]`).forEach(btn => {
+    btn.textContent = text
+  })
 }
