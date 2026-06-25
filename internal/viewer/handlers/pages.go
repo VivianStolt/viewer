@@ -51,3 +51,7 @@ func GetTemplates(pages []string) []string {
 
 	return invalidTemplates
 }
+
+func EmptyElementHandler(w http.ResponseWriter, r *http.Request) {
+	w.Write([]byte(""))
+}

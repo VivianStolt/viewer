@@ -12,14 +12,6 @@ function addToCart(id) {
   }
 
   cart.push(id)
-  updateCart(cart.length)
-}
-
-function updateCart(amount) {
-  document.getElementById("cart-contents").innerHTML = "";
-  for (var i in cart) {
-    document.getElementById("cart-contents").innerHTML += `${cart[i]} `;
-  }
-
-  document.getElementById("cart-count").innerHTML = amount + "/3";
+  const btn = document.getElementById("cart-btn");
+  btn.style.display = cart.length > 0 ? "flex" : "none";
 }

@@ -24,7 +24,9 @@ func main() {
 
 	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("../../web/static"))))
 	mux.HandleFunc("/", db.Handler)
-	mux.HandleFunc("POST /compare", db.CompareHandler)
+	mux.HandleFunc("GET /compare", db.CompareHandler)
+	mux.HandleFunc("GET /cart", db.CartHandler)
+	mux.HandleFunc("GET /empty", handlers.EmptyElementHandler)
 
 	log.Fatal(http.ListenAndServe(":"+config.Port, mux))
 }

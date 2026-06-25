@@ -1,23 +1,26 @@
 {{define "compare-window"}}
-<div class="car-container window">
+<div class="car-container window" style="background: conic-gradient(from 0deg at 100% 100%, #000400 0deg, #441A56 200deg, #000400 360deg);">
   <button
     class="pill"
     style="position: absolute; right: var(--md); top: var(--md)"
+    hx-get="/empty"
+    hx-target="#compare-window"
+    hx-swap="innerHTML"
   >
     {{template "close-icon" .}}
   </button>
-  <h1>Comparison</h1>
+  <h1 style="text-align: center; padding: var(--xxl), 0;">Comparison</h1>
   <div
     class="separate"
     style="gap: var(--s); display: flex; align-items: stretch"
   >
-    {{template "specsheet" .}} {{range $i, $c := .Cars}}{{if lt $i 3}}{{template
-    "compare-card" $c}}{{end}}{{end}}
+    {{template "specsheet" .}}
+    {{range .Comparables}} {{template "compare-card" .}} {{end}}
   </div>
 </div>
 {{end}} {{define "specsheet"}}
-  <div class="card" style="display:flex; flex-direction:column; height:100%;    flex: 0 0 calc(25% - (var(--s) * 3) / 4); /* (100/n - (padding * n-1) / n), n being number of elements */">
-  <div class="w-full aspect-[3/2]">
+  <div class="card" style="display:flex; flex-direction:column; height:100%;    flex: 1; /* (100/n - (padding * n-1) / n), n being number of elements */">
+  <div class="w-full aspect-[5/4]">
   </div>
     <div class="car-details-wrapper" style="flex:1 1 auto; display:flex;">
       <div class="car-details" style="width:100%; height:100%;">

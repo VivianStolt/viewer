@@ -17,16 +17,41 @@ func (db *Database) CompareHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	cars := idToCar(db, ids)
 
-	newest := compareSpec(cars, func(c *models.Car) int { return c.Year })
-	mostPowerful := compareSpec(cars, func(c *models.Car) int { return c.Specifications.Horsepower })
-	log.Printf("Newest: %v - %v\n", listBest(newest), newest[0].Year)
-	log.Printf("Most powerful: %v - %v\n", listBest(mostPowerful), mostPowerful[0].Specifications.Horsepower)
+	// newest := compareSpec(cars, func(c *models.Car) int { return c.Year })
+	// mostPowerful := compareSpec(cars, func(c *models.Car) int { return c.Specifications.Horsepower })
+
+	comparableList := []models.Car{}
+	for _, v := range cars {
+		comparableList = append(comparableList, *v)
+	}
+
+	page := models.PageData{
+		Comparables: comparableList,
+	}
+	if err := templates["index.html"].ExecuteTemplate(w, "compare-window", page); err != nil {
+		log.Println(err)
+	}
+}
+
+func (db *Database) CartHandler(w http.ResponseWriter, r *http.Request) {
+	ids := getIDs(r)
+	cars := idToCar(db, ids)
+
+	comparableList := []models.Car{}
+	for _, v := range cars {
+		comparableList = append(comparableList, *v)
+	}
+
+	page := models.PageData{
+		Comparables: comparableList,
+	}
+
+	if err := templates["index.html"].ExecuteTemplate(w, "cart", page); err != nil {
+		log.Println(err)
+	}
 }
 
 func getIDs(r *http.Request) (idList []int) {
-	if len(idList) < 1 {
-		return
-	}
 	for id := range strings.SplitSeq(r.FormValue("ids"), ",") {
 		idInt, err := strconv.Atoi(id)
 		if err != nil {

@@ -54,11 +54,17 @@
     </div>
   </div>
 </div>
-{{end}}
-
-{{define "compare-card"}}
-  <div class="card" style="display:flex; flex-direction:column; height:100%;     flex: 0 0 calc(25% - (var(--s) * 3) / 4); /* (100/n - (padding * n-1) / n), n being number of elements */">
-  <div class="w-full aspect-[3/2]">
+{{end}} {{define "compare-card"}}
+<div
+  class="card"
+  style="
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    flex: 1;
+  "
+>
+  <div class="w-full aspect-[5/4]">
     <img
       class="w-full h-full object-cover"
       src="{{.Image}}"
@@ -68,8 +74,8 @@
       "
     />
   </div>
-    <div class="car-details-wrapper" style="flex:1 1 auto; display:flex;">
-      <div class="car-details glass" style="width:100%; height:100%;">
+  <div class="car-details-wrapper" style="flex: 1 1 auto; display: flex">
+    <div class="car-details glass" style="width: 100%; height: 100%">
       <p>{{.Name}}</p>
       <div style="border: 1px solid var(--primary-15)"></div>
       <p>{{.Year}}</p>
@@ -85,5 +91,17 @@
       <p>{{.Specifications.Drivetrain}}</p>
     </div>
   </div>
+</div>
+{{end}}
+
+{{define "cart-card"}}
+<div class="pill" style="display: flex; align-items: center; width: 100%; padding: 0; overflow: hidden; justify-content: space-between;">
+  <img
+    style="height: 100%; width: 30%; object-fit: cover; flex-shrink: 0;"
+    src="{{.Image}}"
+    onerror="this.onerror=null; this.src='/static/img/placeholder.webp';"
+  />
+  <h3 style="color: var(--accent); font-size: var(--s); padding: 0 0.75rem;">{{.Name}}</h3>
+  <button style="padding: 0 0.75rem; background: none; border: none; cursor: pointer; color: var(--primary-70);">✕</button>
 </div>
 {{end}}

@@ -10,6 +10,7 @@ type Car struct {
 	Manufacturer   Manufacturer
 	Categories     Categories
 	Image          string `json:"image"`
+	IsBest         bool
 }
 
 type Specifications struct {

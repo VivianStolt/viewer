@@ -53,12 +53,19 @@ body {
     vertical-align: middle;
     color: var(--primary-70);
   }
+
+  .top-right {
+    position: fixed;
+    top: var(--s);
+    right: var(--s);
+    z-index: 2;
+  }
 }
 
 header {
   position: sticky;
   top: var(--s);
-  z-index: 1000;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -199,9 +206,9 @@ header {
     inset 0 1px 0 rgba(253, 237, 255, 0.45),
     /* top shine */ 0 0 0 1px rgba(253, 237, 255, 0.1); /* subtle outer border */
 
-    > svg {
-      justify-self: center;
-    }
+  > svg {
+    justify-self: center;
+  }
 }
 
 .pill::before {
@@ -257,7 +264,7 @@ header {
   }
 
   > input::placeholder {
-    color: var(--primary-70)
+    color: var(--primary-70);
   }
 
   > input:focus {
@@ -290,4 +297,28 @@ header {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+}
+
+#compare-window {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.car-container.window {
+  max-width: 85vw;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+#compare-window:empty {
+  display: none;
+}
+
+body:has(#cart:not(:empty)) #cart-btn {
+  display: none !important;
 }

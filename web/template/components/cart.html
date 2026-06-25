@@ -1,0 +1,56 @@
+{{define "cart-btn"}}
+<button
+  class="pill top-right"
+  style="display: none"
+  id="cart-btn"
+  hx-get="/cart"
+  hx-vals='js:{"ids": cart.join(",")}'
+  hx-target="#cart"
+>
+  {{template "compare-icon" .}}
+</button>
+{{end}} {{define "cart"}}
+<div
+  class="top-right"
+  id="cart-container"
+  style="display: flex; flex-direction: column; gap: var(--s); min-width: 260px"
+>
+  <div style="display: flex; flex-direction: row; gap: var(--s);">
+    <div class="pill" style="display: flex; width: 100%; align-items: center; justify-content: space-between;">
+      <p id="cart-count">({{len .Comparables}}/3)</p>
+    </div>
+    <button
+      class="pill"
+      hx-get="/empty"
+      hx-target="#cart"
+    >
+      {{template "close-icon" .}}
+    </button>
+  </div>
+
+  <div
+    class="glass"
+    id="cart"
+    style="
+      display: flex;
+      flex-direction: column;
+      gap: var(--s);
+      padding: var(--md);
+    "
+  >
+    <div style="display: flex; flex-direction: column; gap: var(--s)">
+      {{range .Comparables}} {{template "cart-card" .}} {{end}}
+    </div>
+    <div style="border: 1px solid var(--primary-15)"></div>
+    <button
+      class="pill"
+      style="width: 100%"
+      hx-get="/compare"
+      hx-vals='js:{"ids": cart.join(",")}'
+      hx-target="#compare-window"
+    >
+      Compare
+    </button>
+  </div>
+</div>
+{{end}}
