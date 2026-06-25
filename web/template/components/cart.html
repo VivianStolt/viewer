@@ -45,9 +45,7 @@
     <button
       class="pill"
       style="width: 100%"
-      hx-get="/compare"
-      hx-vals='js:{"ids": cart.join(",")}'
-      hx-target="#compare-window"
+      onclick="compareCart()"
     >
       Compare
     </button>

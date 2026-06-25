@@ -45,8 +45,17 @@ function toggleCart(id) {
   }
 }
 
+function compareCart() {
+  if (cart.length < 2) {
+    alert('You need atleast 2 cars to compare.');
+    return;
+  }
+  htmx.ajax('GET', '/compare', {target: '#compare-window', values: {ids: cart.join(',')}});
+}
+
 function renameButtons(id, text) {
   document.querySelectorAll(`[carID="${id}"]`).forEach(btn => {
     btn.textContent = text
+    btn.classList.toggle('in-cart', text === 'Remove')
   })
 }

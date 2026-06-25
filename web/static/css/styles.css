@@ -322,3 +322,8 @@ header {
 body:has(#cart:not(:empty)) #cart-btn {
   display: none !important;
 }
+
+.pill.in-cart {
+  box-shadow: inset 0 1px 0 rgba(246, 180, 8, 0.4), 0 0 14px rgba(246, 180, 8, 0.35);
+  color: var(--accent);
+}
