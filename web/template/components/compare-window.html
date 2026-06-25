@@ -3,9 +3,7 @@
   <button
     class="pill"
     style="position: absolute; right: var(--md); top: var(--md)"
-    hx-get="/empty"
-    hx-target="#compare-window"
-    hx-swap="innerHTML"
+    onClick="closeCompare()"
   >
     {{template "close-icon" .}}
   </button>

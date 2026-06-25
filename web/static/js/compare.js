@@ -50,6 +50,7 @@ function compareCart() {
     alert('You need atleast 2 cars to compare.');
     return;
   }
+  history.pushState(null, '', `/compare?ids=${cart.join(',')}`);
   htmx.ajax('GET', '/compare', {target: '#compare-window', values: {ids: cart.join(',')}});
 }
 
@@ -58,4 +59,9 @@ function renameButtons(id, text) {
     btn.textContent = text
     btn.classList.toggle('in-cart', text === 'Remove')
   })
+}
+
+function closeCompare() {
+  document.getElementById('compare-window').innerHTML = '';
+  history.replaceState(null, '', '/');
 }

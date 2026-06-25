@@ -23,11 +23,11 @@ func (db *Database) CompareHandler(w http.ResponseWriter, r *http.Request) {
 	for _, c := range newest {
 		c.Newest = true
 	}
-	
+
 	for _, c := range mostHP {
 		c.MostHP = true
 	}
-	
+
 	comparableList := []models.Car{}
 	for _, v := range cars {
 		comparableList = append(comparableList, *v)
@@ -36,9 +36,18 @@ func (db *Database) CompareHandler(w http.ResponseWriter, r *http.Request) {
 	page := models.PageData{
 		Comparables: comparableList,
 	}
-	if err := templates["index.html"].ExecuteTemplate(w, "compare-window", page); err != nil {
-		log.Println(err)
+
+	if r.Header.Get("HX-Request") == "true" {
+		templates["index.html"].ExecuteTemplate(w, "compare-window", page)
+		return
 	}
+
+	db.mu.RLock()
+	page.Cars = db.CarList
+	page.Manufacturers = db.ManuList
+	page.Categories = db.CateList
+	db.mu.RUnlock()
+	templates["index.html"].Execute(w, page)
 }
 
 func (db *Database) CartHandler(w http.ResponseWriter, r *http.Request) {
@@ -63,7 +72,6 @@ func getIDs(r *http.Request) (idList []int) {
 	for id := range strings.SplitSeq(r.FormValue("ids"), ",") {
 		idInt, err := strconv.Atoi(id)
 		if err != nil {
-			log.Println(err)
 			continue
 		}
 		idList = append(idList, idInt)

@@ -39,6 +39,6 @@
         {{range .Cars}} {{template "display-card" .}} {{end}}
       </section>
     </div>
-    <section id="compare-window"></section>
+      <section id="compare-window">{{if .Comparables}}{{template "compare-window" .}}{{end}}</section>
   </body>
 </html>
