@@ -47,7 +47,12 @@
       </div>
       <div class="separate">
         <button class="pill" style="width: 60%">View Details</button>
-        <button onClick="toggleCart({{.ID}})" class="pill" style="width: 30%" carID="{{.ID}}">
+        <button
+          onClick="toggleCart({{.ID}})"
+          class="pill"
+          style="width: 30%"
+          carID="{{.ID}}"
+        >
           Add
         </button>
       </div>
@@ -109,7 +114,17 @@
       this.src = '/static/img/placeholder.webp';
     "
   />
-  <h3 style="color: var(--accent); font-size: var(--s); padding: 0 0.75rem">
+  <h3
+    style="
+      color: var(--accent);
+      font-size: var(--s);
+      padding: 0 0.75rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    "
+  >
     {{.Name}}
   </h3>
   <button
