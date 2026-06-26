@@ -16,13 +16,13 @@
     </head>
     <body>
         <div class="hero-space"></div>
-        <h1 style="text-align: center; padding-bottom: var(--s)">
-            Where <span style="color: var(--accent)">quality</span> meets
-            <span style="color: var(--accent)">the road</span>
+        <h1 class="text-center pb-(--s) m-(--xxl)">
+            Where <span class="text-(--accent)">quality</span> meets
+            <span class="text-(--accent)">the road</span>
         </h1>
         <header>
             {{template "filters-panel" .}}
-            <button type="button" id="toggle-filter-btn">
+            <button type="button" id="toggle-filter-btn" class="pill">
                 {{template "filters-icon" .}}
             </button>
         </header>

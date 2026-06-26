@@ -61,12 +61,13 @@ header {
     top: var(--s);
     z-index: 1000;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     max-width: 860px;
     padding: 0 var(--xxl);
     width: 100%;
+    gap: var(--xs);
 }
 
 .car-container {
@@ -188,6 +189,8 @@ header {
     position: relative;
     justify-content: center;
     align-items: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
     background: conic-gradient(
         from 45deg at 100% 100%,
         rgba(253, 237, 255, 0.55) 0deg,
@@ -195,9 +198,10 @@ header {
         rgba(253, 237, 255, 0.55) 360deg
     );
 
+    background-color: var(--secondary);
     box-shadow:
         inset 0 1px 0 rgba(253, 237, 255, 0.45),
-        /* top shine */ 0 0 0 1px rgba(253, 237, 255, 0.1); /* subtle outer border */
+        0 0 0 1px rgba(253, 237, 255, 0.1); /* subtle outer border */
 
     > svg {
         justify-self: center;
@@ -214,7 +218,7 @@ header {
             120deg,
             rgba(253, 237, 255, 0) 0%,
             rgba(253, 237, 255, 0.75) 30%,
-            /* peak of the shine */ rgba(253, 237, 255, 0.55) 50%,
+            rgba(253, 237, 255, 0.55) 50%,
             rgba(253, 237, 255, 0) 80%
         )
         border-box;
@@ -273,10 +277,8 @@ header {
     display: block;
 }
 
-/* --- PILL HOVER & ACTIVE EFEKTIT --- */
-.pill {
-    transition: all 0.3s ease;
-    cursor: pointer;
+.filter-expand-inner {
+    background-color: var(--secondary);
 }
 
 .pill:hover {
@@ -294,7 +296,6 @@ header {
         0 0 15px rgba(253, 237, 255, 0.2);
 }
 
-/* Kultainen aktiivinen tila (esim. kun dropdown on auki tai filtteri valittu) */
 .pill.active {
     color: var(--secondary);
     font-weight: 600;
@@ -308,17 +309,16 @@ header {
 }
 
 .pill.active::before {
-    display: none; /* Poistetaan vaalea reunaheijastus, jotta kulta näkyy puhtaasti */
+    display: none; 
 }
 
-/* --- CUSTOM RANGE SLIDER (Horsepower) --- */
 .custom-slider-container {
     position: relative;
     width: 100%;
     height: 6px;
     background: rgba(253, 237, 255, 0.2);
     border-radius: 100px;
-    margin: 1.5rem 0;
+    margin: 1.5rem 0.5rem;
 }
 
 .custom-slider-track {
@@ -344,4 +344,27 @@ header {
 .custom-slider-thumb:active {
     cursor: grabbing;
     transform: translate(-50%, -50%) scale(1.2);
+}
+
+
+.dropdown-menu {
+
+    max-height: 250px; 
+    overflow-y: auto;  
+    padding-right: 4px; 
+}
+
+
+.dropdown-menu::-webkit-scrollbar {
+    width: 6px;
+}
+.dropdown-menu::-webkit-scrollbar-thumb {
+    background-color: var(--primary-15);
+    border-radius: 10px;
+}
+
+
+.dropdown-menu input:checked + span {
+    color: var(--accent) !important;
+    font-weight: 700;
 }

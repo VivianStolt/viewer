@@ -1,6 +1,6 @@
 {{define "filters-panel"}}
 <form
-    class="filters-panel w-full"
+    class="filters-panel w-full flex flex-col gap-[var(--s)]"
     hx-get="/"
     hx-trigger="input changed delay:300ms from:input, change, submit"
     hx-swap="innerHTML"
@@ -11,17 +11,20 @@
         {{template "search-bar" .}}
 
 <div class="filter-expand" id="filter-expand" data-collapsed="true">
-    <div class="filter-expand-inner">
+    <div class="p-[1rem] rounded-2xl glass filter-expand-inner flex flex-col gap-[var(--s)]">
+        <div class="flex flex-row gap-[var(--s)] justify-between">
+            {{template "horsepower-field" .}}
+    
+            {{template "year-field" .}}
+        </div>
+        <div class="flex flex-row gap-[var(--s)]">
+            {{template "manufacturers-field" .}}
 
-        {{template "horsepower-field" .}}
+            {{template "Categories-field" .}}
 
-        {{template "year-field" .}}
+            {{template "transmission-field" .}}
 
-        {{template "manufacturers-field" .}}
-
-        {{template "Categories-field" .}}
-
-        {{template "transmission-field" .}}
+        </div>
 
     </div>
 </div>
@@ -46,7 +49,7 @@
 <!-- -------------------------------------------------------------------------------------------------------------------- -->
 
 {{define "horsepower-field"}}
-<div class="field w-full mb-6">
+<div class="field w-50%">
     <div class="flex justify-between items-center text-primary-70 mb-2">
         <label>Horsepower</label>
         <span><span id="hp-min-label">0</span> - <span id="hp-max-label">1000</span> HP</span>
@@ -65,7 +68,7 @@
 <!-- -------------------------------------------------------------------------------------------------------------------- -->
 
 {{define "year-field"}}
-<div class="field w-full mb-6">
+<div class="field w-fit">
     <label class="block text-primary-70 mb-2">Year model</label>
     <div class="flex items-center gap-4">
         <input
@@ -95,7 +98,7 @@
 
     <div class="dropdown-menu hidden absolute mt-2 flex flex-col gap-2 w-full z-10">
         {{range .Categories}}
-        <label class="pill flex items-center justify-center cursor-pointer">
+        <label class="pill flex items-center justify-start cursor-pointer">
             <input
                 type="checkbox"
                 name="category"
@@ -119,7 +122,7 @@
 
     <div class="dropdown-menu hidden absolute mt-2 flex flex-col gap-2 w-full z-10">
         {{range .Manufacturers}}
-        <label class="pill flex items-center justify-center cursor-pointer">
+        <label class="pill flex items-center justify-start cursor-pointer">
             <input
                 type="checkbox"
                 name="manufacturer"
@@ -143,7 +146,7 @@
 
     <div class="dropdown-menu hidden absolute mt-2 flex flex-col gap-2 w-full z-10">
 
-        <label class="pill flex items-center justify-center cursor-pointer">
+        <label class="pill flex items-center justify-start cursor-pointer">
             <input
                 type="radio"
                 name="transmission"
@@ -153,7 +156,7 @@
             <span class="peer-checked:font-bold peer-checked:text-accent">Any</span>
         </label>
 
-        <label class="pill flex items-center justify-center cursor-pointer">
+        <label class="pill flex items-center justify-start cursor-pointer">
             <input
                 type="radio"
                 name="transmission"
@@ -163,7 +166,7 @@
             <span class="peer-checked:font-bold peer-checked:text-accent">Automatic</span>
         </label>
 
-        <label class="pill flex items-center justify-center cursor-pointer">
+        <label class="pill flex items-center justify-start cursor-pointer">
             <input
                 type="radio"
                 name="transmission"
@@ -173,7 +176,7 @@
             <span class="peer-checked:font-bold peer-checked:text-accent">Manual</span>
         </label>
 
-        <label class="pill flex items-center justify-center cursor-pointer">
+        <label class="pill flex items-center justify-start cursor-pointer">
             <input
                 type="radio"
                 name="transmission"
