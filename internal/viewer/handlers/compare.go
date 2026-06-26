@@ -38,7 +38,10 @@ func (db *Database) CompareHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if r.Header.Get("HX-Request") == "true" {
-		templates["index.html"].ExecuteTemplate(w, "compare-window", page)
+		if err := templates["index.html"].ExecuteTemplate(w, "compare-window", page); err != nil {
+			log.Println(err)
+			http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+		}
 		return
 	}
 
@@ -47,7 +50,10 @@ func (db *Database) CompareHandler(w http.ResponseWriter, r *http.Request) {
 	page.Manufacturers = db.ManuList
 	page.Categories = db.CateList
 	db.mu.RUnlock()
-	templates["index.html"].Execute(w, page)
+	if err := templates["index.html"].Execute(w, page); err != nil {
+		log.Println(err)
+		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+	}
 }
 
 func (db *Database) CartHandler(w http.ResponseWriter, r *http.Request) {
@@ -65,6 +71,7 @@ func (db *Database) CartHandler(w http.ResponseWriter, r *http.Request) {
 
 	if err := templates["index.html"].ExecuteTemplate(w, "cart", page); err != nil {
 		log.Println(err)
+		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
 	}
 }
 
@@ -117,16 +124,9 @@ func compareSpec(cars []*models.Car, spec func(c *models.Car) int) []*models.Car
 
 func idToCar(db *Database, ids []int) (cars []*models.Car) {
 	for _, v := range ids {
-		cars = append(cars, db.IDMap[v])
+		if car, ok := db.IDMap[v]; ok {
+			cars = append(cars, car)
+		}
 	}
 	return
-}
-
-func listBest(cars []*models.Car) string {
-	var response strings.Builder
-	for _, car := range cars {
-		response.WriteString(car.Name)
-		response.WriteString(", ")
-	}
-	return response.String()[:len(response.String())-2]
 }

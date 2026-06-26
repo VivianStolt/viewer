@@ -22,11 +22,11 @@ func main() {
 	db := &handlers.Database{}
 	go handlers.SyncDB(db) // Start loop to keep API updated. Fetches and updates data every 60s
 
-	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("../../web/static"))))
 	mux.HandleFunc("/", db.Handler)
 	mux.HandleFunc("GET /compare", db.CompareHandler)
 	mux.HandleFunc("GET /cart", db.CartHandler)
 	mux.HandleFunc("GET /empty", handlers.EmptyElementHandler)
+	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("../../web/static"))))
 
 	log.Fatal(http.ListenAndServe(":"+config.Port, mux))
 }
