@@ -27,5 +27,45 @@ func filtersFromQuery(q url.Values) []utils.Filter {
 		}
 	}
 
+	if minYear := q.Get("min_year"); minYear != "" {
+		if value, err := strconv.Atoi(minYear); err == nil {
+			filters = append(filters, utils.MinYear(value))
+		}
+	}
+
+	if maxYear := q.Get("max_year"); maxYear != "" {
+		if value, err := strconv.Atoi(maxYear); err == nil {
+			filters = append(filters, utils.MaxYear(value))
+		}
+	}
+
+	if ids := q["manufacturer"]; len(ids) > 0 {
+		var selected []utils.Filter
+		for _, s := range ids {
+			if id, err := strconv.Atoi(s); err == nil {
+				selected = append(selected, utils.ManufacturerId(id))
+			}
+		}
+		if len(selected) > 0 {
+			filters = append(filters, utils.Any(selected...))
+		}
+	}
+
+	if ids := q["category"]; len(ids) > 0 {
+		var selected []utils.Filter
+		for _, s := range ids {
+			if id, err := strconv.Atoi(s); err == nil {
+				selected = append(selected, utils.CategoriesId(id))
+			}
+		}
+		if len(selected) > 0 {
+			filters = append(filters, utils.Any(selected...))
+		}
+	}
+
+	if trans := q.Get("transmission"); trans != "" && trans != "any" {
+		filters = append(filters, utils.Transmission(trans)) // riippuen kummassa package-nimessä funktio on
+	}
+
 	return filters
 }

@@ -42,6 +42,15 @@ func (db *Database) Handler(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+func contains(slice []string, item string) bool {
+	for _, s := range slice {
+		if s == item {
+			return true
+		}
+	}
+	return false
+}
+
 func GetTemplates(pages []string) []string {
 	invalidTemplates := []string{}
 
@@ -51,14 +60,20 @@ func GetTemplates(pages []string) []string {
 			continue
 		}
 
-		tmpl, err := template.ParseFiles("../../web/template/" + page)
+		funcMap := template.FuncMap{
+			"contains": contains,
+		}
+
+		tmpl := template.New(page).Funcs(funcMap)
+
+		tmpl, err := tmpl.ParseFiles("../../web/template/" + page)
 		if err != nil {
 			invalidTemplates = append(invalidTemplates, page)
 			continue
 		}
 
-		template.Must(tmpl.ParseGlob("../../web/template/components/*.html"))
-		template.Must(tmpl.ParseGlob("../../web/static/image/*.svg"))
+		tmpl = template.Must(tmpl.ParseGlob("../../web/template/components/*.html"))
+		tmpl = template.Must(tmpl.ParseGlob("../../web/static/image/*.svg"))
 		templates[page] = tmpl
 	}
 
@@ -68,8 +83,12 @@ func GetTemplates(pages []string) []string {
 func filterFormFromRequest(r *http.Request) models.FilterForm {
 	q := r.URL.Query()
 	return models.FilterForm{
-		Query: q.Get("search"),
-		MinHP: q.Get("min_hp"),
-		MaxHP: q.Get("max_hp"),
+		Query:         q.Get("search"),
+		MinHP:         q.Get("min_hp"),
+		MaxHP:         q.Get("max_hp"),
+		MinYear:       q.Get("min_year"),
+		MaxYear:       q.Get("max_year"),
+		Manufacturers: q["manufacturer"],
+		Categories:    q["category"],
 	}
 }

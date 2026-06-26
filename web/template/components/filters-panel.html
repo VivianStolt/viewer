@@ -2,16 +2,24 @@
 <form
     class="filters-panel w-full"
     hx-get="/"
-    hx-trigger="input changed delay:300ms from:input, change from:select, submit"
+    hx-trigger="input changed delay:300ms from:input, change, submit"
     hx-swap="innerHTML"
     hx-push-url="true"
     hx-target="#filter-results" 
     >
-<!-- hx-indicator="" -->
+
 
 {{template "search-bar" .}}
 
 {{template "horsepower-field" .}}
+
+{{template "year-field" .}}
+
+{{template "manufacturers-field" .}}
+
+{{template "Categories-field" .}}
+
+{{template "transmission-field" .}}
 
 </form>
 {{end}}
@@ -31,6 +39,8 @@
 </div>
 {{end}}
 
+<!-- -------------------------------------------------------------------------------------------------------------------- -->
+
 {{define "horsepower-field"}}
 <div class="range-field" data-dual-range data-min="0" data-max="1000" data-step="10">
     <div class="range-header">
@@ -43,6 +53,113 @@
         <div class="dual-range-fill" data-range-fill></div>
         <input type="range" name="min_hp" min="0" max="1000" step="10" value="0" data-range-lower aria-label="Minimum horsepower">
         <input type="range" name="max_hp" min="0" max="1000" step="10" value="1000" data-range-upper aria-label="Maximum horsepower">
+    </div>
+</div>
+{{end}}
+
+<!-- -------------------------------------------------------------------------------------------------------------------- -->
+
+{{define "year-field"}}
+<div class="range-field" data-dual-range data-min="1900" data-max="2026" data-step="1">
+    <div class="range-header">
+        <label>Year model:
+            <span data-range-min-label>1900</span> - <span data-range-max-label>2026</span> Year
+        </label>
+    </div>
+    <div class="dual-range">
+        <div class="dual-range-track"></div>
+        <div class="dual-range-fill" data-range-fill></div>
+        <input name="min_year" min="1900" max="2026" step="1" value="1900" data-range-lower aria-label="Minimum year">
+        <input name="max_year" min="1900" max="2026" step="1" value="2026" data-range-upper aria-label="Maximum year">
+    </div>
+</div>
+{{end}}
+
+<!-- -------------------------------------------------------------------------------------------------------------------- -->
+
+{{define "manufacturers-field"}}
+<div class="field">
+    <div class="field-header">
+        <label>Manufacturers</label>
+    </div>
+    <div class="chip-row" role="group" aria-label="Filter by manufacturer">
+        {{range .Manufacturers}}
+        <label class="chip">
+            <input
+            type="checkbox"
+            name="manufacturer"
+            value="{{.Id}}"
+            {{if contains $.Filters.Manufacturers .GetID}}checked{{end}}>
+            <span>{{.Name}}</span>
+        </label>
+        {{end}}
+    </div>
+</div>
+{{end}}
+
+<!-- -------------------------------------------------------------------------------------------------------------------- -->
+
+{{define "Categories-field"}}
+<div class="field">
+    <div class="field-header">
+        <label>Categories</label>
+    </div>
+    <div class="chip-row" role="group" aria-label="Filter by category">
+        {{range .Categories}}
+        <label class="chip">
+            <input
+            type="checkbox"
+            name="category"
+            value="{{.Id}}"
+            {{if contains $.Filters.Categories .GetID}}checked{{end}}>
+            <span>{{.Name}}</span>
+        </label>
+        {{end}}
+    </div>
+</div>
+{{end}}
+
+<!-- -------------------------------------------------------------------------------------------------------------------- -->
+
+{{define "transmission-field"}}
+<div class="filter-field">
+    <label class="filter-label">Transmission</label>
+    <div class="flex flex-wrap gap-2">
+        <label class="chip">
+            <input 
+                type="radio" 
+                name="transmission" 
+                value="any" 
+                {{if or (eq .Filters.Transmission "") (eq .Filters.Transmission "any")}}checked{{end}}>
+            <span>Any</span>
+        </label>
+        
+        <label class="chip">
+            <input 
+                type="radio" 
+                name="transmission" 
+                value="automatic" 
+                {{if eq .Filters.Transmission "automatic"}}checked{{end}}>
+            <span>Automatic</span>
+        </label>
+        
+        <label class="chip">
+            <input 
+                type="radio" 
+                name="transmission" 
+                value="manual" 
+                {{if eq .Filters.Transmission "manual"}}checked{{end}}>
+            <span>Manual</span>
+        </label>
+        
+        <label class="chip">
+            <input 
+                type="radio" 
+                name="transmission" 
+                value="cvt" 
+                {{if eq .Filters.Transmission "cvt"}}checked{{end}}>
+            <span>CVT</span>
+        </label>
     </div>
 </div>
 {{end}}

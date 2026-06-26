@@ -10,7 +10,12 @@ type PageData struct {
 }
 
 type FilterForm struct {
-	Query string
-	MinHP string
-	MaxHP string
+	Query         string
+	MinHP         string
+	MaxHP         string
+	MinYear       string
+	MaxYear       string
+	Manufacturers []string
+	Categories    []string
+	Transmission  string
 }
