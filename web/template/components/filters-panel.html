@@ -5,22 +5,26 @@
     hx-trigger="input changed delay:300ms from:input, change, submit"
     hx-swap="innerHTML"
     hx-push-url="true"
-    hx-target="#filter-results" 
+    hx-target="#filter-results"
     >
 
+        {{template "search-bar" .}}
 
-{{template "search-bar" .}}
+<div class="filter-expand" id="filter-expand" data-collapsed="true">
+    <div class="filter-expand-inner">
 
-{{template "horsepower-field" .}}
+        {{template "horsepower-field" .}}
 
-{{template "year-field" .}}
+        {{template "year-field" .}}
 
-{{template "manufacturers-field" .}}
+        {{template "manufacturers-field" .}}
 
-{{template "Categories-field" .}}
+        {{template "Categories-field" .}}
 
-{{template "transmission-field" .}}
+        {{template "transmission-field" .}}
 
+    </div>
+</div>
 </form>
 {{end}}
 
@@ -42,17 +46,18 @@
 <!-- -------------------------------------------------------------------------------------------------------------------- -->
 
 {{define "horsepower-field"}}
-<div class="range-field" data-dual-range data-min="0" data-max="1000" data-step="10">
-    <div class="range-header">
-        <label>Horsepower:
-            <span data-range-min-label>0</span> - <span data-range-max-label>1000</span> HP
-        </label>
+<div class="field w-full mb-6">
+    <div class="flex justify-between items-center text-primary-70 mb-2">
+        <label>Horsepower</label>
+        <span><span id="hp-min-label">0</span> - <span id="hp-max-label">1000</span> HP</span>
     </div>
-    <div class="dual-range">
-        <div class="dual-range-track"></div>
-        <div class="dual-range-fill" data-range-fill></div>
-        <input type="range" name="min_hp" min="0" max="1000" step="10" value="0" data-range-lower aria-label="Minimum horsepower">
-        <input type="range" name="max_hp" min="0" max="1000" step="10" value="1000" data-range-upper aria-label="Maximum horsepower">
+    <div id="hp-slider" class="custom-slider-container">
+        <div class="custom-slider-track"></div>
+        <div class="custom-slider-thumb thumb-min"></div>
+        <div class="custom-slider-thumb thumb-max"></div>
+
+        <input type="hidden" name="min_hp" id="min_hp" value="0">
+        <input type="hidden" name="max_hp" id="max_hp" value="1000">
     </div>
 </div>
 {{end}}
@@ -60,37 +65,44 @@
 <!-- -------------------------------------------------------------------------------------------------------------------- -->
 
 {{define "year-field"}}
-<div class="range-field" data-dual-range data-min="1900" data-max="2026" data-step="1">
-    <div class="range-header">
-        <label>Year model:
-            <span data-range-min-label>1900</span> - <span data-range-max-label>2026</span> Year
-        </label>
-    </div>
-    <div class="dual-range">
-        <div class="dual-range-track"></div>
-        <div class="dual-range-fill" data-range-fill></div>
-        <input name="min_year" min="1900" max="2026" step="1" value="1900" data-range-lower aria-label="Minimum year">
-        <input name="max_year" min="1900" max="2026" step="1" value="2026" data-range-upper aria-label="Maximum year">
+<div class="field w-full mb-6">
+    <label class="block text-primary-70 mb-2">Year model</label>
+    <div class="flex items-center gap-4">
+        <input
+            type="number"
+            name="min_year"
+            placeholder="Min"
+            value="1900"
+            class="pill w-24 text-center bg-transparent border-none outline-none focus:ring-0">
+        <span class="text-primary-70 font-bold">-</span>
+        <input
+            type="number"
+            name="max_year"
+            placeholder="Max"
+            value="2026"
+            class="pill w-24 text-center bg-transparent border-none outline-none focus:ring-0">
     </div>
 </div>
 {{end}}
 
 <!-- -------------------------------------------------------------------------------------------------------------------- -->
 
-{{define "manufacturers-field"}}
-<div class="field">
-    <div class="field-header">
-        <label>Manufacturers</label>
-    </div>
-    <div class="chip-row" role="group" aria-label="Filter by manufacturer">
-        {{range .Manufacturers}}
-        <label class="chip">
+{{define "Categories-field"}}
+<div class="relative inline-block text-left w-full mb-4">
+    <button type="button" class="separate pill w-full dropdown-toggle">
+        Category {{template "dropdown-icon" .}}
+    </button>
+
+    <div class="dropdown-menu hidden absolute mt-2 flex flex-col gap-2 w-full z-10">
+        {{range .Categories}}
+        <label class="pill flex items-center justify-center cursor-pointer">
             <input
-            type="checkbox"
-            name="manufacturer"
-            value="{{.Id}}"
-            {{if contains $.Filters.Manufacturers .GetID}}checked{{end}}>
-            <span>{{.Name}}</span>
+                type="checkbox"
+                name="category"
+                value="{{.Id}}"
+                class="hidden peer"
+                {{if contains $.Filters.Categories .GetID}}checked{{end}}>
+            <span class="peer-checked:font-bold peer-checked:text-accent">{{.Name}}</span>
         </label>
         {{end}}
     </div>
@@ -99,20 +111,22 @@
 
 <!-- -------------------------------------------------------------------------------------------------------------------- -->
 
-{{define "Categories-field"}}
-<div class="field">
-    <div class="field-header">
-        <label>Categories</label>
-    </div>
-    <div class="chip-row" role="group" aria-label="Filter by category">
-        {{range .Categories}}
-        <label class="chip">
+{{define "manufacturers-field"}}
+<div class="relative inline-block text-left w-full mb-4">
+    <button type="button" class="separate pill w-full dropdown-toggle">
+        Brand {{template "dropdown-icon" .}}
+    </button>
+
+    <div class="dropdown-menu hidden absolute mt-2 flex flex-col gap-2 w-full z-10">
+        {{range .Manufacturers}}
+        <label class="pill flex items-center justify-center cursor-pointer">
             <input
-            type="checkbox"
-            name="category"
-            value="{{.Id}}"
-            {{if contains $.Filters.Categories .GetID}}checked{{end}}>
-            <span>{{.Name}}</span>
+                type="checkbox"
+                name="manufacturer"
+                value="{{.Id}}"
+                class="hidden peer"
+                {{if contains $.Filters.Manufacturers .GetID}}checked{{end}}>
+            <span class="peer-checked:font-bold peer-checked:text-accent">{{.Name}}</span>
         </label>
         {{end}}
     </div>
@@ -122,44 +136,53 @@
 <!-- -------------------------------------------------------------------------------------------------------------------- -->
 
 {{define "transmission-field"}}
-<div class="filter-field">
-    <label class="filter-label">Transmission</label>
-    <div class="flex flex-wrap gap-2">
-        <label class="chip">
-            <input 
-                type="radio" 
-                name="transmission" 
-                value="any" 
+<div class="relative inline-block text-left w-full mb-4">
+    <button type="button" class="separate pill w-full dropdown-toggle">
+        Transmission {{template "dropdown-icon" .}}
+    </button>
+
+    <div class="dropdown-menu hidden absolute mt-2 flex flex-col gap-2 w-full z-10">
+
+        <label class="pill flex items-center justify-center cursor-pointer">
+            <input
+                type="radio"
+                name="transmission"
+                value="any"
+                class="hidden peer"
                 {{if or (eq .Filters.Transmission "") (eq .Filters.Transmission "any")}}checked{{end}}>
-            <span>Any</span>
+            <span class="peer-checked:font-bold peer-checked:text-accent">Any</span>
         </label>
-        
-        <label class="chip">
-            <input 
-                type="radio" 
-                name="transmission" 
-                value="automatic" 
+
+        <label class="pill flex items-center justify-center cursor-pointer">
+            <input
+                type="radio"
+                name="transmission"
+                value="automatic"
+                class="hidden peer"
                 {{if eq .Filters.Transmission "automatic"}}checked{{end}}>
-            <span>Automatic</span>
+            <span class="peer-checked:font-bold peer-checked:text-accent">Automatic</span>
         </label>
-        
-        <label class="chip">
-            <input 
-                type="radio" 
-                name="transmission" 
-                value="manual" 
+
+        <label class="pill flex items-center justify-center cursor-pointer">
+            <input
+                type="radio"
+                name="transmission"
+                value="manual"
+                class="hidden peer"
                 {{if eq .Filters.Transmission "manual"}}checked{{end}}>
-            <span>Manual</span>
+            <span class="peer-checked:font-bold peer-checked:text-accent">Manual</span>
         </label>
-        
-        <label class="chip">
-            <input 
-                type="radio" 
-                name="transmission" 
-                value="cvt" 
+
+        <label class="pill flex items-center justify-center cursor-pointer">
+            <input
+                type="radio"
+                name="transmission"
+                value="cvt"
+                class="hidden peer"
                 {{if eq .Filters.Transmission "cvt"}}checked{{end}}>
-            <span>CVT</span>
+            <span class="peer-checked:font-bold peer-checked:text-accent">CVT</span>
         </label>
+
     </div>
 </div>
 {{end}}
@@ -167,7 +190,7 @@
 <!-- -------------------------------------------------------------------------------------------------------------------- -->
 
 {{define "filter-results"}}
-    {{template "load-more-results" .}}  
+    {{template "load-more-results" .}}
 {{end}}
 
 <!-- -------------------------------------------------------------------------------------------------------------------- -->
@@ -204,5 +227,3 @@
         {{template "load-more-button" .}}
     </div>
 {{end}}
-
-

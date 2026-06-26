@@ -1,9 +1,8 @@
 package utils
 
 import (
+	"strconv"
 	"strings"
-
-	"github.com/lithammer/fuzzysearch/fuzzy"
 
 	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/viewer/models"
 )
@@ -44,12 +43,17 @@ func Any(filters ...Filter) Filter {
 }
 
 func Search(q string) Filter {
-	q = strings.ToLower(strings.TrimSpace(q))
+	terms := strings.Fields(strings.ToLower(q))
 	return func(car models.Car) bool {
-		carNameLower := strings.ToLower(car.Name)
-		searchWords := strings.Split(strings.ToLower(q), " ")
-		for _, searchWord := range searchWords {
-			if !fuzzy.Match(searchWord, carNameLower) {
+		haystack := strings.ToLower(strings.Join([]string{
+			car.Name,
+			strconv.Itoa(car.Year),
+			car.Specifications.Engine,
+			car.Specifications.Transmission,
+			car.Specifications.Drivetrain,
+		}, " "))
+		for _, t := range terms {
+			if !strings.Contains(haystack, t) {
 				return false
 			}
 		}
