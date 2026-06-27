@@ -11,6 +11,7 @@ import (
 
 func (db *Database) CompareHandler(w http.ResponseWriter, r *http.Request) {
 	ids := getIDs(r)
+
 	if err := validateIDs(db, ids); err != "" {
 		http.Error(w, err, http.StatusBadRequest)
 		return
@@ -76,7 +77,12 @@ func (db *Database) CartHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func getIDs(r *http.Request) (idList []int) {
-	for id := range strings.SplitSeq(r.FormValue("ids"), ",") {
+	idParam := r.FormValue("ids")
+	if idParam == "" {
+		idParam = r.FormValue("id")
+	}
+
+	for id := range strings.SplitSeq(idParam, ",") {
 		idInt, err := strconv.Atoi(id)
 		if err != nil {
 			continue

@@ -25,6 +25,7 @@ func main() {
 	mux.HandleFunc("/", db.Handler)
 	mux.HandleFunc("GET /compare", db.CompareHandler)
 	mux.HandleFunc("GET /cart", db.CartHandler)
+	mux.HandleFunc("GET /details", db.DetailHandler)
 	mux.HandleFunc("GET /empty", handlers.EmptyElementHandler)
 	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("../../web/static"))))
 

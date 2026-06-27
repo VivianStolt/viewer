@@ -65,3 +65,13 @@ function closeCompare() {
   document.getElementById('compare-window').innerHTML = '';
   history.replaceState(null, '', '/');
 }
+
+function viewDetails(id) {
+  history.pushState(null, '', `details?id=${id}`)
+  htmx.ajax('GET', '/details', {target: '#detail-window', values: {ids: id}})
+}
+
+function closeDetails() {
+  document.getElementById('detail-window').innerHTML = '';
+  history.replaceState(null, '', '/');
+}

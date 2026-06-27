@@ -299,24 +299,23 @@ header {
   align-items: center;
 }
 
-#compare-window {
+.popup {
   position: fixed;
   inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   z-index: 50;
   background: rgba(0, 0, 0, 0.5);
+}
+
+.popup:empty {
+  display: none;
 }
 
 .car-container.window {
   max-width: 85vw;
   max-height: 85vh;
   overflow-y: auto;
-}
-
-#compare-window:empty {
-  display: none;
 }
 
 body:has(#cart:not(:empty)) #cart-btn {
