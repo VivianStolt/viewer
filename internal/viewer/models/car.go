@@ -36,13 +36,13 @@ type Categories struct {
 }
 
 func (c Car) GetID() string {
-	return strconv.Itoa(c.Id)
+	return strconv.Itoa(c.ID)
 }
 
 func (m Manufacturer) GetID() string {
-	return strconv.Itoa(m.Id)
+	return strconv.Itoa(m.ID)
 }
 
 func (c Categories) GetID() string {
-	return strconv.Itoa(c.Id)
+	return strconv.Itoa(c.ID)
 }

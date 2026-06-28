@@ -23,7 +23,7 @@
 {{end}}
 
 {{define "filters-icon"}}
-<svg width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg class="filters-icon" width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M14.1312 3.94444C14.1312 4.74219 13.4673 5.38889 12.6483 5.38889C11.8293 5.38889 11.1654 4.74219 11.1654 3.94444M14.1312 3.94444C14.1312 3.1467 13.4673 2.5 12.6483 2.5C11.8293 2.5 11.1654 3.1467 11.1654 3.94444M14.1312 3.94444H15.5M11.1654 3.94444H0.5M1.86882 8.5C1.86882 9.29774 2.53273 9.94444 3.35171 9.94444C4.17069 9.94444 4.8346 9.29774 4.8346 8.5M1.86882 8.5C1.86882 7.70226 2.53273 7.05556 3.35171 7.05556C4.17069 7.05556 4.8346 7.70226 4.8346 8.5M1.86882 8.5H0.5M4.8346 8.5H15.5M10.8232 13.0556C10.8232 13.8533 10.1593 14.5 9.3403 14.5C8.52133 14.5 7.85741 13.8533 7.85741 13.0556M10.8232 13.0556C10.8232 12.2578 10.1593 11.6111 9.3403 11.6111C8.52133 11.6111 7.85741 12.2578 7.85741 13.0556M10.8232 13.0556H15.5M7.85741 13.0556H0.5" stroke="#FDEDFF" stroke-opacity="0.7" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 {{end}}
@@ -41,7 +41,7 @@
 {{end}}
 
 {{define "close-icon"}}
-<svg width="10" height="17" viewBox="0 0 10 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg class="close-icon" width="10" height="17" viewBox="0 0 10 17" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M0.5 4L9.5 13M0.5 13L9.5 4" stroke="#FDEDFF" stroke-opacity="0.7" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 {{end}}

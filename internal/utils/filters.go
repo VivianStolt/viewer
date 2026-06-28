@@ -62,11 +62,11 @@ func Search(q string) Filter {
 }
 
 func ManufacturerId(id int) Filter {
-	return func(car models.Car) bool { return car.Manufacturer.Id == id }
+	return func(car models.Car) bool { return car.Manufacturer.ID == id }
 }
 
 func CategoriesId(id int) Filter {
-	return func(car models.Car) bool { return car.Categories.Id == id }
+	return func(car models.Car) bool { return car.Categories.ID == id }
 }
 
 func MinHorsepower(hp int) Filter {

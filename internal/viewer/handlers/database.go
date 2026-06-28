@@ -66,7 +66,7 @@ func (db *Database) FetchAllCars() []error {
 		return errors
 	}
 	sort.Slice(db.CarList, func(i, j int) bool {
-		return db.CarList[i].Id < db.CarList[j].Id
+		return db.CarList[i].ID < db.CarList[j].ID
 	})
 
 	// Adding API URL in front for easier fetching (e.g. http://localhost:3000/api/images/corolla.jpg)

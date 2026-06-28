@@ -40,9 +40,9 @@ func WhereByCursorID(cars []models.Car, cursor models.Cursor, pointsNext bool) [
 	cursorID := cursor.ID
 
 	for _, car := range cars {
-		if pointsNext && car.Id > cursorID {
+		if pointsNext && car.ID > cursorID {
 			result = append(result, car)
-		} else if !pointsNext && car.Id < cursorID {
+		} else if !pointsNext && car.ID < cursorID {
 			result = append(result, car)
 		}
 	}

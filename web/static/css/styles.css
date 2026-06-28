@@ -15,12 +15,13 @@ body {
     color: var(--primary);
     position: relative;
     background-color: var(--secondary);
-    background-image: url(../image/banner-car.png);
+    background-image: url(../img/banner-car.png);
     background-position: center;
     background-size: cover;
     background-attachment: fixed;
     margin: 0;
     justify-items: center;
+    min-width: 320px;
 
     h1 {
         font-family: Khand;
@@ -58,19 +59,39 @@ body {
   .top-right {
     position: fixed;
     top: var(--s);
-    right: var(--s);
+    right: var(--xxl);
     z-index: 2;
+    @media (max-width: 768px) {
+        right: var(--s);
+    }
   }
 }
 
 header {
-  position: sticky;
-  top: var(--s);
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+    position: sticky;
+    top: var(--s);
+    z-index: 1;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 865px;
+    padding: 0 4.2rem;
+    @media (max-width: 768px) {
+        padding: 0 var(--s);
+    }
+}
+
+.is-sticky {
+    > #toggle-filter-btn {
+        right: calc(var(--s) + 50px);
+    }
+    > form .search-bar {
+       @media (max-width: 768px) {
+            width: calc(100% - 90px - var(--s));
+       }
+    }
 }
 
 .filters-panel {
@@ -99,7 +120,6 @@ header {
     flex-wrap: wrap;
     gap: 0 var(--s);
     justify-content: start;
-    padding: var(--xxl);
 }
 
 .hero-space {
@@ -112,6 +132,12 @@ header {
     height: fit-content;
     border-radius: var(--md);
     overflow: hidden;
+    @media (max-width: 1024px) {
+        flex: 0 0 calc(50% - (var(--s)) / 2);
+    }
+    @media (max-width: 640px) {
+        flex: 100%;
+    }
 }
 
 .glass {
@@ -161,6 +187,7 @@ header {
         flex-direction: row;
         justify-content: space-between;
         align-items: center;
+        gap: var(--xs);
     }
 }
 
@@ -187,6 +214,7 @@ header {
     backdrop-filter: blur(12px);
     border-radius: 100px;
     height: 2.5rem;
+    gap: var(--s);
 
     -webkit-user-select: none;
     -moz-user-select: none;
@@ -256,9 +284,9 @@ header {
     flex-direction: row;
     align-items: center;
     justify-content: left;
-    width: 100%;
     gap: var(--s);
     color: var(--primary);
+    width: calc(100% - 50px - var(--s));
 
     > input {
         z-index: 1;
@@ -266,6 +294,9 @@ header {
         background-color: transparent;
         color: var(--primary);
     }
+  > input::placeholder {
+    color: var(--primary-70);
+  }
 
     > input::placeholder {
         color: var(--primary-70);
@@ -274,6 +305,7 @@ header {
     > input:focus {
         outline: none;
     }
+
 }
 
 .filter-expand[data-collapsed="true"] {
@@ -282,6 +314,18 @@ header {
 
 .filter-expand[data-collapsed="false"] {
     display: block;
+}
+
+.close-icon {
+    display: none;
+}
+
+#toggle-filter-btn.is-open .close-icon {
+    display: block;
+}
+
+#toggle-filter-btn.is-open .filters-icon {
+    display: none;
 }
 
 .filter-expand-inner {
@@ -321,7 +365,7 @@ header {
 
 .custom-slider-container {
     position: relative;
-    width: 100%;
+    width: 95%;
     height: 6px;
     background: rgba(253, 237, 255, 0.2);
     border-radius: 100px;
@@ -355,10 +399,12 @@ header {
 
 
 .dropdown-menu {
-
+    padding: var(--xs);
+    border-radius: var(--s);
     max-height: 250px; 
     overflow-y: auto;  
     padding-right: 4px; 
+    background: var(--secondary);
 }
 
 
@@ -374,4 +420,58 @@ header {
 .dropdown-menu input:checked + span {
     color: var(--accent) !important;
     font-weight: 700;
+}
+.compare-bar {
+  position: sticky;
+  bottom: var(--s);
+  z-index: 1000;
+  margin-left: var(--xxl);
+  margin-right: var(--xxl);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.window {
+  margin: var(--xxl);
+  padding-top: var(--xl);
+  padding-right: var(--xxl);
+  padding-bottom: var(--xl);
+  padding-left: var(--xxl);
+  gap: var(--md);
+  border-radius: 25px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.popup:empty {
+  display: none;
+}
+
+.car-container.window {
+  max-width: 85vw;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+body:has(#cart:not(:empty)) #cart-btn {
+  display: none !important;
+}
+
+.pill.in-cart {
+  box-shadow: inset 0 1px 0 rgba(246, 180, 8, 0.4), 0 0 14px rgba(246, 180, 8, 0.35);
+  color: var(--accent);
 }

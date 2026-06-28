@@ -65,7 +65,7 @@ func PaginateCars(cars []models.Car, cursor string, perPageInt int) ([]models.Ca
 
 	pagination := models.PaginationInfo{}
 	if hasMore && len(items) > 0 {
-		pagination.NextCursor = models.EncodeCursor(models.CreateCursor(items[len(items)-1].Id, true))
+		pagination.NextCursor = models.EncodeCursor(models.CreateCursor(items[len(items)-1].ID, true))
 	}
 
 	return items, pagination, nil
