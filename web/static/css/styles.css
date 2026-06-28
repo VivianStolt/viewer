@@ -1,8 +1,10 @@
 :root {
   --primary: #fdedff;
   --primary-70: rgba(253, 237, 255, 0.7);
+  --primary-55: rgba(253, 237, 255, 0.55);
   --primary-15: rgba(253, 237, 255, 0.15);
   --accent: #f6b408;
+  --accent-55: rgba(246,180,8,0.55);
   --secondary: #000400;
   --xxl: 4rem;
   --xl: 2rem;
@@ -111,6 +113,7 @@ header {
   height: fit-content;
   border-radius: var(--md);
   overflow: hidden;
+  position: relative;
 }
 
 .glass {
