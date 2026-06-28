@@ -19,19 +19,21 @@ func (db *Database) Handler(w http.ResponseWriter, r *http.Request) {
 
 	db.mu.RLock() // Making database read-only until PageData is structured.
 	filteredCars := utils.Apply(db.CarList, filtersFromQuery(r.URL.Query())...)
-	cars, pagination, err := buildCatalogPageData(r, filteredCars)
-	if err != "" {
-		log.Println(err)
-	}
-	cars := markFavorited(db.CarList, GetFavorites(r))
+	cars, pagination, paginationErr := buildCatalogPageData(r, filteredCars)
+	cars = markFavorited(cars, GetFavorites(r))
 	page := models.PageData{
 		Cars:          cars,
 		Manufacturers: db.ManuList,
 		Categories:    db.CateList,
 		Filters:       filterFormFromRequest(r),
 		PageInfo:      pagination,
+		ErrorMessage:  paginationErr,
 	}
 	db.mu.RUnlock()
+
+	if paginationErr != "" {
+		log.Println(paginationErr)
+	}
 
 	templateName := "index.html"
 	if r.Header.Get("HX-Request") == "true" {
@@ -76,7 +78,7 @@ func (db *Database) DetailHandler(w http.ResponseWriter, r *http.Request) {
 
 	db.mu.RLock()
 	page := models.PageData{
-		Cars:          db.CarList,
+		Cars:          markFavorited(db.CarList, GetFavorites(r)),
 		Manufacturers: db.ManuList,
 		Categories:    db.CateList,
 		SelectedCar:   cars[0],
@@ -88,7 +90,6 @@ func (db *Database) DetailHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
 	}
 }
-
 func GetTemplates(pages []string) []string {
 	invalidTemplates := []string{}
 
@@ -128,6 +129,7 @@ func filterFormFromRequest(r *http.Request) models.FilterForm {
 		MaxYear:       q.Get("max_year"),
 		Manufacturers: q["manufacturer"],
 		Categories:    q["category"],
+		Transmission:  q.Get("transmission"),
 	}
 
 }
