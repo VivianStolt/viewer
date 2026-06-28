@@ -508,3 +508,9 @@ body:has(#cart:not(:empty)) #cart-btn {
 .pill.in-cart {
   color: var(--accent);
 }
+
+#load-more-container {
+    > .pill {
+        width: 100%;
+    }
+}
