@@ -13,8 +13,11 @@
     <link rel="stylesheet" href="/static/css/styles.css" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+    <script src="../static/js/compare.js"></script>
   </head>
-  <body>
+  <body style="width: 100%;">
+    {{template "cart-btn" .}}
+    <div id="cart"></div>
     <div class="hero-space"></div>
     <h1 style="text-align: center; padding-bottom: var(--s)">Where <span style="color: var(--accent)">quality</span> meets <span style="color: var(--accent)">the road</span></h1>
     <header>
@@ -33,9 +36,10 @@
     <div class="hero-space"></div>
     <div class="car-container">
       <section id="filter-results" class="catalog-results" aria-live="polite">
-        {{range .Cars}} {{template "card" .}} {{end}}
+        {{range .Cars}} {{template "display-card" .}} {{end}}
       </section>
     </div>
-    <p>{{.ErrorMessage}}</p>
+      <section class="popup" id="compare-window">{{if .Comparables}}{{template "compare-window" .}}{{end}}</section>
+      <section class="popup" id="detail-window">{{if .SelectedCar}}{{template "details-card" .SelectedCar}}{{end}}</section>
   </body>
 </html>

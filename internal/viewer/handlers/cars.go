@@ -14,6 +14,7 @@ import (
 
 type Database struct {
 	mu       sync.RWMutex // Used to control the state of database.
+	IDMap    map[int]*models.Car
 	CarList  []models.Car
 	ManuList []models.Manufacturer
 	CateList []models.Categories
@@ -65,6 +66,7 @@ func (db *Database) FetchAllCars() []error {
 	}
 
 	// Adding API URL in front for easier fetching (e.g. http://localhost:3000/api/images/corolla.jpg)
+	// This should really be remade, there HAS to be something else than LOOPING
 	for i := range db.CarList {
 		db.CarList[i].Image = config.API + "images/" + db.CarList[i].Image
 	}
@@ -75,14 +77,15 @@ func (db *Database) FetchAllCars() []error {
 func (db *Database) AttachCarRelations() {
 	manufacturerByID := make(map[int]models.Manufacturer, len(db.ManuList))
 	for _, manufacturer := range db.ManuList {
-		manufacturerByID[manufacturer.Id] = manufacturer
+		manufacturerByID[manufacturer.ID] = manufacturer
 	}
 
 	categoryByID := make(map[int]models.Categories, len(db.CateList))
 	for _, category := range db.CateList {
-		categoryByID[category.Id] = category
+		categoryByID[category.ID] = category
 	}
 
+	db.IDMap = make(map[int]*models.Car, len(db.CarList))
 	for i := range db.CarList {
 		if manufacturer, ok := manufacturerByID[db.CarList[i].ManufacturerId]; ok {
 			db.CarList[i].Manufacturer = manufacturer
@@ -90,6 +93,8 @@ func (db *Database) AttachCarRelations() {
 		if category, ok := categoryByID[db.CarList[i].CategoryId]; ok {
 			db.CarList[i].Categories = category
 		}
+
+		db.IDMap[db.CarList[i].ID] = &db.CarList[i]
 	}
 }
 
@@ -113,4 +118,18 @@ func SyncDB(db *Database) {
 
 		time.Sleep(60 * time.Second)
 	}
+}
+
+// I don't like this at all, looping has taken me over.
+func markFavorited(carList []models.Car, favorites map[int]struct{}) []models.Car {
+	favorited := make([]models.Car, len(carList))
+
+	for i, car := range carList {
+		if _, ok := favorites[car.ID]; ok {
+			car.IsFavorited = true
+		}
+		favorited[i] = car
+	}
+
+	return favorited
 }

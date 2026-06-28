@@ -1,8 +1,10 @@
 :root {
   --primary: #fdedff;
   --primary-70: rgba(253, 237, 255, 0.7);
+  --primary-55: rgba(253, 237, 255, 0.55);
   --primary-15: rgba(253, 237, 255, 0.15);
   --accent: #f6b408;
+  --accent-55: rgba(246,180,8,0.55);
   --secondary: #000400;
   --xxl: 4rem;
   --xl: 2rem;
@@ -15,7 +17,7 @@ body {
   color: var(--primary);
   position: relative;
   background-color: var(--secondary);
-  background-image: url(../image/banner-car.png);
+  background-image: url(../img/banner-car.png);
   background-position: center;
   background-size: cover;
   background-attachment: fixed;
@@ -53,12 +55,19 @@ body {
     vertical-align: middle;
     color: var(--primary-70);
   }
+
+  .top-right {
+    position: fixed;
+    top: var(--s);
+    right: var(--s);
+    z-index: 2;
+  }
 }
 
 header {
   position: sticky;
   top: var(--s);
-  z-index: 1000;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -104,6 +113,7 @@ header {
   height: fit-content;
   border-radius: var(--md);
   overflow: hidden;
+  position: relative;
 }
 
 .glass {
@@ -199,9 +209,9 @@ header {
     inset 0 1px 0 rgba(253, 237, 255, 0.45),
     /* top shine */ 0 0 0 1px rgba(253, 237, 255, 0.1); /* subtle outer border */
 
-    > svg {
-      justify-self: center;
-    }
+  > svg {
+    justify-self: center;
+  }
 }
 
 .pill::before {
@@ -257,10 +267,65 @@ header {
   }
 
   > input::placeholder {
-    color: var(--primary-70)
+    color: var(--primary-70);
   }
 
   > input:focus {
     outline: none;
   }
+}
+
+.compare-bar {
+  position: sticky;
+  bottom: var(--s);
+  z-index: 1000;
+  margin-left: var(--xxl);
+  margin-right: var(--xxl);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.window {
+  margin: var(--xxl);
+  padding-top: var(--xl);
+  padding-right: var(--xxl);
+  padding-bottom: var(--xl);
+  padding-left: var(--xxl);
+  gap: var(--md);
+  border-radius: 25px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.popup:empty {
+  display: none;
+}
+
+.car-container.window {
+  max-width: 85vw;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+body:has(#cart:not(:empty)) #cart-btn {
+  display: none !important;
+}
+
+.pill.in-cart {
+  box-shadow: inset 0 1px 0 rgba(246, 180, 8, 0.4), 0 0 14px rgba(246, 180, 8, 0.35);
+  color: var(--accent);
 }
