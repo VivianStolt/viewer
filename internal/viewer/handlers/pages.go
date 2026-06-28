@@ -23,6 +23,7 @@ func (db *Database) Handler(w http.ResponseWriter, r *http.Request) {
 	if err != "" {
 		log.Println(err)
 	}
+	cars := markFavorited(db.CarList, GetFavorites(r))
 	page := models.PageData{
 		Cars:          cars,
 		Manufacturers: db.ManuList,

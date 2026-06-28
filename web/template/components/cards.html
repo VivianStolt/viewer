@@ -1,5 +1,31 @@
 {{define "display-card"}}
 <div class="card">
+  <button
+    class="pill top-right"
+    style="
+      z-index: 0;
+      position: absolute;
+      color: var(--accent);
+      height: auto;
+      aspect-ratio: 1/1;
+      padding: var(--xs);
+      background: conic-gradient(
+        from 0deg at 100% 100%,
+        #000400 0deg,
+        #441a56 271.56deg,
+        #000400 360deg
+      );
+    "
+    hx-post="/favorite"
+    hx-vals='{"id": {{.ID}}}'
+    hx-target="this"
+  >
+    {{if .IsFavorited}}
+    {{template "favorite-icon" .}}
+    {{else}}
+    {{template "unfavorite-icon" .}}
+    {{end}}
+  </button>
   <div class="w-full aspect-[3/2]">
     <img
       class="w-full h-full object-cover"
@@ -46,10 +72,9 @@
         <p class="text-right">{{.Manufacturer.Name}}</p>
       </div>
       <div class="separate">
-        <button
-          class="pill size-fit md:w-[60%]"
-          onClick="viewDetails({{.ID}})"
-        >View Details</button>
+        <button class="pill size-fit md:w-[60%]" onClick="viewDetails({{.ID}})">
+          View Details
+        </button>
         <button
           onClick="toggleCart({{.ID}})"
           class="pill size-fit md:w-[30%]"

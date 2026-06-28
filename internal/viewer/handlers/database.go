@@ -70,6 +70,7 @@ func (db *Database) FetchAllCars() []error {
 	})
 
 	// Adding API URL in front for easier fetching (e.g. http://localhost:3000/api/images/corolla.jpg)
+	// This should really be remade, there HAS to be something else than LOOPING
 	for i := range db.CarList {
 		db.CarList[i].Image = config.API + "images/" + db.CarList[i].Image
 	}
@@ -121,4 +122,18 @@ func SyncDB(db *Database) {
 
 		time.Sleep(60 * time.Second)
 	}
+}
+
+// I don't like this at all, looping has taken me over.
+func markFavorited(carList []models.Car, favorites map[int]struct{}) []models.Car {
+	favorited := make([]models.Car, len(carList))
+
+	for i, car := range carList {
+		if _, ok := favorites[car.ID]; ok {
+			car.IsFavorited = true
+		}
+		favorited[i] = car
+	}
+
+	return favorited
 }

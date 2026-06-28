@@ -14,6 +14,7 @@ type Car struct {
 	Image          string `json:"image"`
 	Newest         bool
 	MostHP         bool
+	IsFavorited 	 bool
 }
 
 type Specifications struct {
