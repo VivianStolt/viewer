@@ -3,7 +3,7 @@ package models
 import "strconv"
 
 type Car struct {
-	Id             int            `json:"id"`
+	ID             int            `json:"id"`
 	Name           string         `json:"name"`
 	ManufacturerId int            `json:"manufacturerId"`
 	CategoryId     int            `json:"categoryId"`
@@ -12,6 +12,8 @@ type Car struct {
 	Manufacturer   Manufacturer
 	Categories     Categories
 	Image          string `json:"image"`
+	Newest         bool
+	MostHP         bool
 }
 
 type Specifications struct {
@@ -22,14 +24,14 @@ type Specifications struct {
 }
 
 type Manufacturer struct {
-	Id           int    `json:"id"`
+	ID           int    `json:"id"`
 	Name         string `json:"name"`
 	Country      string `json:"country"`
 	FoundingYear int    `json:"foundingYear"`
 }
 
 type Categories struct {
-	Id   int    `json:"id"`
+	ID   int    `json:"id"`
 	Name string `json:"name"`
 }
 

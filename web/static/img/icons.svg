@@ -39,3 +39,17 @@
 <path d="M11.8088 11.8696C13.0319 10.7213 13.7941 9.10053 13.7941 7.30435C13.7941 3.82255 10.93 1 7.39705 1C3.86406 1 1 3.82255 1 7.30435C1 10.7861 3.86406 13.6087 7.39705 13.6087C9.10745 13.6087 10.6611 12.9472 11.8088 11.8696ZM11.8088 11.8696L16 16" stroke="#FDEDFF" stroke-opacity="0.6" stroke-width="2" stroke-linecap="round"/>
 </svg>
 {{end}}
+
+{{define "close-icon"}}
+<svg width="10" height="17" viewBox="0 0 10 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0.5 4L9.5 13M0.5 13L9.5 4" stroke="#FDEDFF" stroke-opacity="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+{{end}}
+
+{{define "compare-icon"}}
+<svg width="10" height="17" viewBox="0 0 10 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M1.0 4.3H8.3" stroke="#FDEDFF" stroke-opacity="0.7" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M1.0 8.5H8.3" stroke="#FDEDFF" stroke-opacity="0.7" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M1.0 12.7H8.3" stroke="#FDEDFF" stroke-opacity="0.7" stroke-width="1.2" stroke-linecap="round"/>
+</svg>
+{{end}}

@@ -44,30 +44,37 @@ body {
         text-transform: uppercase;
     }
 
-    p {
-        font-family: Liter;
-        font-weight: 400;
-        font-style: Regular;
-        font-size: var(--s);
-        line-height: 100%;
-        letter-spacing: 0%;
-        vertical-align: middle;
-        color: var(--primary-70);
-    }
+  p {
+    font-family: Liter;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: var(--s);
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    color: var(--primary-70);
+  }
+
+  .top-right {
+    position: fixed;
+    top: var(--s);
+    right: var(--s);
+    z-index: 2;
+  }
 }
 
 header {
-    position: sticky;
-    top: var(--s);
-    z-index: 1000;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: flex-start;
-    max-width: 860px;
-    padding: 0 var(--xxl);
-    width: 100%;
-    gap: var(--xs);
+  position: sticky;
+  top: var(--s);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.filters-panel {
+  width: fit-content;
 }
 
 .car-container {

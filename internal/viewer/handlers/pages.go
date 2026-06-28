@@ -39,6 +39,7 @@ func (db *Database) Handler(w http.ResponseWriter, r *http.Request) {
 
 	if err := templates["index.html"].ExecuteTemplate(w, templateName, page); err != nil {
 		log.Println(err)
+		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
 	}
 }
 
@@ -49,6 +50,42 @@ func contains(slice []string, item string) bool {
 		}
 	}
 	return false
+}
+
+func (db *Database) DetailHandler(w http.ResponseWriter, r *http.Request) {
+	ids := getIDs(r)
+	if len(ids) != 1 {
+		http.Error(w, "invalid id", http.StatusBadRequest)
+		return
+	}
+
+	cars := idToCar(db, ids)
+	if len(cars) == 0 {
+		http.Error(w, "car not found", http.StatusNotFound)
+		return
+	}
+
+	if r.Header.Get("HX-Request") == "true" {
+		if err := templates["index.html"].ExecuteTemplate(w, "details-card", cars[0]); err != nil {
+			log.Println(err)
+			http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+		}
+		return
+	}
+
+	db.mu.RLock()
+	page := models.PageData{
+		Cars:          db.CarList,
+		Manufacturers: db.ManuList,
+		Categories:    db.CateList,
+		SelectedCar:   cars[0],
+	}
+	db.mu.RUnlock()
+
+	if err := templates["index.html"].Execute(w, page); err != nil {
+		log.Println(err)
+		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+	}
 }
 
 func GetTemplates(pages []string) []string {
@@ -91,4 +128,8 @@ func filterFormFromRequest(r *http.Request) models.FilterForm {
 		Manufacturers: q["manufacturer"],
 		Categories:    q["category"],
 	}
+
+}
+func EmptyElementHandler(w http.ResponseWriter, r *http.Request) {
+	w.Write([]byte(""))
 }

@@ -1,158 +1,45 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Document</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Khand:wght@300;400;500;600;700&family=Liter&display=swap"
-            rel="stylesheet"
-        />
-        <link rel="stylesheet" href="/static/css/styles.css" />
-        <script src="https://cdn.tailwindcss.com"></script>
-        <script src="https://unpkg.com/htmx.org@1.9.12"></script>
-    </head>
-    <body>
-        <div class="hero-space"></div>
-        <h1 class="text-center pb-(--s) m-(--xxl)">
-            Where <span class="text-(--accent)">quality</span> meets
-            <span class="text-(--accent)">the road</span>
-        </h1>
-        <header>
-            {{template "filters-panel" .}}
-            <button type="button" id="toggle-filter-btn" class="pill">
-                {{template "filters-icon" .}}
-            </button>
-        </header>
-        <div class="hero-space"></div>
-        <div class="car-container flex w-full justify-center">
-            <div class="w-full max-w-7xl">
-                <section
-                    id="filter-results"
-                    class="catalog-results car-list"
-                    aria-live="polite"
-                >
-                    {{template "filter-results" .}}
-                </section>
-                <div id="load-more-container">
-                    {{template "load-more-button" .}}
-                </div>
-            </div>
-        </div>
-        <p>{{.ErrorMessage}}</p>
-        <script>
-            document.addEventListener("DOMContentLoaded", () => {
-                const toggleBtn = document.getElementById("toggle-filter-btn");
-                const filterExpand = document.getElementById("filter-expand");
-
-                toggleBtn.addEventListener("click", () => {
-                    const isCollapsed =
-                        filterExpand.getAttribute("data-collapsed") === "true";
-
-                    filterExpand.setAttribute("data-collapsed", !isCollapsed);
-                });
-            });
-
-            document.addEventListener("DOMContentLoaded", () => {
-                const dropdownToggles =
-                    document.querySelectorAll(".dropdown-toggle");
-
-                dropdownToggles.forEach((btn) => {
-                    btn.addEventListener("click", (e) => {
-                        e.preventDefault();
-                        const menu = btn.nextElementSibling;
-
-                        document
-                            .querySelectorAll(".dropdown-menu")
-                            .forEach((m) => {
-                                if (m !== menu) m.classList.add("hidden");
-                            });
-                        document
-                            .querySelectorAll(".dropdown-toggle")
-                            .forEach((b) => {
-                                if (b !== btn) b.classList.remove("active");
-                            });
-
-                        menu.classList.toggle("hidden");
-                        btn.classList.toggle("active");
-                    });
-                });
-
-                document.addEventListener("click", (e) => {
-                    if (!e.target.closest(".relative")) {
-                        document
-                            .querySelectorAll(".dropdown-menu")
-                            .forEach((m) => m.classList.add("hidden"));
-                        document
-                            .querySelectorAll(".dropdown-toggle")
-                            .forEach((b) => b.classList.remove("active"));
-                    }
-                });
-
-                const slider = document.getElementById("hp-slider");
-                if (slider) {
-                    const minThumb = slider.querySelector(".thumb-min");
-                    const maxThumb = slider.querySelector(".thumb-max");
-                    const track = slider.querySelector(".custom-slider-track");
-                    const minInput = document.getElementById("min_hp");
-                    const maxInput = document.getElementById("max_hp");
-                    const minLabel = document.getElementById("hp-min-label");
-                    const maxLabel = document.getElementById("hp-max-label");
-
-                    let minVal = 0;
-                    let maxVal = 1000;
-                    const maxLimit = 1000; // Maksimiarvo
-
-                    function updateSlider() {
-                        const minPercent = (minVal / maxLimit) * 100;
-                        const maxPercent = (maxVal / maxLimit) * 100;
-
-                        minThumb.style.left = minPercent + "%";
-                        maxThumb.style.left = maxPercent + "%";
-                        track.style.left = minPercent + "%";
-                        track.style.width = maxPercent - minPercent + "%";
-
-                        minLabel.innerText = minVal;
-                        maxLabel.innerText = maxVal;
-                        minInput.value = minVal;
-                        maxInput.value = maxVal;
-
-                        minInput.dispatchEvent(
-                            new Event("change", { bubbles: true }),
-                        );
-                    }
-
-                    function handleDrag(thumb, isMin) {
-                        thumb.onmousedown = function (event) {
-                            event.preventDefault();
-                            document.onmousemove = function (e) {
-                                const rect = slider.getBoundingClientRect();
-                                let percent =
-                                    (e.clientX - rect.left) / rect.width;
-                                percent = Math.max(0, Math.min(1, percent));
-                                let val = Math.round(percent * maxLimit);
-
-                                if (isMin) {
-                                    minVal = Math.min(val, maxVal - 10);
-                                } else {
-                                    maxVal = Math.max(val, minVal + 10);
-                                }
-                                updateSlider();
-                            };
-                            document.onmouseup = function () {
-                                document.onmousemove = null;
-                                document.onmouseup = null;
-                            };
-                        };
-                    }
-
-                    handleDrag(minThumb, true);
-                    handleDrag(maxThumb, false);
-                    updateSlider();
-                }
-            });
-        </script>
-    </body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Khand:wght@300;400;500;600;700&family=Liter&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/css/styles.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+    <script src="../static/js/compare.js"></script>
+  </head>
+  <body style="width: 100%;">
+    {{template "cart-btn" .}}
+    <div id="cart"></div>
+    <div class="hero-space"></div>
+    <h1 style="text-align: center; padding-bottom: var(--s)">Where <span style="color: var(--accent)">quality</span> meets <span style="color: var(--accent)">the road</span></h1>
+    <header>
+      <form class="search-bar pill">
+        {{template "search-icon" .}}
+        <input type="text" placeholder="Describe your dream car"></input>
+      </form>
+    <div class="separate" style="padding-top: var(--s); padding-left: 25%; padding-right: 25%; width: 100%; justify-content: space-between;">
+      <button class="separate pill" style="width: 17.5%;">All {{template "dropdown-icon" .}}</button>
+      <button class="separate pill" style="width: 17.5%;">Brand{{template "dropdown-icon" .}}</button>
+      <button class="separate pill" style="width: 17.5%;">Category {{template "dropdown-icon" .}}</button>
+      <button class="separate pill" style="width: 17.5%;">Country {{template "dropdown-icon" .}}</button>
+      <button class="pill" style="width: 7%;">{{template "filters-icon" .}}</button>
+    </div>
+    </header>
+    <div class="hero-space"></div>
+    <div class="car-container">
+      <section id="filter-results" class="catalog-results" aria-live="polite">
+        {{range .Cars}} {{template "display-card" .}} {{end}}
+      </section>
+    </div>
+      <section class="popup" id="compare-window">{{if .Comparables}}{{template "compare-window" .}}{{end}}</section>
+      <section class="popup" id="detail-window">{{if .SelectedCar}}{{template "details-card" .SelectedCar}}{{end}}</section>
+  </body>
 </html>

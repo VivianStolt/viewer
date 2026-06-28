@@ -1,0 +1,245 @@
+{{define "display-card"}}
+<div class="card">
+  <div class="w-full aspect-[3/2]">
+    <img
+      class="w-full h-full object-cover"
+      src="{{.Image}}"
+      onerror="
+        this.onerror = null;
+        this.src = '/static/img/placeholder.webp';
+      "
+    />
+  </div>
+  <div class="car-details-wrapper">
+    <div class="car-details glass">
+      <div>
+        <h3 style="color: var(--accent)">{{.Name}}</h3>
+        <h3 style="color: var(--primary-70)">{{.Year}}</h3>
+      </div>
+      <div style="border: 1px solid var(--primary-15)"></div>
+      <div>
+        <div class="label-group">
+          {{template "type-icon" .}}
+          <p>Type</p>
+        </div>
+        <p>{{.Categories.Name}}</p>
+      </div>
+      <div>
+        <div class="label-group">
+          {{template "engine-icon" .}}
+          <p>Engine size</p>
+        </div>
+        <p>{{.Specifications.Engine}}</p>
+      </div>
+      <div>
+        <div class="label-group">
+          {{template "transmission-icon" .}}
+          <p>Transmission</p>
+        </div>
+        <p>{{.Specifications.Transmission}}</p>
+      </div>
+      <div>
+        <div class="label-group">
+          {{template "brand-icon" .}}
+          <p>Brand</p>
+        </div>
+        <p>{{.Manufacturer.Name}}</p>
+      </div>
+      <div class="separate">
+        <button
+          class="pill"
+          style="width: 60%"
+          onClick="viewDetails({{.ID}})"
+        >View Details</button>
+        <button
+          onClick="toggleCart({{.ID}})"
+          class="pill"
+          style="width: 30%"
+          carID="{{.ID}}"
+        >
+          Add
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+{{end}} {{define "compare-card"}}
+<div
+  class="card"
+  style="display: flex; flex-direction: column; height: 100%; flex: 1"
+>
+  <div class="w-full aspect-[5/4]">
+    <img
+      class="w-full h-full object-cover"
+      src="{{.Image}}"
+      onerror="
+        this.onerror = null;
+        this.src = '/static/img/placeholder.webp';
+      "
+    />
+  </div>
+  <div class="car-details-wrapper" style="flex: 1 1 auto; display: flex">
+    <div class="car-details glass" style="width: 100%; height: 100%">
+      <p>{{.Name}}</p>
+      <div style="border: 1px solid var(--primary-15)"></div>
+      <p {{if .Newest}} style="color: var(--accent)" {{end}}>{{.Year}}</p>
+      <div style="border: 1px solid var(--primary-15)"></div>
+      <p>{{.Categories.Name}}</p>
+      <div style="border: 1px solid var(--primary-15)"></div>
+      <p>{{.Specifications.Engine}}</p>
+      <div style="border: 1px solid var(--primary-15)"></div>
+      <p {{if .MostHP}} style="color: var(--accent)" {{end}}>
+        {{.Specifications.Horsepower}}
+      </p>
+      <div style="border: 1px solid var(--primary-15)"></div>
+      <p>{{.Specifications.Transmission}}</p>
+      <div style="border: 1px solid var(--primary-15)"></div>
+      <p>{{.Specifications.Drivetrain}}</p>
+    </div>
+  </div>
+</div>
+{{end}} {{define "cart-card"}}
+<div
+  class="pill"
+  style="
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    justify-content: space-between;
+  "
+>
+  <img
+    style="height: 100%; width: 30%; object-fit: cover; flex-shrink: 0"
+    src="{{.Image}}"
+    onerror="
+      this.onerror = null;
+      this.src = '/static/img/placeholder.webp';
+    "
+  />
+  <h3
+    style="
+      color: var(--accent);
+      font-size: var(--s);
+      padding: 0 0.75rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    "
+  >
+    {{.Name}}
+  </h3>
+  <button
+    onclick="removeFromCart({{.ID}})"
+    style="
+      padding: var(--s);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--primary-70);
+      z-index: 5;
+    "
+  >
+    ✕
+  </button>
+</div>
+{{end}} {{define "details-card"}}
+<div class="card" style="width: 50%; align-items: center; position: relative">
+  <div class="w-full aspect-[3/1]">
+    <button
+      class="pill"
+      style="position: absolute; right: var(--s); top: var(--s)"
+      onclick="closeDetails()"
+    >
+      {{template "close-icon" .}}
+    </button>
+    <img
+      class="w-full h-full object-cover"
+      src="{{.Image}}"
+      onerror="
+        this.onerror = null;
+        this.src = '/static/img/placeholder.webp';
+      "
+    />
+  </div>
+  <div class="car-details glass">
+    <div
+      style="
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: var(--xs);
+      "
+    >
+      <div style="display: flex; flex-direction: column; gap: var(--xs)">
+        <h3 style="color: var(--accent)">{{.Name}}</h3>
+        <div>
+          <p>{{.Categories.Name}} · {{.Specifications.Drivetrain}}</p>
+        </div>
+      </div>
+      <h3 style="color: var(--accent)">{{.Year}}</h3>
+    </div>
+    <div class="separate" style="gap: var(--s)">
+      <div class="glass" style="flex: 1; padding: var(--md)">
+        <div class="label-group">
+          {{template "engine-icon" .}}
+          <p>Engine</p>
+        </div>
+        <div style="padding-top: var(--s)">
+          <div class="separate" style="display: flex; padding: var(--xs) 0">
+            <p>Engine</p>
+            <p>{{.Specifications.Engine}}</p>
+          </div>
+          <div style="border: 1px solid var(--primary-15)"></div>
+          <div class="separate" style="display: flex; padding: var(--xs) 0">
+            <p>Horsepower</p>
+            <p>{{.Specifications.Horsepower}}</p>
+          </div>
+          <div style="border: 1px solid var(--primary-15)"></div>
+          <div class="separate" style="display: flex; padding: var(--xs) 0">
+            <p>Transmission</p>
+            <p>{{.Specifications.Transmission}}</p>
+          </div>
+          <div style="border: 1px solid var(--primary-15)"></div>
+          <div class="separate" style="display: flex; padding: var(--xs) 0">
+            <p>Drivetrain</p>
+            <p>{{.Specifications.Drivetrain}}</p>
+          </div>
+        </div>
+      </div>
+      <div class="glass" style="flex: 1; padding: var(--md)">
+        <div class="label-group">
+          {{template "type-icon" .}}
+          <p>Manufacturer</p>
+        </div>
+        <div style="padding-top: var(--s)">
+          <div class="separate" style="display: flex; padding: var(--xs) 0">
+            <p>Name</p>
+            <p>{{.Manufacturer.Name}}</p>
+          </div>
+          <div style="border: 1px solid var(--primary-15)"></div>
+          <div class="separate" style="display: flex; padding: var(--xs) 0">
+            <p>Country</p>
+            <p>{{.Manufacturer.Country}}</p>
+          </div>
+          <div style="border: 1px solid var(--primary-15)"></div>
+          <div class="separate" style="display: flex; padding: var(--xs) 0">
+            <p>Founded</p>
+            <p>{{.Manufacturer.FoundingYear}}</p>
+          </div>
+          <div style="border: 1px solid var(--primary-15)"></div>
+          <div class="separate" style="display: flex; padding: var(--xs) 0">
+            <p>Category</p>
+            <p>{{.Categories.Name}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button onClick="toggleCart({{.ID}})" class="pill" carID="{{.ID}}">
+      Add
+    </button>
+  </div>
+</div>
+{{end}}

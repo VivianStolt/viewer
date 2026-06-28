@@ -5,6 +5,8 @@ type PageData struct {
 	Manufacturers []Manufacturer
 	Categories    []Categories
 	Filters       FilterForm
+	Comparables   []Car
+	SelectedCar   *Car
 	ErrorMessage  string
 	PageInfo      PaginationInfo
 }
