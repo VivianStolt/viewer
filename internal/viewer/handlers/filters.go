@@ -75,12 +75,13 @@ func filtersFromQuery(q url.Values) []utils.Filter {
 }
 
 func hasActiveFilters(q url.Values) bool {
-	if q.Get("search") != "" ||
+	return q.Get("search") != "" ||
 		q.Get("transmission") != "" && q.Get("transmission") != "any" ||
 		len(q["manufacturer"]) > 0 ||
-		len(q["category"]) > 0 {
-		return true
-	}
-
-	return false
+		len(q["category"]) > 0 ||
+		q.Get("fav") == "true" ||
+		q.Has("min_hp") ||
+		q.Has("max_hp") ||
+		q.Has("min_year") ||
+		q.Has("max_year")
 }

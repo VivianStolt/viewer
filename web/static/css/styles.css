@@ -162,7 +162,7 @@ header {
 
 .card {
     position: relative;
-    flex: calc(33% - (var(--s) * 2) / 3); /* (100/n - (padding * n-1) / n), n being number of elements */
+    flex: 0 0 calc((100%/3) - (var(--s) * 2) / 3); /* ((100%/n) - (padding * n-1) / n), n being number of elements */
     height: fit-content;
     border-radius: var(--md);
     overflow: hidden;
