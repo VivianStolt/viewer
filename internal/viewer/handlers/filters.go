@@ -68,8 +68,19 @@ func filtersFromQuery(q url.Values) []utils.Filter {
 	}
 
 	if trans := q.Get("transmission"); trans != "" && trans != "any" {
-		filters = append(filters, utils.Transmission(trans)) // riippuen kummassa package-nimessä funktio on
+		filters = append(filters, utils.Transmission(trans)) // depending on which package-name function is (?)
 	}
 
 	return filters
+}
+
+func hasActiveFilters(q url.Values) bool {
+	if q.Get("search") != "" ||
+		q.Get("transmission") != "" && q.Get("transmission") != "any" ||
+		len(q["manufacturer"]) > 0 ||
+		len(q["category"]) > 0 {
+		return true
+	}
+
+	return false
 }

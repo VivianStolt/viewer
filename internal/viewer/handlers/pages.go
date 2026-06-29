@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"slices"
 
+	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/config"
 	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/utils"
 	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/viewer/models"
 )
@@ -20,15 +21,25 @@ func (db *Database) Handler(w http.ResponseWriter, r *http.Request) {
 
 	db.mu.RLock() // Making database read-only until PageData is structured.
 	allCars := markFavorited(db.CarList, GetFavorites(r))
-	filteredCars := utils.Apply(allCars, filtersFromQuery(r.URL.Query())...)
+	filters := filtersFromQuery(r.URL.Query())
+	filteredCars := utils.Apply(allCars, filters...)
+
+	var recommendations *models.RecommendData
+	if !hasActiveFilters(r.URL.Query()) { // Only giving recommendations if nothing is being searched.
+		if rec := getRecommendations(r, db); rec.Cars != nil {
+			recommendations = &rec
+		}
+	}
+
 	cars, pagination, paginationErr := buildCatalogPageData(r, filteredCars)
 	page := models.PageData{
-		Cars:          cars,
-		Manufacturers: db.ManuList,
-		Categories:    db.CateList,
-		Filters:       filterFormFromRequest(r),
-		PageInfo:      pagination,
-		ErrorMessage:  paginationErr,
+		Cars:            cars,
+		Manufacturers:   db.ManuList,
+		Categories:      db.CateList,
+		Filters:         filterFormFromRequest(r),
+		PageInfo:        pagination,
+		ErrorMessage:    paginationErr,
+		Recommendations: recommendations,
 	}
 	db.mu.RUnlock()
 
@@ -43,7 +54,7 @@ func (db *Database) Handler(w http.ResponseWriter, r *http.Request) {
 
 	if err := templates["index.html"].ExecuteTemplate(w, templateName, page); err != nil {
 		log.Println(err)
-		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+		http.Error(w, config.Error500Message, http.StatusInternalServerError)
 	}
 }
 

@@ -1,0 +1,34 @@
+{{define "recommendations"}}
+{{end}}
+
+{{define "browse-button"}}
+<div id="load-more-container" hx-swap-oob="true">
+        <button
+            type="button"
+            class="pill"
+            id="browse-btn"
+            data-manufacturer-id="{{.Recommendations.Manufacturer.ID}}"
+            hx-get="/?manufacturer={{.Recommendations.Manufacturer.ID}}"
+            hx-target="#filter-results"
+            hx-push-url="true"
+            hx-include=".filters-panel"
+        >View more from <span style="color:var(--accent)">{{.Recommendations.Manufacturer.Name}}</span></button>
+</div>
+{{end}}
+
+{{define "catalogue-button"}}
+<div id="load-more-container" hx-swap-oob="true">
+    {{if .PageInfo.NextCursor}}
+        <button
+            type="button"
+            class="pill"
+            style="color: var(--accent);"
+            hx-get="/?cursor={{urlquery .PageInfo.NextCursor}}"
+            hx-target="#filter-results"
+            hx-swap="beforeend"
+            hx-push-url="true"
+            hx-include=".filters-panel"
+        >Browse</button>
+    {{end}}
+</div>
+{{end}}
