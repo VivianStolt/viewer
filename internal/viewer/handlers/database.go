@@ -16,6 +16,7 @@ import (
 type Database struct {
 	mu       sync.RWMutex // Used to control the state of database.
 	IDMap    map[int]*models.Car
+	ManuMap  map[int]*models.Manufacturer
 	CarList  []models.Car
 	ManuList []models.Manufacturer
 	CateList []models.Categories
@@ -79,9 +80,9 @@ func (db *Database) FetchAllCars() []error {
 }
 
 func (db *Database) attachCarRelations() {
-	manufacturerByID := make(map[int]models.Manufacturer, len(db.ManuList))
+	db.ManuMap = make(map[int]*models.Manufacturer, len(db.ManuList))
 	for _, manufacturer := range db.ManuList {
-		manufacturerByID[manufacturer.ID] = manufacturer
+		db.ManuMap[manufacturer.ID] = &manufacturer
 	}
 
 	categoryByID := make(map[int]models.Categories, len(db.CateList))
@@ -91,8 +92,8 @@ func (db *Database) attachCarRelations() {
 
 	db.IDMap = make(map[int]*models.Car, len(db.CarList))
 	for i := range db.CarList {
-		if manufacturer, ok := manufacturerByID[db.CarList[i].ManufacturerId]; ok {
-			db.CarList[i].Manufacturer = manufacturer
+		if manufacturer, ok := db.ManuMap[db.CarList[i].ManufacturerId]; ok {
+			db.CarList[i].Manufacturer = *manufacturer
 		}
 		if category, ok := categoryByID[db.CarList[i].CategoryId]; ok {
 			db.CarList[i].Categories = category

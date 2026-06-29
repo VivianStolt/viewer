@@ -148,20 +148,31 @@ document.addEventListener("keydown", function (e) {
 document.addEventListener("change", function (e) {
   if (e.target.name !== "min_year" && e.target.name !== "max_year") return;
 
-  const min = Number(document.querySelector("[name='min_year']").value);
-  const max = Number(document.querySelector("[name='max_year']").value);
+  const val = Number(e.target.value);
+  if (e.target.value !== "" && val < 1900) e.target.value = 1900;
+  if (val > 2026) e.target.value = 2026;
 
-  if (min > max) {
-    alert("Minimum should probably be smaller than the maximum..");
+  const min = document.querySelector("[name='min_year']");
+  const max = document.querySelector("[name='max_year']");
+  const minVal = Number(min.value);
+  const maxVal = Number(max.value);
+
+  if (minVal > maxVal) {
+    switch(e.target.name) {
+      case "min_year":
+        max.value = minVal
+        break
+      case "max_year":
+        min.value = maxVal
+        break
+    }
   }
 });
 
-function checkManufacturer(id) {
-  const checkbox = document.querySelector(
-    `input[name='manufacturer'][value='${id}']`,
-  );
-  if (checkbox) {
-    checkbox.checked = true;
-    checkbox.dispatchEvent(new Event("change", { bubbles: true }));
+document.addEventListener("htmx:afterSwap", function() {
+  const params = new URLSearchParams(window.location.search);
+  for (const id of params.getAll("manufacturer")) {
+    const checkbox = document.querySelector(`input[name='manufacturer'][value='${id}']`);
+    if (checkbox) checkbox.checked = true;
   }
-}
+});

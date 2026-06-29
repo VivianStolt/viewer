@@ -37,17 +37,17 @@
                 aria-live="polite"
             >
               {{if .Recommendations}}
+              <div class="mini-space"></div>
                 <h1 class="w-full text-center" style="padding: var(--md);">Since you liked <span style="color: var(--accent)">{{.Recommendations.Manufacturer.Name}}</span></h1>
                 {{range .Recommendations.Cars}} {{template "display-card" .}} {{end}}
                 </section>
-                  <div id="load-more-container">
-                    {{template "browse-button" .}}
-                    <div style="display: flex; flex-direction: row; gap: var(--xs); align-items:center; padding: 0 var(--xxl);">
-                      <div class="w-full" style="border: 1px solid var(--primary-15); height: 1px;"></div>
+                  <div class="w-full" id="load-more-container">
+                    <div style="display: flex; flex-direction: row; gap: var(--xs); align-items:center; justify-content: center; padding: 0 13.5rem;">
+                      {{template "browse-button" .}}
                         <p class="text-center" style="padding: var(--s)">or</p>
-                      <div class="w-full" style="border: 1px solid var(--primary-15); height: 1px;"></div>
+                      {{template "catalogue-button" .}}
                     </div>
-                    {{template "catalogue-button" .}}
+                    <div class="mini-space"></div>
               {{else}}
                 {{template "filter-results" .}}
                   </section>

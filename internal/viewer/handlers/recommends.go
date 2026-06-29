@@ -54,7 +54,7 @@ func getPreferredManu(db *Database, favs map[int]struct{}) *models.Manufacturer 
 	mostWeightManu := &models.Manufacturer{}
 	for id, weight := range favCount {
 		if weight > mostWeightCount {
-			mostWeightManu = &db.IDMap[id].Manufacturer
+			mostWeightManu = db.ManuMap[id]
 			mostWeightCount = weight
 		}
 	}

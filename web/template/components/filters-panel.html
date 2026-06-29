@@ -70,7 +70,7 @@
 <!-- -------------------------------------------------------------------------------------------------------------------- -->
 
 {{define "favorites-field"}}
-<label class="pill flex items-center justify-between cursor-pointer w-full">
+<label class="pill flex items-center justify-between cursor-pointer w-full md:w-auto">
     <input
         type="checkbox"
         name="fav"
@@ -81,7 +81,7 @@
         <div class="block peer-checked:hidden">
             {{template "unfavorite-icon" .}}
         </div>
-    
+
         <div class="hidden peer-checked:block text-accent">
             {{template "favorite-icon" .}}
         </div>
