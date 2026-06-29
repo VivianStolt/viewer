@@ -39,7 +39,11 @@
     "
   >
     <div style="display: flex; flex-direction: column; gap: var(--s)">
-      {{range .Comparables}} {{template "cart-card" .}} {{end}}
+      {{if not .Comparables}}
+        <p class="text-center">Feels a bit empty in here...</p>
+      {{else}}
+        {{range .Comparables}} {{template "cart-card" .}} {{end}}
+      {{end}}
     </div>
     <div style="border: 1px solid var(--primary-15)"></div>
     <button
