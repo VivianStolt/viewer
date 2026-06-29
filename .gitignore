@@ -32,5 +32,6 @@ tmp
 # .vscode/
 AGENTS.md
 
-# Node modules
-/api/node_modules/
+# Node modules & mac temp files
+node_modules/
+.DS_Store

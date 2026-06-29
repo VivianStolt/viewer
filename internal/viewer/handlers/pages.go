@@ -4,6 +4,7 @@ import (
 	"html/template"
 	"log"
 	"net/http"
+	"slices"
 
 	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/utils"
 	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/viewer/models"
@@ -47,10 +48,8 @@ func (db *Database) Handler(w http.ResponseWriter, r *http.Request) {
 }
 
 func contains(slice []string, item string) bool {
-	for _, s := range slice {
-		if s == item {
-			return true
-		}
+	if slices.Contains(slice, item) {
+		return true
 	}
 	return false
 }

@@ -14,7 +14,7 @@
     <div class="p-[1rem] rounded-2xl glass filter-expand-inner flex flex-col gap-[var(--s)]">
         <div class="flex flex-row gap-[var(--s)] justify-between flex-wrap">
             {{template "horsepower-field" .}}
-    
+
             {{template "year-field" .}}
         </div>
         <div class="flex flex-row gap-[var(--s)] flex-wrap sm:flex-nowrap">
@@ -203,8 +203,14 @@
 <!-- -------------------------------------------------------------------------------------------------------------------- -->
 
 {{define "car-cards"}}
+  {{if .Cars}}
     {{range .Cars}}
         {{template "display-card" .}}
+    {{end}}
+  {{else}}
+    <div class="text-center w-full">
+      <h1>No results found ;(</h1>
+    </div>
     {{end}}
 {{end}}
 
