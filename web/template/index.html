@@ -40,6 +40,7 @@
                 <h2 class="w-full text-center" style="padding: var(--md);">Since you liked <span style="color: var(--accent)">{{.Recommendations.Manufacturer.Name}}</span></h2>
                 {{range .Recommendations.Cars}} {{template "display-card" .}} {{end}}
                 </section>
+                <div class="mini-space"></div>
                   <div class="w-full" id="load-more-container">
                     <div style="display: flex; flex-direction: row; gap: var(--xs); align-items:center; justify-content: center; padding: 0 13.5rem;">
                       {{template "browse-button" .}}
