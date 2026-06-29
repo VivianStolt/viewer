@@ -1,5 +1,5 @@
 {{define "compare-window"}}
-<div class="car-container window" style="background: conic-gradient(from 0deg at 100% 100%, #000400 0deg, #441A56 200deg, #000400 360deg);">
+<div class="car-container window">
   <button
     class="pill"
     style="position: absolute; right: var(--md); top: var(--md)"
@@ -7,7 +7,7 @@
   >
     {{template "close-icon" .}}
   </button>
-  <h1 style="text-align: center; padding: var(--xxl), 0;">Comparison</h1>
+  <h2 style="text-align: center; padding: var(--xxl), 0;">Comparison</h2>
   <div
     class="separate"
     style="gap: var(--s); display: flex; align-items: stretch"
@@ -17,7 +17,7 @@
   </div>
 </div>
 {{end}} {{define "specsheet"}}
-  <div class="card" style="display:flex; flex-direction:column; height:100%;    flex: 1; /* (100/n - (padding * n-1) / n), n being number of elements */">
+  <div class="compare-titles">
   <div class="w-full aspect-[5/4]">
   </div>
     <div class="car-details-wrapper" style="flex:1 1 auto; display:flex;">

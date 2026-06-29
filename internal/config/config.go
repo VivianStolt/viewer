@@ -14,4 +14,5 @@ const (
 	InvalidPortError      = "[!] Invalid port, must be between 2 and 65535. Defaulting to 8080." // Incase user specified a port outside of range, contains characters etc.
 	InvalidTemplateError  = "[!] Invalid/duplicate template(s): "
 	UnableToFetchError    = "[!] Couldn't fetch API! Are you sure it's running?"
+	Error500Message       = "Oops! Something went wrong in our end!"
 )

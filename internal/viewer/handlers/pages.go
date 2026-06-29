@@ -4,7 +4,10 @@ import (
 	"html/template"
 	"log"
 	"net/http"
+	"slices"
 
+	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/config"
+	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/utils"
 	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/viewer/models"
 )
 
@@ -17,19 +20,46 @@ func (db *Database) Handler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	db.mu.RLock() // Making database read-only until PageData is structured.
-	cars := markFavorited(db.CarList, GetFavorites(r))
+	allCars := markFavorited(db.CarList, GetFavorites(r))
+	filters := filtersFromQuery(r.URL.Query())
+	filteredCars := utils.Apply(allCars, filters...)
+
+	var recommendations *models.RecommendData
+	if !hasActiveFilters(r.URL.Query()) { // Only giving recommendations if nothing is being searched.
+		if rec := getRecommendations(r, db); rec.Cars != nil {
+			recommendations = &rec
+		}
+	}
+
+	cars, pagination, paginationErr := buildCatalogPageData(r, filteredCars)
 	page := models.PageData{
-		Manufacturers: db.ManuList,
-		Categories:    db.CateList,
-		Cars:          cars,
+		Cars:            cars,
+		Manufacturers:   db.ManuList,
+		Categories:      db.CateList,
+		Filters:         filterFormFromRequest(r),
+		PageInfo:        pagination,
+		ErrorMessage:    paginationErr,
+		Recommendations: recommendations,
 	}
 	db.mu.RUnlock()
 
-
-	if err := templates["index.html"].Execute(w, page); err != nil {
-		log.Println(err)
-		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+	if paginationErr != "" {
+		log.Println(paginationErr)
 	}
+
+	templateName := "index.html"
+	if r.Header.Get("HX-Request") == "true" {
+		templateName = "load-more-results"
+	}
+
+	if err := templates["index.html"].ExecuteTemplate(w, templateName, page); err != nil {
+		log.Println(err)
+		http.Error(w, config.Error500Message, http.StatusInternalServerError)
+	}
+}
+
+func contains(slice []string, item string) bool {
+	return slices.Contains(slice, item)
 }
 
 func (db *Database) DetailHandler(w http.ResponseWriter, r *http.Request) {
@@ -55,7 +85,7 @@ func (db *Database) DetailHandler(w http.ResponseWriter, r *http.Request) {
 
 	db.mu.RLock()
 	page := models.PageData{
-		Cars:          db.CarList,
+		Cars:          markFavorited(db.CarList, GetFavorites(r)),
 		Manufacturers: db.ManuList,
 		Categories:    db.CateList,
 		SelectedCar:   cars[0],
@@ -67,7 +97,6 @@ func (db *Database) DetailHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
 	}
 }
-
 func GetTemplates(pages []string) []string {
 	invalidTemplates := []string{}
 
@@ -76,7 +105,14 @@ func GetTemplates(pages []string) []string {
 			invalidTemplates = append(invalidTemplates, page)
 			continue
 		}
-		tmpl, err := template.ParseFiles("../../web/template/" + page)
+
+		funcMap := template.FuncMap{
+			"contains": contains,
+		}
+
+		tmpl := template.New(page).Funcs(funcMap)
+
+		tmpl, err := tmpl.ParseFiles("../../web/template/" + page)
 		if err != nil {
 			invalidTemplates = append(invalidTemplates, page)
 			continue
@@ -90,6 +126,21 @@ func GetTemplates(pages []string) []string {
 	return invalidTemplates
 }
 
+func filterFormFromRequest(r *http.Request) models.FilterForm {
+	q := r.URL.Query()
+	return models.FilterForm{
+		Query:         q.Get("search"),
+		MinHP:         q.Get("min_hp"),
+		MaxHP:         q.Get("max_hp"),
+		MinYear:       q.Get("min_year"),
+		MaxYear:       q.Get("max_year"),
+		Manufacturers: q["manufacturer"],
+		Categories:    q["category"],
+		Transmission:  q.Get("transmission"),
+		Favorites:     q.Get("fav"),
+	}
+
+}
 func EmptyElementHandler(w http.ResponseWriter, r *http.Request) {
 	w.Write([]byte(""))
 }

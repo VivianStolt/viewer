@@ -1,36 +1,277 @@
 {{define "filters-panel"}}
 <form
-    class="filters-panel"
+    class="filters-panel w-full flex flex-col gap-[var(--s)]"
     hx-get="/"
-    hx-trigger="input changed delay:300ms from:input, change from:select, submit"
+    hx-trigger="input changed delay:300ms from:input, change, submit"
     hx-swap="innerHTML"
     hx-push-url="true"
-    hx-target="#filter-results" 
+    hx-target="#filter-results"
     >
-<!-- hx-indicator="" -->
 
-{{template "search-bar" .}}
+        {{template "search-bar" .}}
 
+<div class="filter-expand" id="filter-expand" data-collapsed="true">
+    <div class="p-[1rem] rounded-2xl glass filter-expand-inner flex flex-col gap-[var(--s)]">
+        <div class="flex flex-row gap-[var(--s)] justify-between flex-wrap">
+            {{template "horsepower-field" .}}
 
+            {{template "year-field" .}}
+        </div>
+        <div class="flex flex-row gap-[var(--s)] flex-wrap sm:flex-nowrap">
+            {{template "manufacturers-field" .}}
 
+            {{template "Categories-field" .}}
+
+            {{template "transmission-field" .}}
+
+            {{template "favorites-field" .}}
+
+        </div>
+
+    </div>
+</div>
 </form>
 {{end}}
 
+<!-- -------------------------------------------------------------------------------------------------------------------- -->
+
 {{define "search-bar"}}
-<div class="filter-field">
-    <label for="filter-search">Search</label>
+<div class="filter-field search-bar pill">
+    {{template "search-icon" .}}
     <input
         id="filter-search"
+        placeholder="Describe your dream car"
         type="search"
         name="search"
         value="{{.Filters.Query}}"
-        placeholder="Audi, Mercedes, BMW..."
         autocomplete="off">
 </div>
 {{end}}
 
+<!-- -------------------------------------------------------------------------------------------------------------------- -->
+
+{{define "horsepower-field"}}
+<div class="field w-full md:w-auto">
+    <div class="gap-[var(--s)] flex justify-between items-center text-primary-70 mb-2">
+        <label>Horsepower</label>
+        <span class="whitespace-nowrap"><span id="hp-min-label" class="inline-block min-w-10 text-right">0</span> - <span id="hp-max-label" class="inline-block min-w-10">1000</span> HP</span>
+    </div>
+    <div id="hp-slider" class="custom-slider-container">
+        <div class="custom-slider-track"></div>
+        <div class="custom-slider-thumb thumb-min"></div>
+        <div class="custom-slider-thumb thumb-max"></div>
+
+        <input type="hidden" name="min_hp" id="min_hp" value="0">
+        <input type="hidden" name="max_hp" id="max_hp" value="1000">
+    </div>
+</div>
+{{end}}
+
+<!-- -------------------------------------------------------------------------------------------------------------------- -->
+
+{{define "favorites-field"}}
+<label class="pill flex items-center justify-between cursor-pointer w-full md:w-auto">
+    <input
+        type="checkbox"
+        name="fav"
+        value="true"
+        {{if eq .Filters.Favorites "true"}}checked{{end}}
+        class="hidden peer">
+        <span class="peer-checked:text-[var(--accent)] peer-checked:text-accent">Favorites</span>
+        <div class="block peer-checked:hidden">
+            {{template "unfavorite-icon" .}}
+        </div>
+
+        <div class="hidden peer-checked:block text-accent">
+            {{template "favorite-icon" .}}
+        </div>
+</label>
+{{end}}
+
+<!-- -------------------------------------------------------------------------------------------------------------------- -->
+
+{{define "year-field"}}
+<div class="field md:w-fit w-full">
+    <label class="block text-primary-70 mb-2">Year model</label>
+    <div class="flex items-center gap-4 justify-between">
+        <input
+            id="min-year"
+            type="number"
+            name="min_year"
+            min="1900"
+            max="2026"
+            value="1900"
+            class="pill w-24 text-center bg-transparent border-none outline-none focus:ring-0">
+        <span class="text-primary-70 font-bold">-</span>
+        <input
+            id="max-year"
+            type="number"
+            name="max_year"
+            min="1900"
+            max="2026"
+            value="2026"
+            class="pill w-24 text-center bg-transparent border-none outline-none focus:ring-0">
+    </div>
+</div>
+{{end}}
+
+<!-- -------------------------------------------------------------------------------------------------------------------- -->
+
+{{define "Categories-field"}}
+<div class="relative inline-block text-left w-full mb-4">
+    <button type="button" class="separate pill w-full dropdown-toggle">
+        <span>Category</span>
+        {{template "dropdown-icons" .}}
+    </button>
+
+    <div class="dropdown-menu hidden absolute mt-2 flex flex-col gap-2 w-full z-10">
+        {{range .Categories}}
+        <label class="pill flex items-center justify-start cursor-pointer">
+            <input
+                type="checkbox"
+                name="category"
+                value="{{.ID}}"
+                class="hidden peer"
+                {{if contains $.Filters.Categories .GetID}}checked{{end}}>
+            <span class="peer-checked:font-bold peer-checked:text-accent">{{.Name}}</span>
+        </label>
+        {{end}}
+    </div>
+</div>
+{{end}}
+
+<!-- -------------------------------------------------------------------------------------------------------------------- -->
+
+{{define "manufacturers-field"}}
+<div class="relative inline-block text-left w-full mb-4">
+    <button type="button" class="separate pill w-full dropdown-toggle">
+        <span>Brand</span>
+        {{template "dropdown-icons" .}}
+    </button>
+
+    <div class="dropdown-menu hidden absolute mt-2 flex flex-col gap-2 w-full z-10">
+        {{range .Manufacturers}}
+        <label class="pill flex items-center justify-start cursor-pointer">
+            <input
+                type="checkbox"
+                name="manufacturer"
+                value="{{.ID}}"
+                class="hidden peer"
+                {{if contains $.Filters.Manufacturers .GetID}}checked{{end}}>
+            <span class="peer-checked:font-bold peer-checked:text-accent">{{.Name}}</span>
+        </label>
+        {{end}}
+    </div>
+</div>
+{{end}}
+
+<!-- -------------------------------------------------------------------------------------------------------------------- -->
+
+{{define "transmission-field"}}
+<div class="relative inline-block text-left w-full mb-4">
+    <button type="button" class="separate pill w-full dropdown-toggle">
+        <span>Transmission</span>
+        {{template "dropdown-icons" .}}
+    </button>
+
+    <div class="dropdown-menu hidden absolute mt-2 flex flex-col gap-2 w-full z-10">
+
+        <label class="pill flex items-center justify-start cursor-pointer">
+            <input
+                type="radio"
+                name="transmission"
+                value="any"
+                class="hidden peer"
+                {{if or (eq .Filters.Transmission "") (eq .Filters.Transmission "any")}}checked{{end}}>
+            <span class="peer-checked:font-bold peer-checked:text-accent">Any</span>
+        </label>
+
+        <label class="pill flex items-center justify-start cursor-pointer">
+            <input
+                type="radio"
+                name="transmission"
+                value="automatic"
+                class="hidden peer"
+                {{if eq .Filters.Transmission "automatic"}}checked{{end}}>
+            <span class="peer-checked:font-bold peer-checked:text-accent">Automatic</span>
+        </label>
+
+        <label class="pill flex items-center justify-start cursor-pointer">
+            <input
+                type="radio"
+                name="transmission"
+                value="manual"
+                class="hidden peer"
+                {{if eq .Filters.Transmission "manual"}}checked{{end}}>
+            <span class="peer-checked:font-bold peer-checked:text-accent">Manual</span>
+        </label>
+
+        <label class="pill flex items-center justify-start cursor-pointer">
+            <input
+                type="radio"
+                name="transmission"
+                value="cvt"
+                class="hidden peer"
+                {{if eq .Filters.Transmission "cvt"}}checked{{end}}>
+            <span class="peer-checked:font-bold peer-checked:text-accent">CVT</span>
+        </label>
+
+    </div>
+</div>
+{{end}}
+
+<!-- -------------------------------------------------------------------------------------------------------------------- -->
+
 {{define "filter-results"}}
+    {{template "load-more-results" .}}
+{{end}}
+
+<!-- -------------------------------------------------------------------------------------------------------------------- -->
+
+{{define "car-cards"}}
+  {{if .Cars}}
     {{range .Cars}}
-        {{template "card" .}}
+        {{template "display-card" .}}
     {{end}}
+  {{else}}
+      <h1 class="text-center w-full" style="padding: var(--md);">No results found ;(</h1>
+    {{end}}
+{{end}}
+
+<!-- -------------------------------------------------------------------------------------------------------------------- -->
+
+{{define "load-more-button"}}
+<div id="load-more-container" hx-swap-oob="true">
+    {{if .PageInfo.NextCursor}}
+        <button
+            type="button"
+            class="pill"
+            hx-get="/?cursor={{urlquery .PageInfo.NextCursor}}"
+            hx-target="#filter-results"
+            hx-swap="beforeend"
+            hx-push-url="true"
+            hx-include=".filters-panel"
+        >Load more</button>
+    {{end}}
+</div>
+{{end}}
+
+<!-- -------------------------------------------------------------------------------------------------------------------- -->
+
+{{define "load-more-results"}}
+    {{template "car-cards" .}}
+    <div class="hidden">
+        {{template "load-more-button" .}}
+    </div>
+{{end}}
+
+<!-- -------------------------------------------------------------------------------------------------------------------- -->
+
+{{define "dropdown-icons"}}
+    <div class="down">
+        {{template "dropdown-icon" .}}
+    </div>
+    <div class="up">
+        {{template "dropup-icon" .}}
+    </div>
 {{end}}

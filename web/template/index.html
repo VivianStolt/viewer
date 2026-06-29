@@ -1,9 +1,8 @@
-<!doctype html>
-<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Kauheevauhti</title>
+    <link rel="icon" href="/static/img/favicon.ico" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -14,32 +13,51 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/htmx.org@1.9.12"></script>
     <script src="../static/js/compare.js"></script>
+    <script src="../static/js/filter.js"></script>
   </head>
   <body style="width: 100%;">
     {{template "cart-btn" .}}
     <div id="cart"></div>
     <div class="hero-space"></div>
-    <h1 style="text-align: center; padding-bottom: var(--s)">Where <span style="color: var(--accent)">quality</span> meets <span style="color: var(--accent)">the road</span></h1>
-    <header>
-      <form class="search-bar pill">
-        {{template "search-icon" .}}
-        <input type="text" placeholder="Describe your dream car"></input>
-      </form>
-    <div class="separate" style="padding-top: var(--s); padding-left: 25%; padding-right: 25%; width: 100%; justify-content: space-between;">
-      <button class="separate pill" style="width: 17.5%;">All {{template "dropdown-icon" .}}</button>
-      <button class="separate pill" style="width: 17.5%;">Brand{{template "dropdown-icon" .}}</button>
-      <button class="separate pill" style="width: 17.5%;">Category {{template "dropdown-icon" .}}</button>
-      <button class="separate pill" style="width: 17.5%;">Country {{template "dropdown-icon" .}}</button>
-      <button class="pill" style="width: 7%;">{{template "filters-icon" .}}</button>
-    </div>
+    <h1 class="text-center p-[0_4rem_1.5rem_4rem]">Where <span style="color: var(--accent)">quality</span> meets <span style="color: var(--accent)">the road</span></h1>
+    <div id="sentinel"></div>
+    <header id="head">
+        {{template "filters-panel" .}}
+        <button type="button" id="toggle-filter-btn" class="pill absolute right-[var(--s)] md:right-[var(--xxl)] top-[0]">
+            {{template "filters-icon" .}}
+            {{template "close-icon" .}}
+        </button>
     </header>
     <div class="hero-space"></div>
-    <div class="car-container">
-      <section id="filter-results" class="catalog-results" aria-live="polite">
-        {{range .Cars}} {{template "display-card" .}} {{end}}
-      </section>
+    <div class="car-container flex w-full justify-center">
+        <div class="w-full max-w-7xl md:p-[var(--xxl)] p-[var(--s)]">
+            <section
+                id="filter-results"
+                class="car-list"
+                aria-live="polite"
+            >
+              {{if .Recommendations}}
+                <h2 class="w-full text-center" style="padding: var(--md);">Since you liked <span style="color: var(--accent)">{{.Recommendations.Manufacturer.Name}}</span></h2>
+                {{range .Recommendations.Cars}} {{template "display-card" .}} {{end}}
+                </section>
+                <div class="mini-space"></div>
+                  <div class="w-full" id="load-more-container">
+                    <div style="display: flex; flex-direction: row; gap: var(--xs); align-items:center; justify-content: center; padding: 0 13.5rem;">
+                      {{template "browse-button" .}}
+                        <p class="text-center" style="padding: var(--s)">or</p>
+                      {{template "catalogue-button" .}}
+                    </div>
+                    <div class="mini-space"></div>
+              {{else}}
+                {{template "filter-results" .}}
+                  </section>
+                <div id="load-more-container">
+                    {{template "load-more-button" .}}
+              {{end}}
+            </div>
+        </div>
     </div>
-      <section class="popup" id="compare-window">{{if .Comparables}}{{template "compare-window" .}}{{end}}</section>
-      <section class="popup" id="detail-window">{{if .SelectedCar}}{{template "details-card" .SelectedCar}}{{end}}</section>
+    <section class="popup" id="compare-window">{{if .Comparables}}{{template "compare-window" .}}{{end}}</section>
+    <section class="popup" id="detail-window">{{if .SelectedCar}}{{template "details-card" .SelectedCar}}{{end}}</section>
   </body>
 </html>

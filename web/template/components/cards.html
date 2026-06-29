@@ -9,12 +9,7 @@
       height: auto;
       aspect-ratio: 1/1;
       padding: var(--xs);
-      background: conic-gradient(
-        from 0deg at 100% 100%,
-        #000400 0deg,
-        #441a56 271.56deg,
-        #000400 360deg
-      );
+      right: var(--s);
     "
     hx-post="/favorite"
     hx-vals='{"id": {{.ID}}}'
@@ -48,37 +43,36 @@
           {{template "type-icon" .}}
           <p>Type</p>
         </div>
-        <p>{{.Categories.Name}}</p>
+        <p class="text-right">{{.Categories.Name}}</p>
       </div>
       <div>
         <div class="label-group">
           {{template "engine-icon" .}}
           <p>Engine size</p>
         </div>
-        <p>{{.Specifications.Engine}}</p>
+        <p class="text-right">{{.Specifications.Engine}}</p>
       </div>
       <div>
         <div class="label-group">
           {{template "transmission-icon" .}}
           <p>Transmission</p>
         </div>
-        <p>{{.Specifications.Transmission}}</p>
+        <p class="text-right">{{.Specifications.Transmission}}</p>
       </div>
       <div>
         <div class="label-group">
           {{template "brand-icon" .}}
           <p>Brand</p>
         </div>
-        <p>{{.Manufacturer.Name}}</p>
+        <p class="text-right">{{.Manufacturer.Name}}</p>
       </div>
       <div class="separate">
-        <button class="pill" style="width: 60%" onClick="viewDetails({{.ID}})">
+        <button class="pill size-fit md:w-[60%]" onClick="viewDetails({{.ID}})">
           View Details
         </button>
         <button
           onClick="toggleCart({{.ID}})"
-          class="pill"
-          style="width: 30%"
+          class="pill size-fit md:w-[30%]"
           carID="{{.ID}}"
         >
           Add
@@ -89,12 +83,11 @@
 </div>
 {{end}} {{define "compare-card"}}
 <div
-  class="card"
-  style="display: flex; flex-direction: column; height: 100%; flex: 1"
+  class="compare-titles"
 >
   <div class="w-full aspect-[5/4]">
     <img
-      class="w-full h-full object-cover"
+      class="w-full h-full object-cover rounded-2xl"
       src="{{.Image}}"
       onerror="
         this.onerror = null;
@@ -170,8 +163,8 @@
   </button>
 </div>
 {{end}} {{define "details-card"}}
-<div class="card" style="width: 50%; align-items: center; position: relative">
-  <div class="w-full aspect-[3/1]">
+<div class="card md:w-[50%] w-full h-full md:overflow-y-auto overflow-y-scroll" style="align-items: center; position: relative">
+  <div class="w-full aspect-[2/1]">
     <button
       class="pill"
       style="position: absolute; right: var(--s); top: var(--s)"
@@ -205,7 +198,7 @@
       </div>
       <h3 style="color: var(--accent)">{{.Year}}</h3>
     </div>
-    <div class="separate" style="gap: var(--s)">
+    <div class="separate flex-wrap gap-[var(--s)]">
       <div class="glass" style="flex: 1; padding: var(--md)">
         <div class="label-group">
           {{template "engine-icon" .}}

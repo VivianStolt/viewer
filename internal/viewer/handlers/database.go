@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"io"
 	"log"
+	"sort"
 	"sync"
 	"time"
 
@@ -15,12 +16,13 @@ import (
 type Database struct {
 	mu       sync.RWMutex // Used to control the state of database.
 	IDMap    map[int]*models.Car
+	ManuMap  map[int]*models.Manufacturer
 	CarList  []models.Car
 	ManuList []models.Manufacturer
 	CateList []models.Categories
 }
 
-func (db *Database) UnmarshalData(path string, destination any) error {
+func (db *Database) unmarshalData(path string, destination any) error {
 	var response, err = api.FetchApi(path)
 	if err != nil {
 		return err
@@ -48,7 +50,7 @@ func (db *Database) FetchAllCars() []error {
 
 	fetch := func(path string, destination any) {
 		defer wg.Done()
-		if err := db.UnmarshalData(path, destination); err != nil {
+		if err := db.unmarshalData(path, destination); err != nil {
 			mu.Lock()
 			errors = append(errors, err)
 			mu.Unlock()
@@ -64,6 +66,9 @@ func (db *Database) FetchAllCars() []error {
 	if len(errors) > 0 {
 		return errors
 	}
+	sort.Slice(db.CarList, func(i, j int) bool {
+		return db.CarList[i].ID < db.CarList[j].ID
+	})
 
 	// Adding API URL in front for easier fetching (e.g. http://localhost:3000/api/images/corolla.jpg)
 	// This should really be remade, there HAS to be something else than LOOPING
@@ -74,10 +79,10 @@ func (db *Database) FetchAllCars() []error {
 	return nil
 }
 
-func (db *Database) AttachCarRelations() {
-	manufacturerByID := make(map[int]models.Manufacturer, len(db.ManuList))
+func (db *Database) attachCarRelations() {
+	db.ManuMap = make(map[int]*models.Manufacturer, len(db.ManuList))
 	for _, manufacturer := range db.ManuList {
-		manufacturerByID[manufacturer.ID] = manufacturer
+		db.ManuMap[manufacturer.ID] = &manufacturer
 	}
 
 	categoryByID := make(map[int]models.Categories, len(db.CateList))
@@ -87,8 +92,8 @@ func (db *Database) AttachCarRelations() {
 
 	db.IDMap = make(map[int]*models.Car, len(db.CarList))
 	for i := range db.CarList {
-		if manufacturer, ok := manufacturerByID[db.CarList[i].ManufacturerId]; ok {
-			db.CarList[i].Manufacturer = manufacturer
+		if manufacturer, ok := db.ManuMap[db.CarList[i].ManufacturerId]; ok {
+			db.CarList[i].Manufacturer = *manufacturer
 		}
 		if category, ok := categoryByID[db.CarList[i].CategoryId]; ok {
 			db.CarList[i].Categories = category
@@ -106,7 +111,7 @@ func (db *Database) UpdateDB() []error {
 		return errors
 	}
 
-	db.AttachCarRelations()
+	db.attachCarRelations()
 	return nil
 }
 
