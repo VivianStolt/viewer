@@ -20,4 +20,5 @@ type FilterForm struct {
 	Manufacturers []string
 	Categories    []string
 	Transmission  string
+	Favorites     string
 }

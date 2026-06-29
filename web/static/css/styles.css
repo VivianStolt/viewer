@@ -58,6 +58,7 @@ body {
     color: var(--primary-70);
   }
 
+
   .top-right {
     position: fixed;
     top: var(--s);
@@ -67,6 +68,10 @@ body {
         right: var(--s);
     }
   }
+}
+
+button {
+    cursor: pointer;
 }
 
 header {
@@ -98,10 +103,10 @@ header {
     }
     > form .search-bar {
         @media (max-width: 1024px) {
-            width: calc(100% - 90px - var(--xxl));
+            width: calc(100% - 95px - var(--xxl));
        }
        @media (max-width: 768px) {
-            width: calc(100% - 90px - var(--s));
+            width: calc(100% - 95px - var(--s));
        }
     }
 }
@@ -255,6 +260,12 @@ header {
         justify-self: center;
         display: block;
     }
+    > .down {
+        display: block;
+    }
+    > .up {
+        display:none;
+    }
 }
 
 .pill::before {
@@ -380,6 +391,12 @@ header {
         var(--accent) 360deg
     );
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    > .down {
+        display: none;
+    }
+    > .up {
+        display:block;
+    }
 }
 
 .pill.active::before {

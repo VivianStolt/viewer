@@ -18,9 +18,9 @@ func (db *Database) Handler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	db.mu.RLock() // Making database read-only until PageData is structured.
-	filteredCars := utils.Apply(db.CarList, filtersFromQuery(r.URL.Query())...)
+	allCars := markFavorited(db.CarList, GetFavorites(r))
+	filteredCars := utils.Apply(allCars, filtersFromQuery(r.URL.Query())...)
 	cars, pagination, paginationErr := buildCatalogPageData(r, filteredCars)
-	cars = markFavorited(cars, GetFavorites(r))
 	page := models.PageData{
 		Cars:          cars,
 		Manufacturers: db.ManuList,
@@ -130,6 +130,7 @@ func filterFormFromRequest(r *http.Request) models.FilterForm {
 		Manufacturers: q["manufacturer"],
 		Categories:    q["category"],
 		Transmission:  q.Get("transmission"),
+		Favorites:     q.Get("fav"),
 	}
 
 }

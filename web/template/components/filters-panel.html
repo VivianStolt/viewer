@@ -24,6 +24,8 @@
 
             {{template "transmission-field" .}}
 
+            {{template "favorites-field" .}}
+
         </div>
 
     </div>
@@ -67,6 +69,27 @@
 
 <!-- -------------------------------------------------------------------------------------------------------------------- -->
 
+{{define "favorites-field"}}
+<label class="pill flex items-center justify-between cursor-pointer w-full">
+    <input
+        type="checkbox"
+        name="fav"
+        value="true"
+        {{if eq .Filters.Favorites "true"}}checked{{end}}
+        class="hidden peer">
+        <span class="peer-checked:text-[var(--accent)] peer-checked:text-accent">Favorites</span>
+        <div class="block peer-checked:hidden">
+            {{template "unfavorite-icon" .}}
+        </div>
+    
+        <div class="hidden peer-checked:block text-accent">
+            {{template "favorite-icon" .}}
+        </div>
+</label>
+{{end}}
+
+<!-- -------------------------------------------------------------------------------------------------------------------- -->
+
 {{define "year-field"}}
 <div class="field md:w-fit w-full">
     <label class="block text-primary-70 mb-2">Year model</label>
@@ -97,7 +120,8 @@
 {{define "Categories-field"}}
 <div class="relative inline-block text-left w-full mb-4">
     <button type="button" class="separate pill w-full dropdown-toggle">
-        Category {{template "dropdown-icon" .}}
+        <span>Category</span>
+        {{template "dropdown-icons" .}}
     </button>
 
     <div class="dropdown-menu hidden absolute mt-2 flex flex-col gap-2 w-full z-10">
@@ -121,7 +145,8 @@
 {{define "manufacturers-field"}}
 <div class="relative inline-block text-left w-full mb-4">
     <button type="button" class="separate pill w-full dropdown-toggle">
-        Brand {{template "dropdown-icon" .}}
+        <span>Brand</span>
+        {{template "dropdown-icons" .}}
     </button>
 
     <div class="dropdown-menu hidden absolute mt-2 flex flex-col gap-2 w-full z-10">
@@ -145,7 +170,8 @@
 {{define "transmission-field"}}
 <div class="relative inline-block text-left w-full mb-4">
     <button type="button" class="separate pill w-full dropdown-toggle">
-        Transmission {{template "dropdown-icon" .}}
+        <span>Transmission</span>
+        {{template "dropdown-icons" .}}
     </button>
 
     <div class="dropdown-menu hidden absolute mt-2 flex flex-col gap-2 w-full z-10">
@@ -232,5 +258,16 @@
     {{template "car-cards" .}}
     <div class="hidden">
         {{template "load-more-button" .}}
+    </div>
+{{end}}
+
+<!-- -------------------------------------------------------------------------------------------------------------------- -->
+
+{{define "dropdown-icons"}}
+    <div class="down">
+        {{template "dropdown-icon" .}}
+    </div>
+    <div class="up">
+        {{template "dropup-icon" .}}
     </div>
 {{end}}

@@ -61,6 +61,10 @@ func Search(q string) Filter {
 	}
 }
 
+func Favorites() Filter {
+	return func(car models.Car) bool { return car.IsFavorited }
+}
+
 func ManufacturerId(id int) Filter {
 	return func(car models.Car) bool { return car.Manufacturer.ID == id }
 }

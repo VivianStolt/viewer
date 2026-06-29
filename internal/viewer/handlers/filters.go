@@ -14,6 +14,10 @@ func filtersFromQuery(q url.Values) []utils.Filter {
 		filters = append(filters, utils.Search(search))
 	}
 
+	if q.Get("fav") == "true" {
+		filters = append(filters, utils.Favorites())
+	}
+
 	if minHP := q.Get("min_hp"); minHP != "" {
 		if value, err := strconv.Atoi(minHP); err == nil {
 			filters = append(filters, utils.MinHorsepower(value))
