@@ -6,6 +6,7 @@ import (
 	"strconv"
 	"strings"
 
+	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/config"
 	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/viewer/models"
 )
 
@@ -41,7 +42,7 @@ func (db *Database) CompareHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Header.Get("HX-Request") == "true" {
 		if err := templates["index.html"].ExecuteTemplate(w, "compare-window", page); err != nil {
 			log.Println(err)
-			http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+			http.Error(w, config.Error500Message, http.StatusInternalServerError)
 		}
 		return
 	}
@@ -53,7 +54,7 @@ func (db *Database) CompareHandler(w http.ResponseWriter, r *http.Request) {
 	db.mu.RUnlock()
 	if err := templates["index.html"].Execute(w, page); err != nil {
 		log.Println(err)
-		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+		http.Error(w, config.Error500Message, http.StatusInternalServerError)
 	}
 }
 
@@ -72,7 +73,7 @@ func (db *Database) CartHandler(w http.ResponseWriter, r *http.Request) {
 
 	if err := templates["index.html"].ExecuteTemplate(w, "cart", page); err != nil {
 		log.Println(err)
-		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+		http.Error(w, config.Error500Message, http.StatusInternalServerError)
 	}
 }
 

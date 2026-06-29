@@ -69,3 +69,14 @@ func filtersFromQuery(q url.Values) []utils.Filter {
 
 	return filters
 }
+
+func hasActiveFilters(q url.Values) bool {
+	if q.Get("search") != "" ||
+		q.Get("transmission") != "" && q.Get("transmission") != "any" ||
+		len(q["manufacturer"]) > 0 ||
+		len(q["category"]) > 0 {
+		return true
+	}
+
+	return false
+}

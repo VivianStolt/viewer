@@ -1,14 +1,15 @@
 package models
 
 type PageData struct {
-	Cars          []Car
-	Manufacturers []Manufacturer
-	Categories    []Categories
-	Filters       FilterForm
-	Comparables   []Car
-	SelectedCar   *Car
-	ErrorMessage  string
-	PageInfo      PaginationInfo
+	Cars            []Car
+	Manufacturers   []Manufacturer
+	Categories      []Categories
+	Filters         FilterForm
+	Comparables     []Car
+	SelectedCar     *Car
+	ErrorMessage    string
+	PageInfo        PaginationInfo
+	Recommendations *RecommendData
 }
 
 type FilterForm struct {

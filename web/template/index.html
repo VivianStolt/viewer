@@ -36,10 +36,18 @@
                 class="car-list"
                 aria-live="polite"
             >
+              {{if .Recommendations}}
+                <h1 class="w-full text-center" style="padding: var(--md);">Since you liked <span style="color: var(--accent)">{{.Recommendations.Manufacturer.Name}}</span></h1>
+                {{range .Recommendations.Cars}} {{template "display-card" .}} {{end}}
+                </section>
+                  <div id="load-more-container">
+                    {{template "browse-button" .}}
+              {{else}}
                 {{template "filter-results" .}}
-            </section>
-            <div id="load-more-container">
-                {{template "load-more-button" .}}
+                  </section>
+                <div id="load-more-container">
+                    {{template "load-more-button" .}}
+              {{end}}
             </div>
         </div>
     </div>
