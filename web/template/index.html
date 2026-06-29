@@ -37,7 +37,7 @@
                 aria-live="polite"
             >
               {{if .Recommendations}}
-                <h1 class="w-full text-center" style="padding: var(--md);">Since you liked <span style="color: var(--accent)">{{.Recommendations.Manufacturer.Name}}</span></h1>
+                <h2 class="w-full text-center" style="padding: var(--md);">Since you liked <span style="color: var(--accent)">{{.Recommendations.Manufacturer.Name}}</span></h2>
                 {{range .Recommendations.Cars}} {{template "display-card" .}} {{end}}
                 </section>
                   <div id="load-more-container">

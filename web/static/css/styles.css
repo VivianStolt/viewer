@@ -36,6 +36,17 @@ body {
         text-transform: uppercase;
     }
 
+    h2 {
+        font-family: Khand;
+        font-weight: 600;
+        font-style: SemiBold;
+        font-size: var(--xl);
+        line-height: 100%;
+        letter-spacing: 0%;
+        vertical-align: middle;
+        text-transform: uppercase;
+    }
+
     h3 {
         font-family: Khand;
         font-weight: 600;
