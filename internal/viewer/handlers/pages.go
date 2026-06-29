@@ -48,10 +48,7 @@ func (db *Database) Handler(w http.ResponseWriter, r *http.Request) {
 }
 
 func contains(slice []string, item string) bool {
-	if slices.Contains(slice, item) {
-		return true
-	}
-	return false
+	return slices.Contains(slice, item)
 }
 
 func (db *Database) DetailHandler(w http.ResponseWriter, r *http.Request) {
