@@ -25,8 +25,9 @@ func (db *Database) Handler(w http.ResponseWriter, r *http.Request) {
 
 	var recommendations *models.RecommendData
 	if !hasActiveFilters(r.URL.Query()) { // Only giving recommendations if nothing is being searched.
-		rec := getRecommendations(r, db)
-		recommendations = &rec
+		if rec := getRecommendations(r, db); rec.Cars != nil {
+			recommendations = &rec
+		}
 	}
 
 	cars, pagination, paginationErr := buildCatalogPageData(r, filteredCars)

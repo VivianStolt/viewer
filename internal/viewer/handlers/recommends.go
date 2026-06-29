@@ -1,7 +1,6 @@
 package handlers
 
 import (
-	"log"
 	"net/http"
 
 	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/viewer/models"
@@ -12,7 +11,6 @@ func getRecommendations(r *http.Request, db *Database) models.RecommendData {
 	recommendedManu := getPreferredManu(db, favs)
 
 	if recommendedManu == nil {
-		log.Println("randomizer logic here!!")
 		return models.RecommendData{
 			Cars: nil,
 			Manufacturer: models.Manufacturer{},

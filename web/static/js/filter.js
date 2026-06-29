@@ -56,6 +56,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const maxLimit = 1000; // Maksimiarvo
 
     let htmxReady = false;
+    let debounceTimer;
+
     function updateSlider(triggerHTMX = true) {
       const minPercent = (minVal / maxLimit) * 100;
       const maxPercent = (maxVal / maxLimit) * 100;
@@ -71,7 +73,10 @@ document.addEventListener("DOMContentLoaded", () => {
       maxInput.value = maxVal;
 
       if (triggerHTMX && htmxReady) {
-        slider.dispatchEvent(new Event("change", { bubbles: true }));
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+          slider.dispatchEvent(new Event("change", { bubbles: true }));
+        }, 300);
       }
     }
 
@@ -80,6 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
         event.preventDefault();
         document.onmousemove = function (e) {
           const rect = slider.getBoundingClientRect();
+          const thumbWidth = minThumb.offsetWidth;
           let percent = (e.clientX - rect.left) / rect.width;
           percent = Math.max(0, Math.min(1, percent));
           let val = Math.round(percent * maxLimit);
@@ -101,7 +107,9 @@ document.addEventListener("DOMContentLoaded", () => {
     handleDrag(minThumb, true);
     handleDrag(maxThumb, false);
     updateSlider(false);
-    setTimeout(() => { htmxReady = true; }, 0);
+    setTimeout(() => {
+      htmxReady = true;
+    }, 0);
   }
 });
 
@@ -127,7 +135,7 @@ document.addEventListener("DOMContentLoaded", () => {
   observer.observe(sentinel);
 });
 
-// Estä "-" merkki
+// Disable typing "-"
 document.addEventListener("keydown", function (e) {
   if (
     (e.target.name === "min_year" || e.target.name === "max_year") &&

@@ -64,7 +64,7 @@ func filtersFromQuery(q url.Values) []utils.Filter {
 	}
 
 	if trans := q.Get("transmission"); trans != "" && trans != "any" {
-		filters = append(filters, utils.Transmission(trans)) // riippuen kummassa package-nimessä funktio on
+		filters = append(filters, utils.Transmission(trans)) // depending on which package-name function is (?)
 	}
 
 	return filters
