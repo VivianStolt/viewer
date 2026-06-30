@@ -85,7 +85,6 @@ document.addEventListener("DOMContentLoaded", () => {
         event.preventDefault();
         document.onmousemove = function (e) {
           const rect = slider.getBoundingClientRect();
-          const thumbWidth = minThumb.offsetWidth;
           let percent = (e.clientX - rect.left) / rect.width;
           percent = Math.max(0, Math.min(1, percent));
           let val = Math.round(percent * maxLimit);
@@ -149,7 +148,7 @@ document.addEventListener("change", function (e) {
   if (e.target.name !== "min_year" && e.target.name !== "max_year") return;
 
   const val = Number(e.target.value);
-  if (e.target.value !== "" && val < 1900) e.target.value = 1900;
+  if (val < 1900) e.target.value = 1900;
   if (val > 2026) e.target.value = 2026;
 
   const min = document.querySelector("[name='min_year']");
@@ -169,6 +168,7 @@ document.addEventListener("change", function (e) {
   }
 });
 
+// When pressing "More from.." enable filter from menu.
 document.addEventListener("htmx:afterSwap", function() {
   const params = new URLSearchParams(window.location.search);
   for (const id of params.getAll("manufacturer")) {

@@ -22,6 +22,7 @@ func buildCatalogPageData(r *http.Request, cars []models.Car) ([]models.Car, mod
 		return cars, pageInfo, ""
 	}
 }
+
 func parsePositiveInt(value string, fallback int) int {
 	n, err := strconv.Atoi(value)
 	if err != nil || n < 1 {
@@ -33,17 +34,18 @@ func parsePositiveInt(value string, fallback int) int {
 
 func GetPaginatedQuery(cars []models.Car, pointsNext bool, cursor string) ([]models.Car, bool, error) {
 
-	if cursor != "" {
-		decodedCursor, err := models.DecodeCursor(cursor)
-		if err != nil {
-			return nil, pointsNext, err
-		}
-
-		pointsNext = decodedCursor.PointsNext == true
-
-		cars = utils.WhereByCursorID(cars, decodedCursor, pointsNext)
+	if cursor == "" {
+		return cars, pointsNext, nil
 	}
-	return cars, pointsNext, nil
+
+	decodedCursor, err := models.DecodeCursor(cursor)
+	if err != nil {
+		return nil, pointsNext, err
+	}
+
+	cars = utils.WhereByCursorID(cars, decodedCursor, decodedCursor.PointsNext)
+
+	return cars, decodedCursor.PointsNext, nil
 }
 
 func PaginateCars(cars []models.Car, cursor string, perPageInt int) ([]models.Car, models.PaginationInfo, error) {
