@@ -101,24 +101,31 @@ header {
 }
 
 .is-sticky {
-    > #toggle-filter-btn {
-        right: calc(var(--s) + 50px);
+
+    #toggle-filter-btn {
+        right: 0;
+        
         @media (max-width: 1024px) {
-            right: calc(var(--xxl) + 90px);
-       }
+            right: var(--xxl);
+        }
         @media (max-width: 768px) {
             right: calc(var(--s) + 50px);
-       }
+        }
+    }
 
-    }
-    > form .search-bar {
+
+    form .search-bar {
         @media (max-width: 1024px) {
-            width: calc(100% - 95px - var(--xxl));
-       }
-       @media (max-width: 768px) {
-            width: calc(100% - 95px - var(--s));
-       }
+            width: calc(100% - 60px - var(--xxl));
+        }
+        @media (max-width: 768px) {
+            width: calc(100% - 115px - var(--s));
+        }
     }
+}
+
+#cart {
+        background: conic-gradient(from 0deg at 100% 100%, #000400 0deg, #441A56 126.56deg, #000400 360deg);
 }
 
 .filters-panel {
