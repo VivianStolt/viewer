@@ -94,23 +94,27 @@
 <div class="field md:w-fit w-full">
     <label class="block text-primary-70 mb-2">Year model</label>
     <div class="flex items-center gap-4 justify-between">
-        <input
-            id="min-year"
-            type="number"
-            name="min_year"
-            min="1900"
-            max="2026"
-            value="1900"
-            class="pill w-24 text-center bg-transparent border-none outline-none focus:ring-0">
+        <div class="pill flex">
+            <input
+                id="min-year"
+                type="number"
+                name="min_year"
+                min="1900"
+                max="2026"
+                value="1900"
+                class="bg-transparent z-[1] w-full outline-none">
+        </div>
         <span class="text-primary-70 font-bold">-</span>
-        <input
-            id="max-year"
-            type="number"
-            name="max_year"
-            min="1900"
-            max="2026"
-            value="2026"
-            class="pill w-24 text-center bg-transparent border-none outline-none focus:ring-0">
+        <div class="pill flex">
+            <input
+                id="max-year"
+                type="number"
+                name="max_year"
+                min="1900"
+                max="2026"
+                value="2026"
+                class="bg-transparent z-[1] w-full outline-none">
+        </div>
     </div>
 </div>
 {{end}}
@@ -248,7 +252,7 @@
             class="pill"
             hx-get="/?cursor={{urlquery .PageInfo.NextCursor}}"
             hx-target="#filter-results"
-            hx-swap="beforeend"
+            hx-swap="innerHTML"
             hx-push-url="true"
             hx-include=".filters-panel"
         >Load more</button>

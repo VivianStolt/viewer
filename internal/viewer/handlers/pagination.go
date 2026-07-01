@@ -5,7 +5,6 @@ import (
 	"net/http"
 	"strconv"
 
-	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/utils"
 	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/viewer/models"
 )
 
@@ -32,42 +31,48 @@ func parsePositiveInt(value string, fallback int) int {
 	return n
 }
 
-func GetPaginatedQuery(cars []models.Car, pointsNext bool, cursor string) ([]models.Car, bool, error) {
-
+//Checks if cursor exists and creates it if not. Otherwise finds a new cursor or returns rest of the cars
+func PaginateCars(cars []models.Car, cursor string, perPageInt int) ([]models.Car, models.PaginationInfo, error) {
+	pagination := models.PaginationInfo{}
 	if cursor == "" {
-		return cars, pointsNext, nil
+		limit := perPageInt
+		if len(cars) < limit {
+			limit = len(cars)
+		} 
+		
+		items := cars[:limit]
+		if len(cars) > limit {
+			pagination.NextCursor = models.EncodeCursor(models.CreateCursor(items[len(items)-1].ID, true))
+		}
+		return items, pagination, nil
 	}
 
 	decodedCursor, err := models.DecodeCursor(cursor)
 	if err != nil {
-		return nil, pointsNext, err
-	}
-
-	cars = utils.WhereByCursorID(cars, decodedCursor, decodedCursor.PointsNext)
-
-	return cars, decodedCursor.PointsNext, nil
-}
-
-func PaginateCars(cars []models.Car, cursor string, perPageInt int) ([]models.Car, models.PaginationInfo, error) {
-
-	paginatedQuery, _, err := GetPaginatedQuery(cars, true, cursor)
-	if err != nil {
 		return nil, models.PaginationInfo{}, err
 	}
 
-	if len(paginatedQuery) > perPageInt+1 {
-		paginatedQuery = paginatedQuery[:perPageInt+1]
+	index := -1
+	for i, car := range cars {
+		if car.ID == decodedCursor.ID {
+			index = i
+			break
+		}
 	}
 
-	hasMore := len(paginatedQuery) > perPageInt
-	items := paginatedQuery
-	if hasMore {
-		items = paginatedQuery[:perPageInt]
+	if index == -1 {
+		return PaginateCars(cars, "", perPageInt)
 	}
 
-	pagination := models.PaginationInfo{}
-	if hasMore && len(items) > 0 {
-		pagination.NextCursor = models.EncodeCursor(models.CreateCursor(items[len(items)-1].ID, true))
+	endIndex := index + 1 + perPageInt
+	if endIndex > len(cars) {
+		endIndex = len(cars) 
+	}
+
+	items := cars[:endIndex]
+
+	if endIndex < len(cars) {
+		pagination.NextCursor = models.EncodeCursor(models.CreateCursor(items[len(items)-1].ID, true)) 
 	}
 
 	return items, pagination, nil

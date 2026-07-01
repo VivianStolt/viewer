@@ -7,7 +7,6 @@ import (
 	"strconv"
 
 	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/config"
-	"gitea.kood.tech/jerejuhanimeskanen/viewer/internal/viewer/models"
 )
 
 func ParseFlags() {
@@ -35,17 +34,3 @@ func DisplayWelcomeMessage() {
 	log.Println(config.APIMessage + config.API)
 }
 
-func WhereByCursorID(cars []models.Car, cursor models.Cursor, pointsNext bool) []models.Car {
-	var result []models.Car
-	cursorID := cursor.ID
-
-	for _, car := range cars {
-		if pointsNext && car.ID > cursorID {
-			result = append(result, car)
-		} else if !pointsNext && car.ID < cursorID {
-			result = append(result, car)
-		}
-	}
-
-	return result
-}

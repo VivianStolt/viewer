@@ -22,11 +22,13 @@
     <h1 class="text-center p-[0_4rem_1.5rem_4rem]">Where <span style="color: var(--accent)">quality</span> meets <span style="color: var(--accent)">the road</span></h1>
     <div id="sentinel"></div>
     <header id="head">
+      <div class="flex flex-row justify-between items-center w-full max-w-[740px] relative">
         {{template "filters-panel" .}}
-        <button type="button" id="toggle-filter-btn" class="pill absolute right-[var(--s)] md:right-[var(--xxl)] top-[0]">
+        <button type="button" id="toggle-filter-btn" class="pill absolute right-0 top-[0]">
             {{template "filters-icon" .}}
             {{template "close-icon" .}}
         </button>
+      </div>
     </header>
     <div class="hero-space"></div>
     <div class="car-container flex w-full justify-center">
