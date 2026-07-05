@@ -1,5 +1,12 @@
 let cart = [];
 
+function refreshCartCounts() {
+  const countEls = document.getElementsByClassName("cart-count");
+  for (let el of countEls) {
+    el.textContent = `(${cart.length}/3)`;
+  }
+}
+
 function addToCart(id) {
   if (cart.length >= 3) {
     alert("You can compare a maximum of 3 items at a time.");
@@ -14,18 +21,15 @@ function addToCart(id) {
   cart.push(id);
   renameButtons(id, "Remove")
   updateCart();
+  refreshCartCounts()
 }
 
 function removeFromCart(id) {
   cart = cart.filter((c) => c !== id);
 
-  const countEl = document.getElementById("cart-count");
-  if (countEl) {
-    countEl.textContent = `(${cart.length}/3)`;
-  }
-
   renameButtons(id, "Add")
   updateCart();
+  refreshCartCounts()
 }
 
 function updateCart() {

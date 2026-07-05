@@ -6,6 +6,7 @@
   hx-vals='js:{"ids": cart.join(",")}'
   hx-target="#cart"
 >
+  <p class="cart-count">({{len .Comparables}}/3)</p>
   {{template "compare-icon" .}}
 </button>
 {{end}} {{define "cart"}}
@@ -14,22 +15,19 @@
   id="cart-container"
   style="display: flex; flex-direction: column; gap: var(--s); min-width: 260px"
 >
-  <div class="sm:flex-row flex-col-reverse gap-[var(--s)] items-end z-[-1]" style="display: flex; gap: var(--s);">
-    <div class="pill" style="display: flex; width: 100%; align-items: center; justify-content: space-between; cursor: auto;">
-      <p>Comparison</p>
-      <p id="cart-count">({{len .Comparables}}/3)</p>
-    </div>
+  <div class="justify-end" style="display: flex; flex-direction: row; gap: var(--s);">
     <button
-      class="pill w-fit"
+      class="pill flex-row flex"
       hx-get="/empty"
       hx-target="#cart"
     >
+      <p class="cart-count">({{len .Comparables}}/3)</p>
       {{template "close-icon" .}}
     </button>
   </div>
 
   <div
-    class="glass"
+    class="glass bg-black"
     id="cart"
     style="
       display: flex;
@@ -38,6 +36,7 @@
       padding: var(--md);
     "
   >
+    <p>Comparison</p>
     <div style="display: flex; flex-direction: column; gap: var(--s)">
       {{if not .Comparables}}
         <p class="text-center">Feels a bit empty in here...</p>

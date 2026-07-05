@@ -157,7 +157,7 @@ header {
 }
 
 .hero-space {
-    height: calc(50vh - 4.5rem);
+    height: calc(35vh - 4.5rem);
     width: 100%;
 }
 
@@ -356,6 +356,14 @@ header {
 
 .filter-expand[data-collapsed="false"] {
     display: block;
+    position: absolute;
+    top: 3.5rem;
+    left: var(--xxl);
+    right: var(--xxl);
+    @media (max-width: 768px) {
+        left: var(--s);
+        right: var(--s);
+    }
 }
 
 #toggle-filter-btn .close-icon {
@@ -531,6 +539,11 @@ header {
 
 body:has(#cart:not(:empty)) #cart-btn {
   display: none !important;
+}
+
+#cart-btn {
+    flex-direction: row;
+    display: flex;
 }
 
 .pill.in-cart {

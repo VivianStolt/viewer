@@ -45,6 +45,8 @@ func (db *Database) Handler(w http.ResponseWriter, r *http.Request) {
 
 	if paginationErr != "" {
 		log.Println(paginationErr)
+		http.Redirect(w, r, "/", http.StatusPermanentRedirect)
+		return
 	}
 
 	templateName := "index.html"
