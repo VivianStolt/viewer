@@ -2,7 +2,7 @@
 
 A Go-powered web application for browsing, filtering, and comparing car models, built on top of a Cars API.
 
-![Representing the usage](./ViewerExample.gif)
+<img src="preview.png">
 
 ## Overview
 
